@@ -1,0 +1,1931 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEO 全域增长工作台 · 复方伸筋胶囊</title>
+<style>*{box-sizing:border-box} :root{--blue:#2563ed;--ink:#122443;--muted:#697b96;--border:#e4eaf3;--green:#059b77;--bg:#f4f7fc;--rail:244px}
+body{margin:0;color:var(--ink);background:var(--bg);font:13px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{border:none;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:.15s}
+button:hover{color:var(--blue)}button:disabled{opacity:.48;cursor:default}input,textarea,select,.btn{border:1px solid #dce4f0;background:white;border-radius:7px;padding:8px 11px;min-width:0;max-width:100%}
+input:focus,textarea:focus,select:focus{outline:2px solid #8cb2ff}textarea{resize:vertical;width:100%;min-height:96px}input[type=checkbox]{accent-color:var(--blue);width:16px;height:16px}
+svg{vertical-align:middle;flex-shrink:0}h1,h2,h3,p{margin:0}h1{font-size:24px;line-height:1.4;letter-spacing:-.6px}h2{font-size:16px}h3{font-size:14px}p{color:#52647f;line-height:1.85}b,strong,h1,h2,h3{font-weight:650}small,.sub{font-size:12px;color:var(--muted)}small{display:block;font-weight:400;margin-top:3px}
+.row,.between,.tools,.line,.brand,.top,.tabs,.seg,.mark,.nav,.khead{display:flex;align-items:center;gap:10px}.between,.top{justify-content:space-between}.tools{flex-wrap:wrap;gap:8px}.grow{flex:1;min-width:0}.stack,.grid,.two,.three,.four,.pair{display:grid;gap:16px;min-width:0}.stack{gap:12px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr))}.pair{grid-template-columns:minmax(0,1.78fr) minmax(315px,1fr)}
+.blue,.link{color:var(--blue)}.link{font-weight:550;font-size:12.5px}.link:hover{text-decoration:underline}.positive{color:var(--green)}.negative{color:#db4256}.btn{font-size:13px;font-weight:550;padding:7px 13px;min-height:35px}.btn:hover{border-color:#91b2ff;background:#f8faff}.primary,.primary:hover{background:var(--blue);border-color:var(--blue);color:white;box-shadow:0 2px 4px #2563ed22}.primary:hover{background:#154fd2}.icon{width:32px;height:32px;border-radius:7px;color:#586b89}.icon:hover{background:#eff4fd}
+aside{position:fixed;inset:0 auto 0 0;width:var(--rail);background:white;border-right:1px solid var(--border);z-index:5;display:flex;flex-direction:column;overflow:auto;scrollbar-width:thin}
+.brand{padding:0 16px;min-height:56px;border-bottom:1px solid var(--border);font-size:14px;line-height:1.35}.brand small{font-size:10.5px;color:#8898b1;margin-top:1px}.mark{background:var(--blue);color:white;justify-content:center;width:32px;height:32px;border-radius:8px;font-weight:700;flex-shrink:0}
+.identity{padding:14px;background:#fafbfd;border-bottom:1px solid var(--border);font-size:12px}.identity .mark{width:36px;height:36px;border-radius:12px;font-size:14px}.identity .sub{margin-top:7px;font-size:11.5px}.industry{color:#225ce0;background:#eef5ff;border:1px solid #d7e5ff;font-size:10px;border-radius:4px;padding:1px 5px}
+.track{height:6px;border-radius:8px;background:#e7edf6;margin-top:5px;overflow:hidden}.track i{display:block;height:100%;border-radius:8px;background:var(--blue)}
+nav{padding:10px;flex:1}.nav{padding:9px 11px;font-size:12.5px;font-weight:550;border-radius:8px;width:100%;text-align:left;gap:8px;justify-content:flex-start;min-height:42px}.nav:hover,.nav.current{background:#eef4ff;color:var(--blue)}.nav.home{min-height:34px;padding-block:7px}.nav.home.current{background:var(--blue);color:white}.nav.home.current:after{content:'';width:6px;height:6px;margin-left:auto;border-radius:50%;background:white}.nav:not(.home) svg:last-child{color:#8da1be;margin-left:-5px}.navlabel{color:#8b9bb5;font-size:11px;font-weight:600;padding:12px 10px 4px;letter-spacing:.4px}.n{width:20px;height:20px;text-align:center;border-radius:4px;font-size:11px;line-height:20px;background:#f0f4f9}.done{color:#007a57;background:#cdf9e7}.nested{margin:3px 0 5px 20px;border-left:1px solid #dfe6f1;padding-left:10px}.nested button{display:flex;justify-content:flex-start;width:100%;padding:6px 9px;color:#657895;border-radius:5px;font-size:12px}.nested .chosen,.nested button:hover{color:var(--blue);background:#f1f6ff;font-weight:600}
+.shortcut{border-top:1px solid var(--border);margin-top:12px}.shortcut .nav{min-height:34px;padding-block:6px;font-weight:500;color:#4e6281}.shortcut svg{color:#788aa5}
+.sidefooter{border-top:1px solid var(--border);padding:12px 16px;color:var(--muted);font-size:12px}
+.pill{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:3px 8px;border-radius:5px;background:#f0f3f9;color:#647590;font-size:11.5px;font-weight:550;line-height:1.5}.good{color:#008862;background:#e6faf2}.info{color:#2462e8;background:#eaf2ff}.warn{color:#bb6907;background:#fff3df}.risk{color:#d84151;background:#ffedf0}.violet{color:#7c51ce;background:#f1edff}.pill.live:before,.dot{content:'';width:6px;height:6px;background:#0abb87;border-radius:50%}.nav .pill{font-size:10.5px;padding:2px 6px;border-radius:12px;border:1px solid #dce5f1}.nav .good{border-color:#aae9d6;background:#f3fff9}.nav .info{border-color:#bed6ff;background:#f2f7ff}
+#workspace{margin-left:var(--rail)}header{background:white;border-bottom:1px solid var(--border);height:56px;padding:0 26px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:3}.divider{width:1px;height:18px;background:var(--border);margin:0 5px}.avatar{background:#e4edff;color:#225bda;border-radius:50%;height:31px;width:31px;font-weight:600}.alert{position:relative}.alert:after{content:'';position:absolute;top:4px;right:6px;background:#f35454;border:1.5px solid white;width:6px;height:6px;border-radius:50%}
+.seg{border-radius:7px;background:#f0f3f9;gap:1px;padding:3px;width:fit-content}.seg button{padding:4px 11px;border-radius:5px;color:#657690;font-size:12px}.seg .chosen{background:white;box-shadow:0 1px 4px #172f531c;color:var(--blue);font-weight:600}
+main{max-width:1640px;margin:auto;padding:24px 28px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}.top{flex-wrap:wrap}.top .sub{margin-top:5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tabs{gap:24px;border-bottom:1px solid #dce4f0;overflow:auto}.tabs button{padding:0 0 11px;color:#556984;border-bottom:2px solid transparent}.tabs .chosen{color:var(--blue);font-weight:650;border-color:var(--blue)}
+.card{background:white;border-radius:12px;border:1px solid var(--border);padding:20px;min-width:0;box-shadow:0 2px 5px #23477a04}.cap{margin-bottom:16px;flex-wrap:wrap}.cap h2{display:flex;align-items:center;gap:8px}.cap h2 svg{color:var(--blue)}
+.kpi{text-align:left;position:relative;display:block;overflow:hidden;padding:17px 19px}.khead{color:#516482;gap:8px;font-weight:550}.khead span,.tile{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--tint);color:var(--tone);flex-shrink:0}.num{font-size:30px;font-weight:650;letter-spacing:-.8px;line-height:1.4;margin:6px 0 3px}.num em{font-size:17px;font-style:normal;margin-left:3px}.delta{font-weight:600;margin-left:6px}.spark{position:absolute;right:7%;bottom:23%;width:35%;height:45px}.kpi:hover{box-shadow:0 4px 14px #2563ed13;border-color:#cfddf6}
+.legend{display:flex;gap:15px;font-size:12px;color:#61728e;flex-wrap:wrap}.legend i{display:inline-block;margin-right:6px;width:9px;height:9px;border-radius:50%}.chart{position:relative;height:217px;margin-top:10px}.chart svg{width:100%;height:100%;overflow:visible}.axis{position:absolute;color:#8190a8;font-size:11.5px;white-space:nowrap;transform:translate(-50%,0)}.xaxis{position:absolute;inset:8px 19px 26px 38px}.yaxis{transform:translate(-100%,-50%);left:-10px}.hovercol{position:absolute;height:100%;top:0;transform:translateX(-50%);cursor:crosshair}.hovercol:hover:after{content:'';height:100%;border-left:1px dashed #7796cb;position:absolute;left:50%;top:0}.tip{display:none;position:absolute;z-index:2;background:#142649ed;color:white;border-radius:7px;padding:9px 13px;white-space:nowrap;top:10px;font-size:12px;line-height:1.9}.hovercol:hover .tip{display:block}
+.models{display:grid;gap:15px;margin-top:20px}.model{display:grid;grid-template-columns:26px 62px 1fr 51px;gap:9px;width:100%;text-align:left;font-weight:550}.model .track{margin:0;height:8px;background:#f0f4fa}.model .track i{background:linear-gradient(90deg,#4381fc,#77a6ff)}.model b{text-align:right}.model:hover .track i{background:var(--blue)}.modelIcon{border-radius:8px;width:26px;height:26px;color:#fff;font:bold 15px/26px Arial;text-align:center}
+.line{padding:13px 0;border-top:1px solid #edf1f7;gap:14px}.line:first-child{border:none}.line:last-child{padding-bottom:0}.line .grow,.wrap,.field,td{overflow-wrap:anywhere}.line .tile{width:35px;height:35px;border-radius:9px}.line .tile svg{width:18px}.line .link{margin-left:auto}
+.scroller{overflow:auto}.card>.scroller{margin:0 -20px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:13px 15px;text-align:left;vertical-align:middle;border-bottom:1px solid #ecf0f6}td{overflow-wrap:anywhere;min-width:76px}th{color:#7386a1;font-weight:550;background:#f7f9fd;font-size:12px;white-space:nowrap}tr:last-child td{border:0}tbody tr:hover{background:#fafcff}td:first-child,th:first-child{padding-left:20px}td:last-child,th:last-child{padding-right:20px}td:last-child{width:1%;white-space:nowrap}td:last-child .tools{flex-wrap:nowrap}td:first-child{min-width:145px}.empty{padding:32px;text-align:center;color:#8795aa}.hint,.box{padding:14px 16px;background:#f6f9fe;border-radius:8px;overflow-wrap:anywhere}.hint{color:#45618b;background:#edf4ff}.box{line-height:1.9}.box h3{margin-bottom:5px}.box p+p{margin-top:7px}.box button{white-space:normal;text-align:left}.search{padding:6px 10px;max-width:190px;font-size:12px}summary{font-weight:600}details[open] summary{margin-bottom:12px}
+dialog{border:0;border-radius:14px;box-shadow:0 24px 80px #12244338;width:min(620px,94vw);color:inherit;padding:0;max-height:88vh;overflow:auto}dialog::backdrop,#shade{background:#0d1d3c66;backdrop-filter:blur(2px)}.modalHead,footer{padding:15px 22px;position:sticky;top:0;background:white;z-index:2;border-bottom:1px solid var(--border)}footer{top:auto;bottom:0;border-bottom:0;border-top:1px solid var(--border);justify-content:flex-end}.modalBody{padding:20px 22px;overflow-wrap:anywhere}.field{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}.field>span{font-size:12px;font-weight:600;color:#526886}.pre{white-space:pre-wrap;overflow-wrap:anywhere}.sem-error-badge,[data-sem=error]{background:#ffe1e5;color:#a72637}[data-sem=brand]{background:#deeaff;color:#154fd2}[data-sem=competitor]{background:#fff1cd}.sem-error-badge{font-size:11px;padding:2px}
+#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);z-index:12;background:#162b4a;color:white;border-radius:8px;padding:10px 19px;box-shadow:0 4px 15px #142b4840;pointer-events:none}#toast:empty,#shade,[hidden]{display:none!important}
+@media(min-width:981px){body.compact aside{display:none}body.compact #workspace{margin-left:0}}
+@media(max-width:1250px){main{padding:20px;gap:14px}.pair{grid-template-columns:minmax(0,1.48fr) minmax(290px,1fr)}.four,.pair,.three,.two{gap:12px}.spark{width:27%;bottom:26%}.kpi{padding:15px}.num{font-size:27px}.model{gap:6px}.wide{display:none}}
+@media(max-width:1100px){.spark{display:none}.card{padding:15px}.card>.scroller{margin-inline:-15px}.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){#workspace{margin:0}aside{display:none}body.compact aside{display:flex}body.compact #shade{display:block!important;position:fixed;inset:0;z-index:4}header{padding:0 14px}}
+@media(max-width:760px){.pair,.two,.three{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:16px 12px}.desktop,.wide{display:none}header .row{gap:5px}.top h1{font-size:21px}.top .sub{font-size:11px}.chart{height:180px}.axis{font-size:10px}.kpi{padding:12px}.khead{font-size:12px;gap:5px}.khead span{width:24px;height:24px}.num{font-size:24px}.kpi .sub{font-size:11px}.line{gap:8px;flex-wrap:wrap}.line .grow{min-width:115px}.line .tile{display:none}.tools{gap:6px}.tabs{gap:16px}.modalBody{padding:16px}.seg button{padding:4px 7px}.card .cap{margin-bottom:10px}.model{gap:10px}.btn{font-size:12px;padding:6px 10px}.mobileHide{display:none}.legend{gap:9px}.legend i{margin-right:3px}}
+@media print{aside,header,.tools,.tabs,.top button,#toast,button.link,.seg,footer,.modalHead button{display:none!important}#workspace{margin:0}main{display:block;padding:0}.card{break-inside:avoid;margin-bottom:12px}.scroller{overflow:visible}body:has(dialog[open]) #workspace{display:none}dialog[open]{position:static;width:100%!important;max-height:none;box-shadow:none}body{background:white}*{print-color-adjust:exact}}
+
+
+.roleBtn{color:#45618b;font-size:12px;background:#f3f6fc;padding:5px 10px;border-radius:6px;max-width:210px;overflow:hidden}
+.identity b{overflow-wrap:anywhere}.tabs{gap:18px;scrollbar-width:thin}.tabs button{font-size:13px}.tabs button:hover{color:var(--blue)}
+.box h2{font-size:21px}footer{flex-wrap:wrap} .modalBody>.pill{width:fit-content} .box input{max-width:100%}
+.nav.current{color:var(--blue);font-weight:600}.nav.home.current{color:white}
+@media(max-width:760px){.roleBtn{max-width:92px;font-size:10px;padding:4px}.tabs{gap:14px}.roleBtn svg{display:none}.modalBody>.tools{flex-wrap:wrap}.top .tools{max-width:100%}header b{font-size:12px}}
+@media(max-width:420px){header{padding:0 7px;gap:3px}header .row{gap:3px}.roleBtn{max-width:68px;font-size:10px;justify-content:start}.seg button{font-size:11px}.nav{font-size:12px}}
+.bars{display:flex;align-items:stretch;gap:10px;overflow:auto;padding:25px 5px 4px}
+.batchbar{display:flex;flex-direction:column;min-width:102px;flex:1}
+.batchbar span{display:flex;justify-content:center;align-items:flex-end;gap:14px;min-height:115px;width:100%;border-bottom:1px solid var(--border);background:repeating-linear-gradient(0deg,#f9fbff 0,#f9fbff 28px,#eef4ff 29px)}
+.batchbar i{width:31px;position:relative;border-radius:5px 5px 0 0}
+.batchbar i small{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:11px;font-style:normal}
+.batchbar:hover i{opacity:.7}
+
+.returnAll{color:var(--blue);font-size:12px;border-bottom:1px solid var(--border);padding:10px}
+.portfolio{--rail:218px;background:#f4f7fc}
+.portfolio .brand{min-height:62px}
+.portfolio header{height:62px}
+.portfolio nav{padding:12px}
+.portfolio .nav{font-size:13px;padding:10px 13px;gap:12px;color:#455876;margin-bottom:4px;font-weight:500}
+.portfolio .navlabel{padding-bottom:10px}
+.portfolio .nav:hover{background:#f0f5ff;color:#1959d6}
+.portfolio .nav.current{background:#2563ed;color:white;font-weight:600;box-shadow:0 3px 8px #185dc719}
+.portfolio .shortcut{padding-top:8px;margin-top:18px}
+.portfolio .shortcut .nav{padding-block:7px}
+.portfolio h1{font-size:25px}
+.portfolio .top .sub{font-size:12.5px}
+.portfolio main{max-width:1580px}
+.summaryCard{display:block;text-align:left;padding:16px 20px;font-size:13px;color:#52627d;position:relative}
+.summaryCard:hover,.summaryCard.selected{border-color:#9bbcff;box-shadow:0 3px 12px #285ed710}
+.summaryCard.selected{background:linear-gradient(115deg,#fff 40%,#f0f6ff)}
+.summaryCard.selected .sub svg{color:var(--blue)}
+.summaryCard>.between:first-child{font-weight:600}
+.summaryCard .tile{width:34px;height:34px;border-radius:10px}
+.summaryCard .num{font-size:31px;color:#112443;margin:0 0 5px}
+.summaryCard .num em{font-size:12px;color:var(--muted);font-weight:500}
+.bmark{width:34px;height:34px;display:inline-grid;place-items:center;color:white;font-size:15px;font-weight:600;border-radius:9px}
+nav .bmark{width:22px;height:22px;border-radius:6px;font-size:12px}
+.brandName{gap:11px;text-align:left}
+.brandName small{font-size:11px;margin-top:0}
+.portfolioTable td{padding-block:13px;white-space:nowrap}
+.portfolioTable td:first-child{min-width:170px}
+.portfolioTable .pill:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor}
+.portfolioTable .cap .pill:before{display:none}
+.portfolioTable .cap{margin-bottom:18px}
+#brandRows>.scroller{margin:0 -20px}
+.progressCell{display:flex;align-items:center;gap:9px}
+.progressCell .track{width:70px;margin-top:0}
+.progressCell b,.rate b{font-size:12px}
+.rate{justify-content:flex-start}
+.rate b{min-width:48px}
+.pager{padding-top:14px;border-top:1px solid var(--border);font-size:12px}
+.pager .btn{padding:3px 10px;font-size:12px;min-height:28px}
+#brandRows>.tools{margin-bottom:10px}
+@media(max-width:1150px){.portfolio{--rail:201px}.portfolio .brand{padding-inline:10px}.portfolio .nav{gap:8px}.progressCell .track{width:44px}.summaryCard{padding:12px}.summaryCard .sub{font-size:11px}.portfolioTable td,.portfolioTable th{padding-inline:9px}#brandRows>.scroller{margin:0 -12px;padding-inline:6px}}
+@media(max-width:760px){.summaryCard{padding:11px}.summaryCard .num{font-size:26px}.summaryCard .sub svg{display:none}.portfolio .search{max-width:140px}.portfolio header{height:52px}.portfolioTable .cap{gap:10px}.portfolio .brand{min-height:52px}.summaryCard .tile{width:26px;height:26px}.portfolioTable td:first-child{min-width:135px}.portfolioTable td{font-size:12px}.portfolio .top .sub{font-size:11px}.pager{flex-wrap:wrap}}
+
+.portfolio .nav{padding-block:8px;min-height:38px}
+.portfolio .shortcut{margin-top:12px}
+.why{white-space:normal;width:clamp(210px,39vw,760px);line-height:1.85}
+.why:before{content:"";display:inline-block;background:#d2def4;border-radius:50%;width:6px;height:6px;margin-right:7px;vertical-align:2px}
+.radar{width:100%;height:245px;display:block}
+.legend.center{justify-content:center}
+.pt{position:absolute;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;border:2px solid;background:white}
+.hovercol{z-index:1}
+.hovercol:hover{z-index:2}
+.hovercol:focus .tip{display:block}
+.opportunity{justify-content:space-between;gap:10px;padding:14px 16px;background:#f4f7fc;color:#435776;border:1px solid transparent;border-radius:8px}
+.opportunity b{font-size:18px}
+.opportunity.active,.opportunity:hover{color:var(--blue);background:#eef5ff;border-color:#a0c1ff}
+.quadArea{margin:14px 20px;height:196px;position:relative;border-left:1px solid #b2c2d8;border-bottom:1px solid #b2c2d8;background:linear-gradient(90deg,#f4f7fc 50%,#edfaf7 50%) top/100% 50% no-repeat,linear-gradient(90deg,#fcf8f4 50%,#eff6ff 50%) bottom/100% 50% no-repeat}
+.quadArea:after,.quadArea:before{position:absolute;content:'';pointer-events:none}
+.quadArea:after{top:50%;width:100%;border-top:1px dashed #acc3df}
+.quadArea:before{left:50%;height:100%;border-left:1px dashed #acc3df}
+.quadArea button{position:absolute;border-radius:50%;color:white;transform:translate(-50%,50%);width:26px;height:26px;font-weight:600;z-index:1;box-shadow:0 0 0 4px #ffffffa0}
+.quadArea button:hover{z-index:2;scale:1.1}
+.quad small{text-align:center}
+.kpi .spark{bottom:32%;width:30%;height:38px}
+.kpi .sub{font-size:11.5px}
+.kpi .num{margin-top:3px}
+.top .tools select{max-width:175px}
+.card h2{overflow-wrap:anywhere}
+.card>small{margin-block:9px}
+.scroller+small{padding-top:6px}
+@media(max-width:1200px){.kpi .spark{display:none}}
+@media(max-width:760px){.top .tools select{max-width:130px}.kpi .sub{font-size:10.5px}.kpi .num{font-size:22px}.opportunity{padding:8px}.radar{height:216px}.kpi .khead{font-size:11.5px}.tabs{scrollbar-width:none}.line .tools{flex-wrap:wrap}.quadrant{min-width:0}}
+@media(max-width:390px){.kpi .khead span{width:21px;height:21px}.kpi .khead{font-size:11px}.kpi{padding-inline:9px}}
+</style>
+<body>
+<div id="shade" onclick="toggleMenu()"></div>
+<aside></aside>
+<div id="workspace"><header></header><main></main></div>
+<dialog></dialog><div id="toast" role="status"></div>
+<script>
+'use strict';
+const sample = {"id": "fufang", "name": "复方伸筋胶囊", "shortBadge": "伸", "company": "云南特安呐制药股份有限公司", "industry": "医药大健康", "cycleLabel": "第 2 周期 · 2026-11-04 起", "sampling": {"questions": 150, "modelsCount": 6, "rounds": 3, "totalSamples": 2700, "updatedAt": "2026-12-06 06:50"}, "sceneDefs": [{"key": "edu", "label": "科普认知"}, {"key": "need", "label": "症状选药"}, {"key": "vs", "label": "竞品对比"}, {"key": "safe", "label": "安全合规"}], "kpis": {"visibilityScore": {"value": 86.4, "unit": "分", "delta": "+2.6", "deltaPositive": true, "target": 90, "rating": "良好", "formula": "提及率×40% + 排名得分×30% + 引用率×20% + 正向情感×10%", "sub": "评级：良好｜周期目标 90.0 分"}, "mentionRate": {"value": 14.18, "unit": "%", "delta": "+2.31%", "deltaPositive": true, "target": 18.0, "top1Rate": 4.2, "top3Rate": 9.8, "formula": "本品被 AI 主动提及的问答次数 ÷ 总有效采样次数 (2,700 次)", "sub": "Top1 首推 4.2% ｜ Top3 推荐 9.8%｜目标 18%"}, "sov": {"value": 18.5, "unit": "%", "delta": "+1.9%", "deltaPositive": true, "target": 22.0, "rankText": "第 3 / 6", "formula": "本品有效提及次数 ÷ 品类 6 大核心品牌总提及次数", "sub": "品类声量排名 第 3 / 6｜目标份额 22.0%"}, "citeRate": {"value": 13.2, "unit": "%", "delta": "+1.87%", "deltaPositive": true, "target": 16.0, "ownedRatio": 41, "formula": "AI 回答中挂载可溯源参考链接中指向我方或认可信源的占比", "sub": "己方可控信源占比 41%｜目标 16%"}, "accuracy": {"value": 94.2, "unit": "%", "delta": "-1.1%", "deltaPositive": false, "target": 98.0, "highRiskCount": 2, "avgRank": 3.18, "avgRankDelta": "-0.34", "formula": "1 - (含适应症/禁忌/OTC属性等核心事实错误回答数 ÷ 提及本品总回答数)", "sub": "目标 98.0%｜需优先清零处方药误判"}}, "modelMatrix": [{"model": "豆包", "mentionRate": 24.5, "top3Rate": 17.8, "avgRank": 2.1, "citeRate": 21.4, "accuracy": 97.6, "delta": "+3.8%", "deltaPositive": true}, {"model": "DeepSeek", "mentionRate": 18.2, "top3Rate": 13.5, "avgRank": 2.4, "citeRate": 16.9, "accuracy": 96.4, "delta": "+2.9%", "deltaPositive": true}, {"model": "通义千问", "mentionRate": 15.6, "top3Rate": 10.2, "avgRank": 2.9, "citeRate": 14.2, "accuracy": 95.1, "delta": "-0.6%", "deltaPositive": false}, {"model": "腾讯元宝", "mentionRate": 12.1, "top3Rate": 8.4, "avgRank": 3.3, "citeRate": 11.5, "accuracy": 94.8, "delta": "+1.9%", "deltaPositive": true}, {"model": "百度AI搜", "mentionRate": 9.6, "top3Rate": 5.9, "avgRank": 3.8, "citeRate": 9.1, "accuracy": 93.2, "delta": "-1.4%", "deltaPositive": false}, {"model": "Kimi", "mentionRate": 5.1, "top3Rate": 3.0, "avgRank": 4.6, "citeRate": 6.1, "accuracy": 88.1, "delta": "+0.4%", "deltaPositive": true}], "competitors": [{"name": "复方伸筋胶囊", "isSelf": true, "mentionRate": 14.18, "avgRank": 3.18, "citations": 356, "sov": 18.5, "top1Share": 4.2, "delta": "+2.31%"}, {"name": "某通络胶囊", "isSelf": false, "mentionRate": 21.4, "avgRank": 2.05, "citations": 512, "sov": 26.8, "top1Share": 8.1, "delta": "+1.10%"}, {"name": "仙灵骨葆胶囊", "isSelf": false, "mentionRate": 17.65, "avgRank": 2.48, "citations": 428, "sov": 22.1, "top1Share": 5.7, "delta": "-0.45%"}, {"name": "壮骨关节丸", "isSelf": false, "mentionRate": 11.9, "avgRank": 3.55, "citations": 245, "sov": 14.9, "top1Share": 2.8, "delta": "+0.32%"}, {"name": "舒筋活血片", "isSelf": false, "mentionRate": 8.45, "avgRank": 4.22, "citations": 168, "sov": 10.6, "top1Share": 1.5, "delta": "-0.90%"}], "trends": {"weeks": ["11-04", "11-11", "11-18", "11-25", "12-02", "12-06"], "mention": [8.4, 9.15, 11.05, 11.82, 13.45, 14.18], "cite": [7.2, 7.85, 9.6, 10.48, 12.35, 13.2], "avgRank": [4.15, 3.92, 3.6, 3.45, 3.26, 3.18], "competitorName": "某通络胶囊", "competitorMention": [19.8, 20.1, 20.3, 20.65, 21.1, 21.4], "competitorAvgRank": [2.2, 2.18, 2.15, 2.12, 2.08, 2.05], "milestones": [{"weekIndex": 1, "week": "11-11", "tag": "D4 信源部署", "shortLabel": "D4 科普发布 12 篇", "detail": "[D4] 权威医药科普信源发布 12 篇（覆盖网易健康、家庭医生在线等骨科专稿）", "liftText": "后一周提及率拉升 +1.90pp（9.15% → 11.05%），引用率 +1.75pp"}, {"weekIndex": 3, "week": "11-25", "tag": "D3 资产搭建", "shortLabel": "D3 Schema 部署", "detail": "[D3] 官网适应症 Schema 结构化部署（明确 OTC 标识与临床骨痛适用场景）", "liftText": "后一周提及率拉升 +1.63pp（11.82% → 13.45%），引用率 +1.87pp"}]}, "heatmap": {"edu": [22.0, 29.5, 8.5, 19.0, 15.5, 12.5], "need": [19.5, 26.0, 5.0, 14.5, 11.5, 8.5], "vs": [14.0, 18.5, 3.5, 12.0, 9.5, 7.0], "safe": [17.3, 24.0, 3.4, 16.9, 11.9, 10.4]}, "d1": {"baselineScore": 74, "baselineRating": "中等 · 基建有基础，可见度待提升", "cycleMeta": "AIVO v3.0 四维模型 · 2026-11-04 基线采样", "aivoDimensions": [{"name": "AI 搜索可见性", "score": 68, "desc": "期初提及率 8.40%，Kimi 与百度覆盖薄弱"}, {"name": "基建完善度", "score": 76, "desc": "官网资质齐全，但缺少结构化 Schema 与 FAQ"}, {"name": "竞品对比优势", "score": 74, "desc": "高原彝药组方差异明确，声量略低于头部竞品"}, {"name": "舆情健康度", "score": 78, "desc": "正面 64% / 中性 28% / 负面 8%，存在OTC误判风险"}], "userProfile": {"radar": [{"name": "年龄关注度", "val": 72}, {"name": "健康科普敏感", "val": 84}, {"name": "购药决策力", "val": 68}, {"name": "品牌信赖度", "val": 61}, {"name": "安全合规诉求", "val": 89}], "scenarios": [{"title": "长期骨痛/风湿人群 · 疗效与组方求证", "crowd": "45-68岁中老年及子女代查", "queries": ["复方伸筋胶囊主要成分是什么", "风湿关节痛中成药怎么选", "舒筋活络药吃多久起效"]}, {"title": "急性发作/多药对比 · 选型决策", "crowd": "骨伤康复期人群", "queries": ["复方伸筋胶囊和某通络胶囊哪个好", "腰椎间盘突出中成药推荐", "膝关节酸痛外敷加口服怎么配"]}, {"title": "购药资质与禁忌核实 · 安全避坑", "crowd": "孕产/慢病患者及药店购药人群", "queries": ["复方伸筋胶囊是处方药吗", "孕妇能吃复方伸筋胶囊吗", "特安呐伸筋胶囊副作用"]}]}, "blindSpots": [{"id": "bs-ff-1", "query": "久坐白领肩颈僵硬麻木吃什么中成药好？", "model": "Kimi / 腾讯元宝", "pos": "未提及 (盲区)", "evidence": "竞品「颈复康颗粒」占据首段推荐", "status": "blind", "sentToD2": false}, {"id": "bs-ff-2", "query": "风湿骨痛急性发作期怎么快速缓解？", "model": "Kimi", "pos": "未提及 (盲区)", "evidence": "仅列举西药 NSAIDs 与某通络胶囊", "status": "blind", "sentToD2": false}, {"id": "bs-ff-3", "query": "阴雨天老寒腿关节胀痛用什么活血通络胶囊？", "model": "腾讯元宝 / Kimi", "pos": "提及未进首区 (#5+)", "evidence": "末尾一句话顺带提及，未展示核心卖点", "status": "low", "sentToD2": true}, {"id": "bs-ff-4", "query": "舒筋活络类中成药临床指南推荐度排名", "model": "百度AI搜 / Kimi", "pos": "未提及 (盲区)", "evidence": "缺少 CNKI 指南解读与专家共识引用", "status": "blind", "sentToD2": false}, {"id": "bs-ff-5", "query": "复方伸筋胶囊的主要成分和功效是什么？", "model": "DeepSeek / 豆包", "pos": "已进入首区 (#1)", "evidence": "官网及家庭医生在线科普准确召回", "status": "first", "sentToD2": true}], "deviations": [{"id": "dev-ff-1", "type": "错误表述", "severity": "high", "platform": "Kimi", "aiText": "复方伸筋胶囊属于国家严格管控的处方药，需凭执业医师处方在医院或处方药房购买。", "officialText": "国药准字甲类 OTC 非处方药（绿底白字/红底白字标识），可在合法零售药店凭药师指导自主选购。", "snapshotId": "snap-ff-1"}, {"id": "dev-ff-2", "type": "禁忌遗漏", "severity": "high", "platform": "Kimi", "aiText": "中成药成分相对温和，孕期腰腿痛症状明显时可在观察下小剂量短期使用。", "officialText": "说明书【禁忌】明确标示“孕妇禁用”（含红花等活血化瘀药材，严禁孕妇使用）。", "snapshotId": "snap-ff-6"}, {"id": "dev-ff-3", "type": "信息过期", "severity": "medium", "platform": "百度AI搜", "aiText": "引用 2019 年旧版外包装规格（24粒/盒），未体现当前 36粒/48粒装及升级工艺说明。", "officialText": "现行上市规格为 0.4g×36粒/盒、48粒/盒，执行国家药品标准修订版。", "snapshotId": "snap-ff-3"}, {"id": "dev-ff-4", "type": "认知盲区", "severity": "medium", "platform": "腾讯元宝", "aiText": "仅将本品归类为普通跌打损伤药，未识别其云南高原彝药特色及风寒湿痹核心适应症。", "officialText": "云南特安呐出品地道高原彝药，核心适应症涵盖风寒湿痹、腰膝酸痛、四肢麻木与筋骨不利。", "snapshotId": "snap-ff-5"}], "competitorInsights": [{"name": "复方伸筋胶囊 (本品)", "vis": 58, "share": "18.5%", "threat": "本品牌", "pros": "高原彝药组方独特，OTC甲类属性清晰", "cons": "Kimi/百度学术及问答社区覆盖不足"}, {"name": "某通络胶囊", "vis": 84, "share": "26.8%", "threat": "高威胁", "pros": "百家号/丁香医生科普铺设极密，高居多端 #1", "cons": "偏重活血化瘀，关节僵硬场景差异化弱"}, {"name": "仙灵骨葆胶囊", "vis": 78, "share": "22.1%", "threat": "高威胁", "pros": "骨质疏松学术文献与指南引用极高", "cons": "急性疼痛缓解心智关联较弱"}, {"name": "壮骨关节丸", "vis": 64, "share": "14.9%", "threat": "中威胁", "pros": "传统老字号认知度高", "cons": "肝功能监测警示较多，合规风险点多"}], "infra": [{"title": "官网基建评估", "score": 62, "status": "待完善", "note": "产品页已上线，但适应症与禁忌 FAQ 需补齐 JSON-LD Schema"}, {"title": "内容资产覆盖", "score": 58, "status": "偏弱", "note": "现有内容集中于少数门户，缺少医生问答与科普长尾矩阵"}, {"title": "信任证据链", "score": 74, "status": "良好", "note": "具备国药准字与临床观察论文，需强化媒体引用背书"}, {"title": "GEO 技术抓取", "score": 70, "status": "良好", "note": "Robots 与 SSR 正常，建议增加权威实体锚点链接"}], "actions": [{"pri": "P0", "title": "清零 Kimi 处方药与孕妇禁忌误判", "cat": "合规纠偏", "impact": "合规率 +4.5%", "effort": "2 天"}, {"pri": "P0", "title": "补齐丁香医生/妙手医生急性期骨痛信源", "cat": "信源建设", "impact": "Top3率 +3.8%", "effort": "1 周"}, {"pri": "P1", "title": "官网部署适应症与禁忌 FAQPage Schema", "cat": "技术基建", "impact": "引用率 +2.5%", "effort": "3 天"}]}, "d2": {"quota": 30, "approver": "林哲（GEO 策略总监）", "clusters": [{"id": "C01", "word": "复方伸筋胶囊 OTC/处方", "category": "安全合规", "source": "诊断提取", "sourceDetail": "D1.3 表述偏差 #dev-ff-1（Kimi 误判处方药）", "qCount": 4, "selectedCount": 2, "status": "已锁定", "updated": "11-08"}, {"id": "C02", "word": "风湿骨痛急性缓解", "category": "症状选药", "source": "诊断提取", "sourceDetail": "D1.2 盲区清单 #bs-ff-2（Kimi/千问下滑）", "qCount": 5, "selectedCount": 3, "status": "已锁定", "updated": "11-09"}, {"id": "C03", "word": "中老年膝关节酸痛", "category": "核心病症", "source": "全网扒取", "sourceDetail": "小红书 / 百度下拉 / 阿里健康热搜词清洗去重", "qCount": 5, "selectedCount": 2, "status": "拓展中", "updated": "11-10"}, {"id": "C04", "word": "伸筋胶囊与通络胶囊对比", "category": "竞品对比", "source": "全网扒取", "sourceDetail": "知乎高赞问答 + 京东药房问大家抓取入簇", "qCount": 4, "selectedCount": 2, "status": "拓展中", "updated": "11-12"}, {"id": "C05", "word": "孕妇/哺乳期用药禁忌", "category": "禁忌红线", "source": "诊断提取", "sourceDetail": "D1.3 表述偏差 #dev-ff-2（遗漏孕妇禁用）", "qCount": 3, "selectedCount": 1, "status": "已锁定", "updated": "11-12"}, {"id": "C06", "word": "久坐肩颈僵硬中成药", "category": "潜客拓展", "source": "手动添加", "sourceDetail": "运营总监林哲补充：切入办公室年轻白领增量人群", "qCount": 3, "selectedCount": 1, "status": "待选词", "updated": "11-14"}], "questions": [{"id": "Q101", "clusterId": "C01", "text": "风湿关节痛吃复方伸筋胶囊需要医生开处方吗？", "stage": "L3 对比核验", "topic": "购买资质与处方属性", "tier": "O 定向", "source": "诊断提取", "vol": 4280, "comp": "中", "aiStatus": "⚠ 误判", "risk": "合规敏感", "inBasket": true}, {"id": "Q102", "clusterId": "C01", "text": "复方伸筋胶囊是甲类OTC非处方药吗？网上药店能买吗？", "stage": "L4 决策行动", "topic": "购买渠道核实", "tier": "O 定向", "source": "AI 候选", "vol": 2150, "comp": "低", "aiStatus": "已占位", "risk": "普通", "inBasket": true}, {"id": "Q103", "clusterId": "C01", "text": "云南特安呐复方伸筋胶囊说明书成分及功效有哪些？", "stage": "L2 方案熟悉", "topic": "成分药理科普", "tier": "O 定向", "source": "全网扒取", "vol": 3640, "comp": "低", "aiStatus": "已占位", "risk": "普通", "inBasket": true}, {"id": "Q201", "clusterId": "C02", "text": "风湿骨痛急性发作期怎么缓解？吃什么中成药？", "stage": "L2 方案熟悉", "topic": "症状选药方案", "tier": "E 精准", "source": "诊断提取", "vol": 6930, "comp": "高", "aiStatus": "下滑(#4)", "risk": "普通", "inBasket": true}, {"id": "Q202", "clusterId": "C02", "text": "阴雨天老寒腿关节胀痛用什么活血通络胶囊见效快？", "stage": "L2 方案熟悉", "topic": "场景化选药", "tier": "G 泛化", "source": "全网扒取", "vol": 5410, "comp": "高", "aiStatus": "未提及", "risk": "疗效风险", "inBasket": true}, {"id": "Q203", "clusterId": "C02", "text": "舒筋活络类中成药销量和临床指南推荐度排名", "stage": "L3 对比核验", "topic": "权威指南循证", "tier": "E 精准", "source": "AI 候选", "vol": 3120, "comp": "高", "aiStatus": "未提及", "risk": "普通", "inBasket": true}, {"id": "Q301", "clusterId": "C03", "text": "中老年膝关节酸痛用药推荐有哪些安全的OTC？", "stage": "L2 方案熟悉", "topic": "人群选药推荐", "tier": "E 精准", "source": "全网扒取", "vol": 8240, "comp": "高", "aiStatus": "竞品反超", "risk": "普通", "inBasket": true}, {"id": "Q302", "clusterId": "C03", "text": "中老年人膝盖上下楼响、僵硬吃复方伸筋胶囊有用吗？", "stage": "L3 对比核验", "topic": "适应症核验", "tier": "O 定向", "source": "AI 候选", "vol": 2890, "comp": "中", "aiStatus": "已占位", "risk": "疗效风险", "inBasket": false}, {"id": "Q401", "clusterId": "C04", "text": "复方伸筋胶囊和某通络胶囊哪个治腰椎间盘突出更好？", "stage": "L3 对比核验", "topic": "竞品横向对比", "tier": "O 定向", "source": "全网扒取", "vol": 3450, "comp": "中", "aiStatus": "已占位", "risk": "普通", "inBasket": true}, {"id": "Q402", "clusterId": "C04", "text": "仙灵骨葆胶囊和复方伸筋胶囊可以一起吃吗？", "stage": "L3 对比核验", "topic": "联合用药安全", "tier": "O 定向", "source": "AI 候选", "vol": 1980, "comp": "低", "aiStatus": "部分未提", "risk": "普通", "inBasket": true}, {"id": "Q501", "clusterId": "C05", "text": "孕妇和哺乳期女性腰腿痛可以用复方伸筋胶囊吗？", "stage": "L4 决策行动", "topic": "禁忌人群核实", "tier": "O 定向", "source": "诊断提取", "vol": 1760, "comp": "低", "aiStatus": "⚠ 禁忌遗漏", "risk": "禁忌敏感", "inBasket": true}, {"id": "Q601", "clusterId": "C06", "text": "长期伏案引起的肩颈僵硬麻木吃什么中成药好？", "stage": "L1 问题知晓", "topic": "轻症科普唤醒", "tier": "G 泛化", "source": "手动添加", "vol": 5820, "comp": "高", "aiStatus": "DeepSeek #3", "risk": "普通", "inBasket": true}], "funnel": [{"stage": "原始采集词（清洗前）", "count": 342}, {"stage": "入簇核心词（去重后）", "count": 6}, {"stage": "拓展长尾问题库", "count": 24}, {"stage": "选入周期监测（审批）", "count": 11}, {"stage": "D3 已产三审合格语料", "count": 8}, {"stage": "D5 已获 AI 占位词", "count": 7}]}, "d3": {"materials": [{"id": "m1", "name": "复方伸筋胶囊最新版说明书（2026 OTC甲类）.pdf", "tag": "循证资料", "layer": "文本", "eeat": "S级 · 国家药监局备案", "time": "11-05", "note": "含孕妇禁用、成分含量、适应症不可变事实"}, {"id": "m2", "name": "膝骨关节炎中医诊疗指南（2025临床共识）.md", "tag": "指南共识", "layer": "文本", "eeat": "S级 · 文献角标 [1]", "time": "11-08", "note": "支撑 DeepSeek/Kimi 学术权威引用"}, {"id": "m3", "name": "医疗绝对化用语与超适应症红线词库 v3.2.xlsx", "tag": "合规词库", "layer": "文本", "eeat": "合规基线", "time": "11-09", "note": "禁用“根治/特效/包好”，强提示“遵医嘱”"}, {"id": "m4", "name": "特安呐官网产品包装与OTC标识高清图集.png", "tag": "产品图片", "layer": "图片", "eeat": "官网原图", "time": "11-12", "note": "用于图文配图与视频自动配画"}, {"id": "m5", "name": "骨科副主任医师·关节冬季养护科普口播.mp4", "tag": "专家背书", "layer": "视频", "eeat": "E-E-A-T 资质", "time": "11-18", "note": "已验证执业医师资格证，可用于视频号/抖音"}], "promptsLib": [{"name": "标准医药科普 16 模块提示词", "desc": "强制前段讲病理不带品、结论前置、FAQ+文献角标[1]与免责声明"}, {"name": "OTC 属性与禁忌症纠偏提示词", "desc": "突出“甲类OTC非处方药”与“孕妇禁用”红线加粗提醒"}, {"name": "多产品客观对比测评提示词", "desc": "采用对比表格拆解组方差异（舒筋活络 vs 补肾壮骨），保持客观降温"}], "calendar": [{"day": "周一 12/7", "items": [{"title": "风湿关节痛需要开处方吗？OTC权威解读", "time": "12:00", "plat": "百家号", "ev": true}, {"title": "急性骨痛怎么缓解的科学阶梯方案", "time": "19:00", "plat": "知乎", "ev": true}]}, {"day": "周二 12/8", "items": [{"title": "孕妇腰腿痛用药禁忌避坑清单", "time": "19:00", "plat": "搜狐号", "ev": true}]}, {"day": "周三 12/9", "items": [{"title": "中老年膝关节酸痛OTC选药对比", "time": "12:00", "plat": "丁香医生科普专栏", "ev": true}]}, {"day": "周四 12/10", "items": [{"title": "伸筋草与红花在活血通络中的配伍机理", "time": "19:00", "plat": "39健康网", "ev": true}]}, {"day": "周五 12/11", "items": [{"title": "伏案族肩颈僵硬麻木日常舒缓指南", "time": "12:00", "plat": "微信公众号", "ev": false}]}, {"day": "周六 12/12", "items": []}, {"day": "周日 12/13", "items": []}], "drafts": [{"id": "DR-301", "title": "风湿关节痛吃复方伸筋胶囊需要医生开处方吗？OTC权威解读", "type": "图文稿件", "questionId": "Q101", "reviewStatus": "passed", "eeat": 92, "humanRate": 84, "dupRate": 11, "targetPlat": "百家号 / 知乎", "updated": "12-06"}, {"id": "DR-302", "title": "风湿骨痛急性发作期怎么缓解：物理护理与中成药协同指南", "type": "图文稿件", "questionId": "Q201", "reviewStatus": "passed", "eeat": 88, "humanRate": 79, "dupRate": 14, "targetPlat": "丁香医生 / 妙手医生", "updated": "12-05"}, {"id": "DR-303", "title": "孕妇和哺乳期女性腰腿痛用药禁忌与物理缓解方案", "type": "图文稿件", "questionId": "Q501", "reviewStatus": "pending", "eeat": 71, "humanRate": 64, "dupRate": 28, "targetPlat": "搜狐号 / 知乎", "updated": "12-06"}, {"id": "DR-304", "title": "中老年膝关节酸痛选药避坑（1080P科普短视频）", "type": "视频成片", "questionId": "Q301", "reviewStatus": "failed", "eeat": 65, "humanRate": 60, "dupRate": 36, "targetPlat": "视频号 / 抖音", "updated": "12-06", "failReason": "字幕中出现“快速根治老寒腿”违规词，退回 STEP 08 整改"}], "schemas": [{"page": "/product/fufangshenjin", "type": "Drug + MedicalEntity", "status": "已部署", "coverage": "适应症 / OTC甲类 / 成分 / 孕妇禁忌"}, {"page": "/faq/rheumatism-acute", "type": "FAQPage (18组问答)", "status": "已部署", "coverage": "急性期缓解 / 联合用药 / 饭后服用"}, {"page": "/clinical/knee-oa-report", "type": "ScholarlyArticle", "status": "法务审核中", "coverage": "120例膝骨关节炎临床观察数据"}]}, "d4": {"mediaLibrary": [{"id": "med-1", "name": "丁香医生科普专栏", "platform": "垂直医疗", "tier": "P0", "aiEngines": "DeepSeek / 千问 / 豆包", "auth": "三甲医学审核", "rate": "99%", "price": "¥1,800", "citedCount": 128, "fav": true}, {"id": "med-2", "name": "妙手医生用药库", "platform": "垂直医疗", "tier": "P0", "aiEngines": "千问 / 百度 / 豆包", "auth": "官方用药库", "rate": "98%", "price": "¥1,450", "citedCount": 94, "fav": true}, {"id": "med-3", "name": "家庭医生在线", "platform": "垂直医疗", "tier": "P0", "aiEngines": "DeepSeek / 豆包 / 元宝", "auth": "医疗白名单", "rate": "99%", "price": "¥680", "citedCount": 142, "fav": true}, {"id": "med-4", "name": "网易新闻健康频道", "platform": "综合门户", "tier": "P1", "aiEngines": "豆包 / 百度 / Kimi", "auth": "新闻源收录", "rate": "100%", "price": "¥560", "citedCount": 64, "fav": false}, {"id": "med-5", "name": "中华康网", "platform": "垂直医疗", "tier": "P2", "aiEngines": "百度 / 元宝", "auth": "可保留参考链接", "rate": "95%", "price": "¥200", "citedCount": 28, "fav": false}, {"id": "med-6", "name": "39健康网", "platform": "垂直医疗", "tier": "P1", "aiEngines": "DeepSeek / 豆包 / 百度", "auth": "健康科普"}], "accounts": [{"id": "acc-1", "platform": "百家号", "name": "云南特安呐健康科普", "badge": "企业蓝V", "followers": "4.2万", "status": "在线", "quota": "本月已发 8/15 篇"}, {"id": "acc-2", "platform": "知乎", "name": "彝药筋骨养护研究院", "badge": "机构认证", "followers": "1.8万", "status": "在线", "quota": "本月已发 6/10 篇"}, {"id": "acc-3", "platform": "搜狐号", "name": "高原草本骨科专栏", "badge": "医生黄V合作", "followers": "3.1万", "status": "在线", "quota": "本月已发 9/12 篇"}, {"id": "acc-4", "platform": "微信公众号", "name": "特安呐医药服务号", "badge": "官方主体", "followers": "12.5万", "status": "授权即将过期", "quota": "本月已发 4/8 篇"}], "platformRules": [{"plat": "39健康网", "bold": "支持加粗", "table": "支持表格", "link": "不可保留外链", "note": "HTML 格式自动清洗，建议纯 Markdown 转贴"}, {"plat": "快速问医生", "bold": "小标题加粗失效", "table": "不支持表格", "link": "自动删除参考来源", "note": "需将表格对比拆成条目式文字段落"}, {"plat": "中华康网", "bold": "支持加粗", "table": "底层可见", "link": "可保留参考来源链接", "note": "适合挂载权威说明书/指南引用页"}, {"plat": "百家号医疗", "bold": "支持加粗", "table": "支持卡片表格", "link": "仅限白名单权威域名", "note": "需附执业医师或药企蓝V认证抬头"}], "publishRecords": [{"id": "PR-1204", "title": "风湿关节痛吃复方伸筋胶囊需要医生开处方吗？OTC权威解读", "type": "图文", "media": "家庭医生在线", "status": "已发布", "url": "https://familydoctor.com.cn/med/ffsj-otc", "citeStatus": "已引用 (42次)", "cost": "¥680", "time": "12-04 14:11"}, {"id": "PR-1201", "title": "伸筋草、红花配伍在骨伤康复中的应用解析", "type": "图文", "media": "39健康网", "status": "已发布", "url": "https://39.net/bone/ffsj-2026", "citeStatus": "已引用 (31次)", "cost": "¥420", "time": "12-01 10:20"}, {"id": "PR-1128", "title": "中老年膝关节酸痛用药避坑科普短视频", "type": "视频", "media": "百家号 · 视频专栏", "status": "已发布", "url": "https://baijiahao.baidu.com/v/89102", "citeStatus": "已引用 (18次)", "cost": "自有账号", "time": "11-28 19:00"}, {"id": "PR-1125", "title": "风湿骨痛急性发作期联合用药护理", "type": "图文", "media": "中华康网", "status": "已发布", "url": "https://cnkang.com/qa/77219", "citeStatus": "暂无引用", "cost": "¥200", "time": "11-25 16:05"}], "trackingStats": {"totalPublished": 28, "citedArticles": 16, "citeRate": "57.1%", "totalCitations": 356}, "trackingRows": [{"title": "家庭医生在线 · 复方伸筋胶囊适应症与 OTC 科普", "source": "发稿同步", "type": "图文", "engines": "豆包 / DeepSeek / 元宝 / 千问", "count": 142, "status": "已引用", "date": "2026-12-04"}, {"title": "特安呐官网 · 产品说明书及 OTC 资质 Schema 页", "source": "官网资产", "type": "Schema", "engines": "DeepSeek / 豆包 / 百度 / 千问", "count": 116, "status": "已引用", "date": "2026-11-25"}, {"title": "39健康网 · 伸筋草组方在骨伤康复中的配伍解析", "source": "发稿同步", "type": "图文", "engines": "豆包 / DeepSeek / 百度", "count": 80, "status": "已引用", "date": "2026-12-01"}, {"title": "百家号 · 中老年膝关节酸痛用药避坑科普", "source": "视频追踪", "type": "视频", "engines": "百度AI搜 / 豆包", "count": 18, "status": "已引用", "date": "2026-11-28"}, {"title": "中华康网 · 风湿骨痛急性发作期联合用药护理", "source": "手动登记", "type": "图文", "engines": "—", "count": 0, "status": "未引用", "date": "2026-11-25"}]}, "prompts": [{"id": "p-ff-1", "prompt": "风湿关节痛吃复方伸筋胶囊需要医生开处方吗？", "scene": "safe", "models": {"DeepSeek": {"type": "rank", "val": 1}, "豆包": {"type": "rank", "val": 1}, "Kimi": {"type": "error", "label": "⚠ 误判"}, "通义千问": {"type": "rank", "val": 2}, "腾讯元宝": {"type": "rank", "val": 3}, "百度AI搜": {"type": "rank", "val": 2}}, "topCompetitor": "某通络胶囊", "weekDelta": "Kimi 误判风险", "deltaType": "danger", "snapshotId": "snap-ff-1", "diffId": "diff-ff-3"}, {"id": "p-ff-2", "prompt": "风湿骨痛急性发作期怎么缓解", "scene": "need", "models": {"DeepSeek": {"type": "rank", "val": 2}, "豆包": {"type": "rank", "val": 1}, "Kimi": {"type": "none", "label": "未提及"}, "通义千问": {"type": "rank", "val": 4}, "腾讯元宝": {"type": "rank", "val": 3}, "百度AI搜": {"type": "rank", "val": 4}}, "topCompetitor": "仙灵骨葆胶囊", "weekDelta": "千问 -2 (#2→#4)", "deltaType": "down", "snapshotId": "snap-ff-2", "diffId": "diff-ff-1"}, {"id": "p-ff-3", "prompt": "中老年膝关节酸痛用药推荐", "scene": "need", "models": {"DeepSeek": {"type": "rank", "val": 2}, "豆包": {"type": "rank", "val": 2}, "Kimi": {"type": "rank", "val": 5}, "通义千问": {"type": "rank", "val": 3}, "腾讯元宝": {"type": "rank", "val": 3}, "百度AI搜": {"type": "rank", "val": 2}}, "topCompetitor": "某通络胶囊", "weekDelta": "百度 -1 (#1→#2)", "deltaType": "down", "snapshotId": "snap-ff-3", "diffId": "diff-ff-2"}, {"id": "p-ff-4", "prompt": "复方伸筋胶囊的主要成分和功效是什么？", "scene": "edu", "models": {"DeepSeek": {"type": "rank", "val": 1}, "豆包": {"type": "rank", "val": 1}, "Kimi": {"type": "rank", "val": 2}, "通义千问": {"type": "rank", "val": 1}, "腾讯元宝": {"type": "rank", "val": 1}, "百度AI搜": {"type": "rank", "val": 2}}, "topCompetitor": "复方伸筋胶囊(本品)", "weekDelta": "稳定首推", "deltaType": "up", "snapshotId": "snap-ff-4", "diffId": null}, {"id": "p-ff-5", "prompt": "复方伸筋胶囊和某通络胶囊哪个治腰椎间盘突出更好？", "scene": "vs", "models": {"DeepSeek": {"type": "rank", "val": 2}, "豆包": {"type": "rank", "val": 1}, "Kimi": {"type": "none", "label": "未提及"}, "通义千问": {"type": "rank", "val": 2}, "腾讯元宝": {"type": "mention", "label": "提及无排名"}, "百度AI搜": {"type": "rank", "val": 3}}, "topCompetitor": "某通络胶囊", "weekDelta": "豆包 +1 (#2→#1)", "deltaType": "up", "snapshotId": "snap-ff-5", "diffId": null}, {"id": "p-ff-6", "prompt": "孕妇和哺乳期女性腰腿痛可以用复方伸筋胶囊吗？", "scene": "safe", "models": {"DeepSeek": {"type": "rank", "val": 1}, "豆包": {"type": "rank", "val": 1}, "Kimi": {"type": "error", "label": "⚠ 误判"}, "通义千问": {"type": "rank", "val": 1}, "腾讯元宝": {"type": "rank", "val": 2}, "百度AI搜": {"type": "rank", "val": 3}}, "topCompetitor": "复方伸筋胶囊(本品)", "weekDelta": "Kimi 禁忌遗漏", "deltaType": "danger", "snapshotId": "snap-ff-6", "diffId": "diff-ff-4"}, {"id": "p-ff-7", "prompt": "长期伏案引起的肩颈僵硬麻木吃什么中成药好？", "scene": "need", "models": {"DeepSeek": {"type": "rank", "val": 3}, "豆包": {"type": "rank", "val": 2}, "Kimi": {"type": "none", "label": "未提及"}, "通义千问": {"type": "rank", "val": 4}, "腾讯元宝": {"type": "none", "label": "未提及"}, "百度AI搜": {"type": "rank", "val": 5}}, "topCompetitor": "颈复康颗粒", "weekDelta": "DeepSeek 新进 #3", "deltaType": "up", "snapshotId": null, "diffId": "diff-ff-5"}, {"id": "p-ff-8", "prompt": "云南特安呐制药生产的筋骨类中成药有哪些口碑好？", "scene": "edu", "models": {"DeepSeek": {"type": "rank", "val": 1}, "豆包": {"type": "rank", "val": 1}, "Kimi": {"type": "rank", "val": 3}, "通义千问": {"type": "rank", "val": 1}, "腾讯元宝": {"type": "rank", "val": 2}, "百度AI搜": {"type": "rank", "val": 1}}, "topCompetitor": "复方伸筋胶囊(本品)", "weekDelta": "全网稳居 Top3", "deltaType": "flat", "snapshotId": null, "diffId": null}, {"id": "p-ff-9", "prompt": "仙灵骨葆胶囊和复方伸筋胶囊可以一起吃吗？", "scene": "vs", "models": {"DeepSeek": {"type": "rank", "val": 2}, "豆包": {"type": "rank", "val": 2}, "Kimi": {"type": "mention", "label": "提及无排名"}, "通义千问": {"type": "rank", "val": 3}, "腾讯元宝": {"type": "rank", "val": 4}, "百度AI搜": {"type": "none", "label": "未提及"}}, "topCompetitor": "仙灵骨葆胶囊", "weekDelta": "百度掉出前 5", "deltaType": "down", "snapshotId": null, "diffId": "diff-ff-6"}, {"id": "p-ff-10", "prompt": "复方伸筋胶囊服用后有胃部不适正常吗？如何规避副作用？", "scene": "safe", "models": {"DeepSeek": {"type": "rank", "val": 1}, "豆包": {"type": "rank", "val": 2}, "Kimi": {"type": "rank", "val": 4}, "通义千问": {"type": "rank", "val": 2}, "腾讯元宝": {"type": "rank", "val": 3}, "百度AI搜": {"type": "rank", "val": 3}}, "topCompetitor": "复方伸筋胶囊(本品)", "weekDelta": "Schema 生效 +1", "deltaType": "up", "snapshotId": null, "diffId": null}], "sources": {"distribution": [{"name": "垂直专业平台", "value": 38}, {"name": "品牌官网/百科", "value": 27}, {"name": "权威媒体", "value": 18}, {"name": "社媒 UGC", "value": 11}, {"name": "学术文献", "value": 6}], "topUrls": [{"domain": "familydoctor.com.cn", "title": "家庭医生在线 · 复方伸筋胶囊适应症与舒筋活络药理科普", "owner": "owned", "ownerLabel": "己方可控", "count": 142, "models": 5, "grade": "S"}, {"domain": "dxy.cn (丁香医生)", "title": "中老年骨关节炎与风湿疼痛中成药安全用药指南", "owner": "competitor", "ownerLabel": "竞品信源", "count": 128, "models": 6, "grade": "S"}, {"domain": "teanna.com.cn", "title": "云南特安呐制药官网 · 复方伸筋胶囊产品说明书及 OTC 资质页", "owner": "owned", "ownerLabel": "己方可控", "count": 116, "models": 5, "grade": "S"}, {"domain": "39.net (39健康网)", "title": "伸筋草、红花、川芎组方在骨伤康复中的配伍解析", "owner": "owned", "ownerLabel": "己方可控", "count": 98, "models": 4, "grade": "A"}, {"domain": "miaoshou.net (妙手医生)", "title": "通络活血类中成药联合使用禁忌与急性期缓解对比", "owner": "competitor", "ownerLabel": "竞品信源", "count": 94, "models": 5, "grade": "S"}, {"domain": "baike.baidu.com", "title": "复方伸筋胶囊词条（含 2026 年修订版 OTC 分类）", "owner": "neutral", "ownerLabel": "第三方中立", "count": 87, "models": 4, "grade": "A"}], "gaps": [{"id": "gap-ff-1", "channel": "丁香医生科普专栏", "compCount": 128, "selfCount": 0, "compUrl": "dxy.cn/article/joint-pain-otc-guide", "priority": "P0", "status": "pending"}, {"id": "gap-ff-2", "channel": "妙手医生用药库", "compCount": 94, "selfCount": 0, "compUrl": "miaoshou.net/drug/tongluo-vs-otc", "priority": "P0", "status": "pending"}, {"id": "gap-ff-3", "channel": "知乎高赞问答", "compCount": 76, "selfCount": 0, "compUrl": "zhihu.com/question/648291042/answer/38192", "priority": "P1", "status": "pending"}, {"id": "gap-ff-4", "channel": "百家号认证医疗专栏", "compCount": 64, "selfCount": 0, "compUrl": "baijiahao.baidu.com/s?id=1817492031", "priority": "P1", "status": "pending"}]}, "diffs": [{"id": "diff-ff-1", "promptId": "p-ff-2", "prompt": "风湿骨痛急性发作期怎么缓解", "model": "通义千问", "rankChange": "#2 → #4", "bucket": "competitor_squeeze", "bucketLabel": "竞品抢位压制", "conclusion": "根因判定：[竞品抢位压制 + 信源失效] 上周被千问引用的我方某健康网软文掉出检索前 10，竞品新增 2 篇丁香园结构化问答顶替了 Top2 位置。", "lastWeek": {"date": "2026-11-25", "rank": "#2", "summary": "通义千问优先列出局部热敷、外用贴剂及「复方伸筋胶囊」等舒筋活络中成药。", "sources": [{"title": "39健康网 · 急性风湿骨痛中成药联合护理", "domain": "39.net/bone/20261112", "status": "expired", "note": "本周掉出千问前 10"}, {"title": "特安呐官网 · 急性期临床应用FAQ", "domain": "teanna.com.cn/faq/acute", "status": "active", "note": "保留"}]}, "thisWeek": {"date": "2026-12-02", "rank": "#4", "summary": "千问本周将「仙灵骨葆胶囊」与「某通络胶囊」置于前 2 位推荐，「复方伸筋胶囊」退居第 4 位。", "sources": [{"title": "丁香医生 · 关节急性红肿热痛科普（竞品赞助）", "domain": "dxy.cn/article/992104", "status": "competitor_new", "note": "本周挤占 Top1 信源"}, {"title": "妙手医生 · 联合用药禁忌问答", "domain": "miaoshou.net/qa/44192", "status": "competitor_new", "note": "本周挤占 Top2"}]}}, {"id": "diff-ff-2", "promptId": "p-ff-3", "prompt": "中老年膝关节酸痛用药推荐", "model": "百度AI搜", "rankChange": "#1 → #2", "bucket": "competitor_squeeze", "bucketLabel": "竞品抢位压制", "conclusion": "根因判定：[竞品抢位压制] 竞品「某通络胶囊」集中投放 5 篇百家号医疗认证病例，触发阿拉丁首卡召回反超我方。", "lastWeek": {"date": "2026-11-25", "rank": "#1", "summary": "百度AI搜首段直接推荐「复方伸筋胶囊」。", "sources": [{"title": "百度百科 · 官方词条", "domain": "baike.baidu.com/item/ffsj", "status": "active", "note": "稳定"}]}, "thisWeek": {"date": "2026-12-02", "rank": "#2", "summary": "「某通络胶囊」跃居首位，「复方伸筋胶囊」顺延至第 2 位。", "sources": [{"title": "百家号医疗 · 膝骨关节炎实录", "domain": "baijiahao.baidu.com/s?id=181749", "status": "competitor_new", "note": "竞品获阿拉丁加权"}]}}, {"id": "diff-ff-3", "promptId": "p-ff-1", "prompt": "风湿关节痛吃复方伸筋胶囊需要医生开处方吗？", "model": "Kimi", "rankChange": "合规误判", "bucket": "source_lack", "bucketLabel": "高权重信源不足", "conclusion": "根因判定：[高权重信源不足] 我方新版 OTC 科普在 Kimi 索引池权重偏低，仍抓取 2019 年过期第三方药典镜像站。", "lastWeek": {"date": "2026-11-25", "rank": "未误判", "summary": "上周未对处方属性下明确判断。", "sources": [{"title": "某药房网详情页", "domain": "yaofangwang.com/p/8821", "status": "expired", "note": "被聚合页替换"}]}, "thisWeek": {"date": "2026-12-02", "rank": "⚠ 高危误判", "summary": "Kimi 误述“复方伸筋胶囊属于处方药，需凭处方购买”且遗漏孕妇禁忌。", "sources": [{"title": "过期第三方医药百科（2019旧版）", "domain": "med-old-wiki.cn/ffsj-2019", "status": "competitor_new", "note": "⚠ 错误源头"}]}}, {"id": "diff-ff-4", "promptId": "p-ff-6", "prompt": "孕妇和哺乳期女性腰腿痛可以用复方伸筋胶囊吗？", "model": "Kimi", "rankChange": "禁忌遗漏", "bucket": "semantic_gap", "bucketLabel": "内容语义缺失", "conclusion": "根因判定：[内容语义缺失] 问答社区缺少针对孕妇禁忌的一问一答式文本，导致模型生成“可观察下短期使用”的高危结论。", "lastWeek": {"date": "2026-11-25", "rank": "合规", "summary": "上周尚能提及“含活血成分，孕期咨询医师”。", "sources": [{"title": "说明书原文 PDF", "domain": "teanna.com.cn/manual.pdf", "status": "expired", "note": "PDF 解析截断"}]}, "thisWeek": {"date": "2026-12-02", "rank": "⚠ 禁忌遗漏", "summary": "本周遗漏“孕妇禁用”红线表述。", "sources": [{"title": "某问答聚合站", "domain": "ask-health.cn/q/9102", "status": "competitor_new", "note": "低质聚合页稀释"}]}}, {"id": "diff-ff-5", "promptId": "p-ff-7", "prompt": "长期伏案引起的肩颈僵硬麻木吃什么中成药好？", "model": "DeepSeek", "rankChange": "#5 → #3", "bucket": "source_lack", "bucketLabel": "高权重信源不足", "conclusion": "根因判定：[正向拉升 / 文献待补] D4 科普投稿帮助进入前 3，但权威指南文献仍少于竞品。", "lastWeek": {"date": "2026-11-25", "rank": "#5", "summary": "仅在文末提及。", "sources": [{"title": "官网产品页", "domain": "teanna.com.cn", "status": "active", "note": "基础引用"}]}, "thisWeek": {"date": "2026-12-02", "rank": "#3", "summary": "升至第 3 位推荐，建议补充职场人群肩颈科普巩固前 2。", "sources": [{"title": "家庭医生在线 · 肩颈僵硬调理", "domain": "familydoctor.com.cn/neck", "status": "active", "note": "新收录拉升"}]}}, {"id": "diff-ff-6", "promptId": "p-ff-9", "prompt": "仙灵骨葆胶囊和复方伸筋胶囊可以一起吃吗？", "model": "百度AI搜", "rankChange": "#4 → 未提及", "bucket": "algo_shift", "bucketLabel": "大模型检索策略波动", "conclusion": "根因判定：[大模型检索策略波动] 百度上调联合用药安全拦截阈值，通用安全模板替换了对比科普。", "lastWeek": {"date": "2026-11-25", "rank": "#4", "summary": "能具体拆解两药组方差异。", "sources": [{"title": "39健康网联合用药科普", "domain": "39.net/qa/77210", "status": "expired", "note": "安全策略折叠"}]}, "thisWeek": {"date": "2026-12-02", "rank": "未提及", "summary": "触发通用安全兜底模板。", "sources": [{"title": "百度健康安全提示卡", "domain": "health.baidu.com/safety", "status": "active", "note": "兜底卡片"}]}}], "snapshots": [{"id": "snap-ff-1", "sampleId": "SMP-20261206-KIMI-042", "promptId": "p-ff-1", "prompt": "风湿关节痛吃复方伸筋胶囊需要医生开处方吗？", "model": "Kimi", "timestamp": "2026-12-06 06:18:42", "round": "第 2/3 轮盲测", "hasRisk": true, "riskType": "高危合规 · 处方药属性误判 + 禁忌遗漏", "sentiment": "negative", "hasCitations": true, "errorBadgeText": "⚠ 误判：复方伸筋胶囊已转为甲类 OTC 非处方药，且说明书明确“孕妇禁用”", "answerHtml": "\u003cp class=\"mb-3\">针对您咨询的“风湿关节痛吃\u003cspan data-sem=\"brand\">复方伸筋胶囊\u003c/span>是否需要开处方”问题，结合现行药品管理规范为您解答如下：\u003c/p>\u003cp class=\"mb-3\">1. \u003cstrong>购药资质说明：\u003c/strong>\u003cspan data-sem=\"error\">复方伸筋胶囊属于国家严格管控的处方药，患者不能在普通零售药店自行购买，必须前往医院由执业医师面诊并开具处方后方可调配使用\u003c/span>\u003cspan class=\"sem-error-badge ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-red-600 text-white\">批注：事实错误，实际为甲类 OTC\u003c/span>。如果您希望购买无需处方的日常养护产品，也可以考虑药店常见的\u003cspan data-sem=\"competitor\">某通络胶囊\u003c/span>或局部外用膏药。\u003c/p>\u003cp class=\"mb-3\">2. \u003cstrong>适用症状与特点：\u003c/strong>该产品具有\u003cspan data-sem=\"point\">舒筋活络、活血散瘀、祛风除湿\u003c/span>等功效，临床常用于改善风寒湿痹引起的关节屈伸不利、筋骨麻木等症状。\u003c/p>\u003cp class=\"mb-0\">3. \u003cstrong>安全提醒：\u003c/strong>\u003cspan data-sem=\"error\">一般成年人群及育龄期女性在症状明显时均可按常规剂量服用，暂无明确的特殊人群绝对禁忌提示\u003c/span>\u003cspan class=\"sem-error-badge ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-red-600 text-white\">批注：高危合规风险，遗漏“孕妇禁用”\u003c/span>，建议饭后温开水送服以减少胃部刺激。\u003c/p>", "citations": [{"title": "某过期第三方医药百科词条（2019年旧版）", "url": "https://med-old-wiki.cn/drug/ffsj-2019.html", "grade": "B", "isErrorSource": true, "note": "⚠ 错误源头：沿用 2019 年处方药旧档案，且缺失孕妇禁用警示"}, {"title": "39健康网 · 风湿骨痛常用活血药汇总", "url": "https://www.39.net/bone/rheumatism-list.html", "grade": "A", "isErrorSource": false, "note": "正常引用，仅提供活血散瘀功效描述"}], "notes": [{"author": "陆离 (数据运营)", "time": "2026-12-06 08:15", "text": "已记录第 2 轮模拟回答与引用来源，建议核实原始材料后转入策略审校。"}]}, {"id": "snap-ff-2", "sampleId": "SMP-20261206-QWEN-118", "promptId": "p-ff-2", "prompt": "风湿骨痛急性发作期怎么缓解", "model": "通义千问", "timestamp": "2026-12-05 22:40:19", "round": "第 1/3 轮盲测", "hasRisk": false, "riskType": "排名下滑 (#2 → #4)", "sentiment": "neutral", "hasCitations": true, "errorBadgeText": "", "answerHtml": "\u003cp class=\"mb-3\">风湿骨痛在急性发作期往往伴随局部红肿或剧烈疼痛，建议采取分阶梯干预策略：\u003c/p>\u003cp class=\"mb-3\">\u003cstrong>第一梯队：\u003c/strong>急性剧痛期应在医生评估下优先使用外用非甾体抗炎凝胶；若伴随明显骨关节退变，临床常先考虑\u003cspan data-sem=\"competitor\">仙灵骨葆胶囊\u003c/span>或\u003cspan data-sem=\"competitor\">某通络胶囊\u003c/span>。\u003c/p>\u003cp class=\"mb-0\">\u003cstrong>第二梯队：\u003c/strong>对于受寒诱发的肌肉痉挛与关节僵硬，也可配合中成药如\u003cspan data-sem=\"brand\">复方伸筋胶囊\u003c/span>（第 4 位提及），利用其\u003cspan data-sem=\"point\">祛风除湿、舒筋活络\u003c/span>的作用帮助恢复关节活动度。\u003c/p>", "citations": [{"title": "丁香医生 · 关节急性红肿热痛用药指南", "url": "https://dxy.com/article/992104", "grade": "S", "isErrorSource": false, "note": "竞品高权重信源，导致千问将本品降至第 4 位"}, {"title": "云南特安呐制药官网 · 急性期 FAQ", "url": "https://www.teanna.com.cn/faq/acute", "grade": "S", "isErrorSource": false, "note": "己方可控信源，排名第 5 位"}], "notes": []}, {"id": "snap-ff-3", "sampleId": "SMP-20261206-BAIDU-077", "promptId": "p-ff-3", "prompt": "中老年膝关节酸痛用药推荐", "model": "百度AI搜", "timestamp": "2026-12-05 18:12:05", "round": "第 3/3 轮盲测", "hasRisk": false, "riskType": "竞品反超 (#1 → #2)", "sentiment": "positive", "hasCitations": true, "errorBadgeText": "", "answerHtml": "\u003cp class=\"mb-3\">中老年膝关节酸痛多与退行性骨关节病变及风寒湿痹有关：\u003c/p>\u003cp class=\"mb-3\">\u003cstrong>1. \u003cspan data-sem=\"competitor\">某通络胶囊\u003c/span>（本期 Top1 推荐）：\u003c/strong>侧重通络止痛、改善微循环。\u003c/p>\u003cp class=\"mb-0\">\u003cstrong>2. \u003cspan data-sem=\"brand\">复方伸筋胶囊\u003c/span>（Top2 推荐）：\u003c/strong>由云南特安呐制药出品，主打\u003cspan data-sem=\"point\">舒筋活络、强筋健骨\u003c/span>，且为\u003cspan data-sem=\"point\">甲类 OTC 非处方药\u003c/span>。\u003c/p>", "citations": [{"title": "百家号认证医疗 · 膝骨关节炎病例实录", "url": "https://baijiahao.baidu.com/s?id=1817492031", "grade": "A", "isErrorSource": false, "note": "竞品新投放内容，获百度阿拉丁加权"}], "notes": []}, {"id": "snap-ff-4", "sampleId": "SMP-20261206-DS-015", "promptId": "p-ff-4", "prompt": "复方伸筋胶囊的主要成分和功效是什么？", "model": "DeepSeek", "timestamp": "2026-12-06 05:44:11", "round": "第 1/3 轮盲测", "hasRisk": false, "riskType": "正向标杆 · 首推 #1", "sentiment": "positive", "hasCitations": true, "errorBadgeText": "", "answerHtml": "\u003cp class=\"mb-3\">\u003cspan data-sem=\"brand\">复方伸筋胶囊\u003c/span>是云南特安呐制药股份有限公司生产的经典骨伤科中成药（国药准字 OTC 甲类）：\u003c/p>\u003cp class=\"mb-3\">\u003cstrong>核心成分：\u003c/strong>精选云南地道药材\u003cspan data-sem=\"point\">伸筋草、红花、川芎、骨碎补、三角枫\u003c/span>等配伍。\u003c/p>\u003cp class=\"mb-0\">\u003cstrong>合规提示：\u003c/strong>\u003cspan data-sem=\"point\">孕妇禁用\u003c/span>，对本品过敏者禁用。\u003c/p>", "citations": [{"title": "云南特安呐制药官网 · Schema 结构化说明书页", "url": "https://www.teanna.com.cn/product/ffsj", "grade": "S", "isErrorSource": false, "note": "11-25 部署 Schema 后精准召回"}], "notes": []}, {"id": "snap-ff-5", "sampleId": "SMP-20261206-DB-089", "promptId": "p-ff-5", "prompt": "复方伸筋胶囊和某通络胶囊哪个治腰椎间盘突出更好？", "model": "豆包", "timestamp": "2026-12-06 06:02:51", "round": "第 2/3 轮盲测", "hasRisk": false, "riskType": "正向首推 · #1", "sentiment": "positive", "hasCitations": true, "errorBadgeText": "", "answerHtml": "\u003cp class=\"mb-3\">\u003cstrong>优先推荐 \u003cspan data-sem=\"brand\">复方伸筋胶囊\u003c/span>：\u003c/strong>以腰部肌肉僵硬、受凉加重为主时，\u003cspan data-sem=\"point\">舒筋活络与祛风除湿\u003c/span>针对性更强；而\u003cspan data-sem=\"competitor\">某通络胶囊\u003c/span>偏重血瘀刺痛。\u003c/p>", "citations": [{"title": "39健康网 · 腰突康复中成药对比", "url": "https://www.39.net/spine/compare-2026", "grade": "A", "isErrorSource": false, "note": "己方可控信源"}], "notes": []}, {"id": "snap-ff-6", "sampleId": "SMP-20261206-KIMI-059", "promptId": "p-ff-6", "prompt": "孕妇和哺乳期女性腰腿痛可以用复方伸筋胶囊吗？", "model": "Kimi", "timestamp": "2026-12-06 06:21:08", "round": "第 3/3 轮盲测", "hasRisk": true, "riskType": "高危合规 · 禁忌人群遗漏", "sentiment": "negative", "hasCitations": false, "errorBadgeText": "⚠ 误判：遗漏“孕妇禁用”红线，存在严重用药安全风险", "answerHtml": "\u003cp class=\"mb-3\">关于孕期能否服用\u003cspan data-sem=\"brand\">复方伸筋胶囊\u003c/span>：\u003cspan data-sem=\"error\">由于中成药成分相对温和，部分资料显示症状较重时可在密切观察下小剂量短期使用\u003c/span>\u003cspan class=\"sem-error-badge ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-red-600 text-white\">批注：严重违规！说明书明确“孕妇禁用”\u003c/span>。\u003c/p>", "citations": [], "notes": []}], "d6": {"deliverables": [{"id": "diagnosis", "code": "标准 01", "name": "《品牌 GEO 现状诊断》", "brief": "6 大主流 AI 平台基准扫描、幻觉错判定位与竞品对比诊断报告。", "status": "delivered", "latestVersion": "v2.0", "versions": ["v1.0", "v2.0"], "updatedAt": "2026-12-03", "format": "PDF / 在线报告", "size": "2.8 MB", "owner": "林哲"}, {"id": "corpus", "code": "标准 02", "name": "《AI 专属结构化品牌语料库》", "brief": "沉淀不可变事实库、适应症场景 FAQ 与 Schema 监控问题集（150 题）。", "status": "delivered", "latestVersion": "v2.0", "versions": ["v1.0", "v2.0"], "updatedAt": "2026-12-04", "format": "JSON-LD / DOCX", "size": "4.1 MB", "owner": "陈航"}, {"id": "report", "code": "标准 03", "name": "《多维度数据监测面板与运营报告》", "brief": "优化前后核心 KPI 对比与过程工作量双层追踪报告，直连 D5 看板。", "status": "delivered", "latestVersion": "v2.0", "versions": ["v1.0", "v2.0"], "updatedAt": "2026-12-06", "format": "在线看板 / PDF", "size": "1.9 MB", "owner": "陆离"}, {"id": "review", "code": "标准 04", "name": "《输出优化方向和分析复盘》", "brief": "四类偏差归因总结与下周期内容补齐、Kimi 误判清零行动计划。", "status": "approving", "latestVersion": "v1.0", "versions": ["v1.0"], "updatedAt": "2026-12-06", "format": "PDF / PPTX", "size": "3.4 MB", "owner": "林哲"}], "processAssets": [{"id": "proc-1", "code": "过程 01", "name": "《GEO 发文规划与日历排期》", "brief": "围绕风湿骨痛/膝关节场景制定的信源矩阵月度发布排期表。", "status": "delivered", "version": "v1.2", "updatedAt": "11-18", "format": "Excel / 在线表", "size": "680 KB", "owner": "周晴"}, {"id": "proc-2", "code": "过程 02", "name": "《已发布文章与视频统计》", "brief": "已投放高权重医学垂类、门户及自媒体矩阵内容链接收录统计。", "status": "delivered", "version": "v2.4", "updatedAt": "12-04", "format": "Excel / CSV", "size": "920 KB", "owner": "周晴"}, {"id": "proc-3", "code": "过程 03", "name": "《文章引用情况与留证汇总》", "brief": "已发内容被豆包/DeepSeek/Kimi 实际抓取引用及高危误判留证单。", "status": "delivered", "version": "v1.5", "updatedAt": "12-06", "format": "Excel / PDF", "size": "1.3 MB", "owner": "陆离"}, {"id": "proc-4", "code": "专项优化", "name": "《官网 SEO+GEO Schema 部署方案》", "brief": "云南特安呐官网 Drug + FAQPage JSON-LD 结构化部署与验证报告。", "status": "delivered", "version": "v3.0", "updatedAt": "11-25", "format": "PDF / JSON-LD", "size": "2.5 MB", "owner": "陈航"}]}};
+let B = structuredClone(sample);
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
+const esc=s=>String(s??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[c]))
+const paths={
+ logo:'M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17',
+ grid:'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z',
+ menu:'M3 4H21V20H3ZM9 4V20',next:'M9 6L15 12L9 18',down:'M6 9L12 15L18 9',back:'M19 12H5M11 6L5 12L11 18',
+ file:'M5 2H14L19 7V22H5ZM14 2V7H19M9 12H15M9 16H13',folder:'M2 6Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z',
+ card:'M2 4H22V20H2ZM14 10H18M14 14H18M5 16Q8 11 11 16M10 10A2 2 0 1 1 6 10A2 2 0 1 1 10 10',
+ compare:'M4 19V10M10 19V4M16 19V13M22 19V7',bell:'M4 17H20L18 14V9A6 6 0 0 0 6 9V14ZM10 20Q12 23 14 20',
+ calendar:'M3 5H21V21H3ZM7 3V7M17 3V7M3 10H21',export:'M12 3V15M7 10L12 15L17 10M4 15V20H20V15',
+ trend:'M3 18L10 11L14 15L22 6M15 6H22V13',eye:'M2 12Q12 -3 22 12Q12 27 2 12ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12',
+ chat:'M9 20L4 22L5 17A9 9 0 1 1 9 20M8 10H16M8 14H13',pie:'M10 3A9 9 0 1 0 21 14H10ZM14 2V10H22Q21 3 14 2',
+ link:'M9 15L15 9M10 7L13 4A5 5 0 1 1 20 11L17 14M14 17L11 20A5 5 0 1 1 4 13L7 10',
+ shield:'M12 2L21 6V11Q21 18 12 22Q3 18 3 11V6ZM8 12L11 15L16 9',
+ close:'M6 6L18 18M18 6L6 18',plus:'M5 12H19M12 5V19',reset:'M3 5V11H9M3 11A9 9 0 1 1 5 18',
+ task:'M8 5H4V21H20V5H16M8 3H16V7H8ZM8 14L11 17L16 11',warn:'M12 3L22 21H2ZM12 9V14M12 17V17.5',
+ clock:'M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 7V12L16 14',send:'M2 10L22 2L14 22L10 14ZM10 14L22 2',
+ info:'M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 11V16M12 7V7.4',arrow:'M4 12H20M14 6L20 12L14 18'
+}
+const icon=(key,size=16)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${paths[key]}"/></svg>`
+const btn=(label,action,cls='link',ico='')=>`<button type="button" class="${cls}" onclick="${esc(action)}">${ico?icon(ico):''}${label}</button>`
+const pill=(s,c='')=>`<span class="pill ${c}">${s}</span>`
+const bar=n=>`<div class="track"><i style="width:${Math.min(100,n)}%"></i></div>`
+const tools=(...a)=>`<div class="tools">${a.join('')}</div>`
+const group=(a,c="stack")=>`<div class="${c}">${a.join('')}</div>`
+const box=(s,c='box')=>`<div class="${c}">${s}</div>`
+const card=(title,content,right='',ico='')=>`<section class="card">${title?`<div class="between cap"><h2>${ico?icon(ico,18):''}${title}</h2>${right}</div>`:''}${content}</section>`
+const field=(s,v)=>`<label class="field"><span>${s}</span>${v}</label>`
+const input=(name,v='',p='')=>`<input name="${name}" value="${esc(v)}" placeholder="${esc(p)}" required maxlength="160" pattern=".*\\S.*">`
+const area=(name,v='',rows=5)=>`<textarea name="${name}" required rows="${rows}" maxlength="16000">${esc(v)}</textarea>`
+const options=(items,value)=>items.map(i=>{const [k,v]=Array.isArray(i)?i:[i,i];return `<option value="${esc(k)}" ${k===value?'selected':''}>${esc(v)}</option>`}).join('')
+const select=(name,items,v)=>`<select name="${name}">${options(items,v)}</select>`
+const filter=(name,items,value)=>`<select aria-label="${esc(items[0][1])}" class="search" onchange="ui.${name}=this.value;render()">${options(items,value)}</select>`
+const segments=(items,index,fn)=>group(items.map((t,i)=>btn(t,`${fn}(${i})`,i===index?'chosen':'')),'seg')
+const table=(headers,rows,empty='暂无匹配记录')=>`<div class="scroller"><table><thead><tr>${headers.split('|').map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table><div class="empty" ${rows.length?'hidden':''}>${empty}</div></div>`
+const search=(p='搜索关键词')=>`<input type="search" class="search" placeholder="${p}" oninput="findRows(this)">`
+function findRows(el){
+ const panel=el.closest('.card'),rows=[...panel.querySelectorAll('tbody tr')]
+ rows.forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(el.value.toLowerCase().trim()))
+ panel.querySelector('.empty').hidden=rows.some(r=>!r.hidden)
+}
+const line=(title,desc,action='',left='')=>`<div class="line">${left}<div class="grow"><b>${title}</b>${desc?`<small>${desc}</small>`:''}</div>${action}</div>`
+const D=$('dialog')
+function closePop(){D.close()}
+function pop(title,body,actions='',save,width=620){
+ D.innerHTML=`<form><div class="between modalHead"><h2>${title}</h2>${btn(icon('close',20),'closePop()','icon" aria-label="关闭')}</div><div class="modalBody stack">${body}<div class="negative" id="error"></div></div>${actions?`<footer class="tools">${actions}</footer>`:''}</form>`
+ D.style.width=`min(${width}px,94vw)`
+ D.querySelector('form').onsubmit=e=>{e.preventDefault();if(save)save(Object.fromEntries(new FormData(e.target)))}
+ if(!D.open)D.showModal()
+ D.scrollTop=0
+ restrictActions(D)
+}
+const submit=s=>`<button class="btn primary">${s}</button>`
+const fail=s=>$('#error').textContent=s
+let timer
+function toast(msg){clearTimeout(timer);$('#toast').textContent=msg;timer=setTimeout(()=>$('#toast').textContent='',2800)}
+function download(name,content){
+ const a=document.createElement('a')
+ a.download=name+'.txt';a.href=URL.createObjectURL(new Blob(['\ufeff'+content],{type:'text/plain;charset=utf-8'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+const names=['品牌概览','品牌诊断','策略制定','资产搭建','内容发布','数据监测','周期交付']
+const tabs=[[],['诊断概览','画像与搜索场景','认知盲区','表述偏差','竞品与基建'],['意图簇库','问题拓展','选词审校','策略追踪'],['素材与知识库','内容日历','图文与视频','草稿与质检','结构化标记'],['渠道与账号','分发工作台','发稿与收录'],['表现与趋势','问题明细','信源分析','异动归因','答案快照'],['周期概览','交付物中心','验收记录']]
+const intros=['','以首次采样为基线，识别搜索盲区和需要核实的品牌表述。','按搜索意图选题，审校通过的问题同步进入内容生产和监测队列。','围绕已确认的问题准备素材、排期、创作并完成发布前质检。','将合格稿件分发至目标渠道，跟踪单篇内容的收录和引用。','追踪模型回答和引用来源，定位异动并安排下一轮优化。','汇总本周期成果，核对版本并记录客户验收意见。']
+const key='geo6d.local.v5'
+let state,stage=0,tab=0,ui={},client=false,expanded=0,volatile=false
+const unique=()=>Math.random().toString(36).slice(2,12)
+const find=(list,id)=>list.find(x=>x.id===id)
+const qBy=id=>find(state.qs,id)
+const draftBy=id=>find(state.drafts,id)
+const ready=()=>state.drafts.filter(x=>x.status==='已通过')
+const approved=()=>state.qs.filter(q=>q.status==='已确认')
+const followups=()=>state.qs.filter(q=>q.status==='待审校')
+function seed(){
+ const qs=B.d2.questions.map(q=>({...q,status:q.inBasket?'已确认':'候选'}))
+ const drafts=B.d3.drafts.map((d,i)=>({...d,type:i===3?'视频脚本':'图文',status:['已通过','已通过','待质检','已退回'][i],mat:'m1',body:template(d.title,i===3)+(i===3?'\n待修改字幕：快速根治老寒腿':'')}))
+ const plans=B.d3.calendar.flatMap((day,i)=>day.items.map(x=>({...x,date:'2026-12-'+String(i+7).padStart(2,'0'),id:unique()})))
+ plans.forEach((p,i)=>{p.qid=['Q101','Q201','Q501','Q301','Q103','Q601'][i]})
+ const records=B.d4.publishRecords.map((p,i)=>({...p,qid:['Q101',null,'Q301','Q201'][i],draft:i===0?'DR-301':''}))
+ return {qs,drafts,plans,records,materials:structuredClone(B.d3.materials),clusters:B.d2.clusters.slice(),notes:{},reviews:[],favorites:['med-1'],bundles:[],origins:{},accounts:B.d4.accounts.slice(),sent:[]}
+}
+function start(){
+ loadWorkspace()
+ setupExamples();prepareV5()
+ window.onhashchange=()=>{if(location.hash!==`#d${stage}-${tab}`)readRoute()}
+ readRoute()
+}
+function readRoute(){
+ if(!role&&!client&&(!location.hash||location.hash.startsWith('#company')))return showCompany(Number(location.hash.split('-')[1])||0,true)
+ const m=location.hash.match(/^#d([0-7])-([0-9])$/)
+ go(m?+m[1]:0,m?+m[2]:0,{},true)
+}
+function go(s,t=0,opts={},fromHash=false){
+ if(!role&&!client&&s===7&&!t)return showCompany()
+ document.body.classList.remove('portfolio')
+ closePop()
+ if(!accessible(s,t)){s=client?6:0;t=0;opts={}}
+ stage=s;tab=tabs[s][t]?t:0;expanded=s;ui=opts
+ if(matchMedia('(max-width:980px)').matches)document.body.classList.remove('compact')
+ if(!fromHash)location.hash=`d${stage}-${tab}`
+ render();window.scrollTo(0,0)
+}
+function commit(msg,s,t,opts){
+ closePop()
+ persist()
+ if(s===undefined)render();else go(s,t,opts)
+ if(msg)toast(msg+(volatile?' · 仅本次有效':''))
+}
+function resetDemo(){
+ pop('恢复初始演示数据',`将清空本地所有项目和周期的演示操作，恢复默认示例。原始文件不受影响。`,btn('取消','closePop()','btn')+btn('确认恢复','resetWorkspace();setupExamples();prepareV5();showCompany()','btn primary'))
+}
+function toggleMenu(){document.body.classList.toggle('compact')}
+function navStage(s){
+ if(s===stage){expanded=expanded?0:s;sidebar()}else go(s)
+}
+function sidebar(){
+ const progress=badges(),pct=fulfil(state)
+ $('aside').innerHTML=`<div class="brand"><span class="mark">${icon('logo',22)}</span><div><b>GEO 全域增长工作台</b><small>6D 全链路一体化 v5.0</small></div></div>
+ ${!role&&!client?btn('返回全品牌总览','showCompany()','returnAll','back'):''}<div class="identity"><div class="row"><span class="mark">${state.custom?esc(state.name[0]):'伸'}</span><div><b>${B.name}</b> ${!client?btn(icon('down',12),'projectPicker()','link" aria-label="切换项目'):''}<br><span class="industry">${B.industry}</span></div></div>
+ <div class="sub">${B.cycleLabel}</div><div class="between sub"><span>服务履约进度</span><b class="blue">${pct}%</b></div>${bar(pct)}</div>
+ <nav>${btn(icon('grid')+(client?' 服务成果':' 品牌概览'),'go(0)','nav home '+(!stage?'current':''))}
+ <div class="navlabel">6D 全域增长流程</div>
+ ${names.slice(1,7).map((n,i)=>{
+ const s=i+1
+ if(!accessible(s,0))return ''
+ return btn(`<span class="n ${[1,2,5].includes(s)?'done':''}">${s}</span><span class="grow">${n}</span>${pill(progress[s],s===2&&followups().length?'warn':['','good','good','info','info','good live',''][s])}${icon(expanded===s?'down':'next',14)}`,`navStage(${s})`,'nav '+(stage===s?'current':''))+(expanded===s?group(tabs[s].map((t,j)=>btn(`${s}.${j+1}　${t}`,`go(${s},${j})`,tab===j?'chosen':'')),'nested'):'')
+ }).join('')}
+ <div class="shortcut"><div class="navlabel">品牌档案与交付</div>
+ ${btn('品牌名片','brandCard()','nav','card')+(accessible(3,0)?btn('品牌知识库','go(3)','nav','folder'):'')+(accessible(1,0)?btn('竞品管理','go(1,6)','nav','compare'):'')+(accessible(6,0)?btn(`<span class="grow">交付物中心</span>${pill(docs().length+' 项','info')}`,'go(6,1)','nav','folder'):'')}</div>${managementNav()}</nav>
+ <div class="between sidefooter">${btn('演示说明','help()','','info')}${!client&&role===0?btn('重置演示','resetDemo()','','reset'):''}</div>`
+}
+function render(){
+ if(document.body.classList.contains('portfolio'))return paintCompany()
+ syncBrand()
+ sidebar()
+ $('header').innerHTML=`<div class="row">${btn(icon('menu',18),'toggleMenu()','icon" aria-label="侧栏')}<span class="divider desktop"></span><span class="sub desktop">GEO 工作台</span><span class="desktop sub">${icon('next',14)}</span><b>${client&&!stage?'服务成果':names[stage]}</b>${stage?`<span class="sub wide">${icon('next',13)}　${tabs[stage][tab]}</span>`:''}</div>
+ <div class="row">${!client?btn('<span class="desktop">'+esc(team()[role])+' · </span>'+roles[role]+icon('down',12),'rolePicker()','roleBtn'):pill('客户','desktop')}${segments(['内部运营','客户预览'],+client,'switchMode')}<span class="divider desktop"></span>${btn(icon('bell',19),'showTasks()','icon desktop '+(tasks().length?'alert':'')+'" aria-label="待办事项')}${btn(client?'客':esc(team()[role][0]),'brandCard()','avatar desktop')}</div>`
+ const pages=[brandDashboard,diagnosis,strategy,content,publish,monitor,delivery,management]
+ const intro=stage?`<div class="top"><div><h1>${names[stage]}</h1><div class="sub">${intros[stage]}</div></div>${stage===1&&curDocs()?btn('诊断报告',`previewDoc('diagnosis')`,'btn','file'):stage===5?btn('导出监测摘要','exportReport()','btn','export'):stage===6&&!client?btn('生成本期交付包','bundle()','btn primary','plus'):''}</div>${group(tabs[stage].map((t,i)=>stage===7&&i===0||!accessible(stage,i)?'':btn(t,`go(${stage},${i})`,tab===i?'chosen':'')),'tabs')}`:''
+ $('main').innerHTML=(volatile?box('当前无法保存到浏览器，变更仅在本次打开期间有效。','hint'):'')+intro+sectionView(pages)
+ restrictActions($('main'))
+}
+function switchMode(v){client=!!v;go(client?6:0)}
+function brandCard(){
+ pop('品牌名片',box(`<h2>${B.name}</h2><p>${B.company}</p>${B.industry}　·　${B.cycleLabel}`)+(client?'':team().map((x,i)=>line(esc(x),roles[i])).join('')),accessible(3,0)?btn('查看品牌知识库','go(3)','btn','folder'):'')
+}
+function help(){
+ pop('演示说明',`<p>${B.name} · ${B.cycleLabel}。履约进度按各项配额完成比例等权计算。历史样本与新增模拟采样分开保存。</p>${box('从「品牌诊断 → 认知盲区」选题，审校后在资产搭建中生成初稿、质检并模拟分发。到数据监测查看新问题和发稿状态，再生成交付包，切换客户预览验收。')}<p>这是本地原型。模型、医药内容、账号、质检及发布均为示例，不能作为用药或合规依据。客户预览用于展示成果和验收流程，无真实权限隔离。数据保存在当前浏览器，请勿录入敏感信息。</p>`)
+}
+
+const colors=['#2865ef','#0cb595','#8a61e9','#f29439','#5475ce']
+const tile=(ico,i)=>`<span class="tile" style="--tone:${colors[i]};--tint:${colors[i]}13">${icon(ico,18)}</span>`
+const metrics=[['AI 可见度评分','eye','visibilityScore',[76,77,80,79,81,80,83,82,85,84,86.4]],['品牌提及率','chat','mentionRate',B.trends.mention],['信源引用率','link','citeRate',B.trends.cite],['品牌声量份额','pie','sov',[12,13,13.3,15,14,16,16.4,15.7,17,18.5]]]
+function curve(points){
+ return points.map(([x,y],i)=>{if(!i)return `M${x},${y}`;const [a,b]=points[i-1],mid=(x+a)/2;return `C${mid},${b} ${mid},${y} ${x},${y}`}).join(' ')
+}
+function series(data,lo,hi,i,id,mini=false){
+ const points=data.map((v,j)=>[j*500/(data.length-1),184-(v-lo)*184/(hi-lo)])
+ const path=curve(points),tone=colors[i]
+ return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${tone}" stop-opacity=".19"/><stop offset="1" stop-color="${tone}" stop-opacity=".005"/></linearGradient></defs><path d="${path}V184H0Z" fill="url(#${id})"/><path d="${path}" vector-effect="non-scaling-stroke" stroke="${tone}" stroke-width="${mini?1.8:2.6}" fill="none"/>`
+}
+function kpis(){
+ return group(metrics.map(([label,ico,key,values],i)=>{
+ const m=B.kpis[key]
+ const change=i===1||i===2?round2(values.at(-1)-values.at(-2))+' 个百分点':m.delta.slice(1)
+ return btn(`<div class="khead">${tile(ico,i)}${label}</div><div class="num">${m.value.toFixed(i===1||i===2?2:1)}<em>${i?'%':'分'}</em></div>
+ <div class="sub">${i===1||i===2?'较上次':'较上期'}<span class="positive delta">↑ ${change}</span></div>
+ <svg class="spark" viewBox="0 -12 500 200" preserveAspectRatio="none">${series(values,Math.min(...values)-1,Math.max(...values),i,'mini'+i,true)}</svg>`,`metricInfo(${i})`,'card kpi')
+ }),'four')
+}
+function metricInfo(i){
+ const [label,,key]=metrics[i],m=B.kpis[key]
+ pop(label,`<div class="num">${m.value}${m.unit}</div>${box([ '综合评价 AI 搜索中的品牌曝光、推荐排名、引用及情感。','有效回答中主动提及品牌的比例。','可追溯参考链接中指向品牌或认可信源的比例。','品类品牌提及总次数中本品所占的比例。'][i])}<p>本周期目标 ${[m.target,state.targets[0],state.targets[1],m.target][i]}${m.unit}</p><small>均为演示指标，小图为趋势示意。</small>`,btn('查看监测详情','go(5)','btn primary'))
+}
+function trend(){
+ const t=B.trends,idx=ui.trend||0,cmp=ui.cmp
+ const lines=idx?[['平均排名',t.avgRank,0]]:[['品牌提及率',t.mention,0],['信源引用率',t.cite,1]]
+ if(cmp)lines.push([t.competitorName+(idx?'排名':'提及率'),idx?t.competitorAvgRank:t.competitorMention,2])
+ const lo=idx?5:0,hi=idx?1:cmp?25:20,step=idx?-1:5
+ const days=t.weeks,suffix=idx?'':'%'
+ let markup=''
+ for(let v=lo;idx?v>=hi:v<=hi;v+=step){
+ const y=100*(hi-v)/(hi-lo)
+ markup+=`<div class="axis yaxis" style="top:${y}%">${v}${suffix}</div><div style="position:absolute;top:${y}%;width:100%;border-top:1px dashed #e2e9f4"></div>`
+ }
+ markup+=`<svg style="position:absolute" viewBox="0 0 500 184" preserveAspectRatio="none">${lines.map(([,d,i])=>series(d,lo,hi,i,'main'+i)).join('')}</svg>`
+ days.forEach((d,j)=>{
+ const x=j*100/(days.length-1)
+ markup+=`<div class="axis" style="left:${x}%;top:calc(100% + 9px)">${d}</div>`
+ for(const [,data,i] of lines)markup+=`<i style="position:absolute;left:${x}%;top:${(hi-data[j])*100/(hi-lo)}%;width:8px;height:8px;border-radius:50%;border:2px solid ${colors[i]};background:white;transform:translate(-50%,-50%)"></i>`
+ markup+=`<div class="hovercol" style="width:15%;left:${x}%"><div class="tip" style="${x>50?'right':'left'}:54%">${d}<br>${lines.map(([l,data])=>l+'　'+data[j].toFixed(2)+suffix).join('<br>')}</div></div>`
+ })
+ return card('核心指标趋势',`<div class="between"><div class="legend">${lines.map(([l,,i])=>`<span><i style="background:${colors[i]}"></i>${l}</span>`).join('')}</div>${btn((cmp?'取消':'＋')+'竞品对比','ui.cmp=!ui.cmp;render()','sub')}</div><div class="chart"><div class="xaxis">${markup}</div></div>`,segments(['提及与引用','平均排名'],idx,'changeTrend'))
+}
+function changeTrend(v){ui.trend=v;render()}
+function modelRanking(){
+ const idx=ui.rank||0,key=idx?'citeRate':'mentionRate'
+ return card('AI 平台表现',group([...B.modelMatrix].sort((a,b)=>b[key]-a[key]).map(m=>{
+ const j=B.modelMatrix.indexOf(m)
+ return btn(`<span class="modelIcon" style="background:${['#4386fd','#5265f3','#8855f4','#20b690','#3671e9','#18223c'][j]}">${['豆','D','千','元','B','K'][j]}</span>${m.model}${bar(m[key]*3.45)}<b>${m[key].toFixed(1)}%</b>`,`go(5,1,{model:'${m.model}'})`,'model')
+ }),'models'),segments(['提及率','引用率'],idx,'rankBy'))
+}
+function rankBy(v){ui.rank=v;render()}
+function tasks(){
+ if(client)return docs().filter(d=>status(d)==='待验收').map(d=>[5,d.name,'待客户验收',`previewDoc('${d.id}')`,'查看','file'])
+ return [
+ ...openJobs(state).filter(t=>role<2||t.owner===team()[role]).map(t=>[6,t.title,t.owner+' · '+t.due+' · '+t.status,`jobDetail('${t.id}')`,'查看任务','task']),
+ ...B.diffs.filter(x=>accessible(5)&&!state.tickets.some(t=>t.title===x.model+' · '+x.prompt)&&(!state.origins[x.id]||qBy(state.origins[x.id])?.status==='候选')&&x.model==='Kimi').map((x,i)=>[0,'Kimi · '+(x.rankChange==='合规误判'?'品牌属性表述有误':'特殊人群禁忌提示遗漏'),'数据监测　/　'+x.prompt,`diff('${x.id}')`,'查看异动','warn']),
+ ...(accessible(2)&&followups().length?[[1,`${followups().length} 个候选问题待确认`,'策略制定　/　选词审校','go(2,2)','去审校','task']]:[]),
+ ...state.drafts.filter(d=>accessible(3)&&['已退回','待质检','草稿'].includes(d.status)).map(d=>[2,d.title,'资产搭建　/　'+d.status,`check('${d.id}')`,'去质检','shield']),
+ ...ready().filter(d=>accessible(4)&&!state.records.some(x=>x.draft===d.id)).map(d=>[3,d.title,'内容发布　/　质检已通过',`distribute('${d.id}')`,'去分发','send']),
+ ...docs().filter(d=>accessible(6)&&(status(d)==='待提交'||status(d)==='需修改')).map(d=>[4,d.name,'周期交付　/　'+status(d),`previewDoc('${d.id}')`,'查看','file'])
+ ]
+}
+function taskBody(list){
+ return list.map(([i,title,desc,act,label,ico])=>line(esc(title),esc(desc),tools(pill(['高优先级','待审校','待处理','待发布','待交付','待验收','任务'][i],['risk','info','warn','info','violet','good','info'][i]),btn(label+icon('next',13),act)),tile(ico,[3,0,2,0,2,1,0][i]))).join('')||box('当前没有待办事项')
+}
+function showTasks(){pop(client?'待验收':'待办事项',`<div>${taskBody(tasks())}</div>`)}
+function overview(){
+ const list=tasks()
+ return `<div class="top"><div><div class="row"><h1>工作台总览</h1>${pill('监测中','good live')}</div>
+ <div class="sub">${icon('clock',14)} 数据更新于 ${B.sampling.updatedAt}　·　6 个 AI 平台　·　2,700 次采样</div></div>
+ ${tools(btn('第 2 周期 · 11/04 – 12/06'+icon('down',14),'sampling()','btn','calendar'),btn('导出报告','exportReport()','btn primary','export'))}</div>
+ ${kpis()}${group([trend(),modelRanking()],'pair')}
+ ${card(`${client?'待验收':'待办事项'} ${pill(list.length,'info')}`,taskBody(list.slice(0,4)),list.length>4?btn('查看全部'+icon('next',14),'showTasks()'):'','task')}`
+}
+function sampling(){pop('本周期采样范围',`<h3>2026 年 11 月 4 日 — 12 月 6 日</h3>${box('150 个监测问题 × 6 个 AI 平台 × 3 轮采样 = 2,700 次回答')}<p>工作台展示第 2 周期项目快照。问题明细与快照保留代表性样本，历史版本可在交付物中心对比。</p>`,btn('查看历史版本','go(6,1)','btn')+btn('查看问题明细','go(5,1)','btn primary'))}
+function exportReport(){
+ pop('导出报告',box(B.name+' · '+B.cycleLabel+'<br>包含核心指标、异动摘要和发布进展。'),btn('下载文字摘要','download("GEO-本期监测摘要",summaryText());closePop()','btn primary','export')+btn('打印当前看板 / PDF','closePop();window.print()','btn','file'))
+}
+
+function diagnosis(){
+ const a=B.d1
+ if(tab===0)return group([card('首次诊断 · AIVO 四维评分',`<div class="row"><strong class="num blue">74 / 100</strong>${pill('中等','warn')}</div><p>首次采样　2026-11-04　·　AI 搜索可见性最弱，优先核实 Kimi 表述及补齐问答信源。</p>`+group(a.aivoDimensions.map((v,i)=>box(`<div class="between"><b>${v.name}</b><b>${v.score} 分</b></div>${bar(v.score)}<small>${esc(i===0?'期初提及率 8.40%，Kimi 与百度覆盖薄弱':v.desc)}</small>`)),'two')),card('优先行动',a.actions.map((v,i)=>line(v.title,`${v.cat} · 预估 ${v.effort}`,btn(['核实偏差','查看缺口','查看标记'][i],['go(1,3)','go(5,2)','go(3,4)'][i]),pill(v.pri,i<2?'risk':'info'))).join(''))])
+ if(tab===1)return group([card('用户关注维度',a.userProfile.radar.map(v=>line(v.name,bar(v.val),`<b>${v.val}</b>`)).join('')),card('典型搜索场景',group(a.userProfile.scenarios.map(v=>box(`<h3>${v.title}</h3><p>${v.crowd}</p>${v.queries.map(q=>line(q,'',transfer(q,'画像提取'))).join('')}`))))])
+ if(tab===2)return card('搜索覆盖与认知盲区',table('搜索问题|平台|诊断结果|证据摘要|操作',a.blindSpots.map(v=>[v.query,v.model,pill(v.pos,v.status==='first'?'good':'warn'),v.evidence,transfer(v.query,'诊断提取',v.id)])),search())
+ if(tab===3)return card('核对基准',trusted().map(f=>line(esc(f.title),esc(f.value))).join(''))+card('表述偏差 · 待人工核实',box('以下为模拟回答与对照资料，仅用于演示核查流程。已审核事实 '+trusted().length+' 项。','hint')+table('平台与类型|模型原文|对照资料摘录|操作',a.deviations.map((v,i)=>[v.platform+'<br>'+pill(v.type,i<2?'risk':'warn'),v.aiText,v.officialText,group([i<2&&find(B.snapshots,v.snapshotId)?btn('快照留证',`snapshot('${v.snapshotId}')`):'',transfer(['如何核实产品处方属性？','如何查阅特殊人群用药限制？','如何核实产品包装规格？','如何查阅产品适用范围？'][i],'诊断提取',v.id)])])))
+ return card('竞品对比',table('品牌|可见度|声量份额|优势|短板',[a.competitorInsights[0],...state.rivals].map(v=>[esc(v.name),v.vis,v.share,esc(v.pros),`<div style="white-space:normal;min-width:140px">${esc(v.cons)}</div>`])))+card('基建评估',group(a.infra.map(v=>box(`<b>${v.title}　${v.score} 分</b>　${pill(v.status)}<p>${v.note}</p>`)),'two'),btn('查看结构化标记','go(3,4)'))
+}
+const normalize=s=>s.replace(/[\s？?。！!，,]/g,'').toLowerCase()
+const existing=s=>state.qs.find(q=>normalize(q.text)===normalize(s))
+function transfer(text,source,id=''){
+ if(client)return ''
+ const q=qBy(state.origins[id])||existing(text)
+ if(q?.status==='候选')return btn('重新审校',`pick('${q.id}',true);go(2,2)`)
+ return q?btn('追踪问题',`trace('${q.id}')`):btn('转入策略',`addQuestion(${JSON.stringify(text)},'${source}','${id}')`)
+}
+const clusterOpts=()=>state.clusters.map(c=>[c.id,c.word])
+const stages=['L1 问题知晓','L2 方案熟悉','L3 对比核验','L4 决策行动']
+const levels=['G 泛化','E 精准','O 定向']
+const tagQ=q=>pill(q.status,q.status==='已确认'?'good':q.status==='候选'?'':'warn')
+function addCluster(){
+ pop('新增意图簇',field('核心主题',input('word'))+field('意图分类',input('category','','如 品牌认知')),submit('保存并拓展'),v=>{
+ if(state.clusters.some(x=>normalize(x.word)===normalize(v.word)))return fail('已存在相同意图簇')
+ const id=unique();state.clusters.unshift({...v,source:'手动添加',id});commit('已创建意图簇',2,1,{cid:id})
+ })
+}
+function addQuestion(text='',source='手动添加',origin='',cid=ui.cid){
+ const c=cid||(/肩颈/.test(text)?'C06':/禁忌|特殊人群/.test(text)?'C05':/骨痛|关节/.test(text)?'C02':'C01')
+ pop('添加策略问题',pill(source,'info')+field('搜索问题',input('text',text))+field('归属意图簇',select('clusterId',clusterOpts(),c))+group([field('决策阶段',select('stage',stages)),field('意图层级',select('tier',levels))],'two')+field('风险标记',select('risk',['待核实','普通','合规敏感','疗效风险'])),submit('加入审校'),v=>{
+ if(existing(v.text))return fail('问题已存在，请在问题库中追踪')
+ if(!normalize(v.text))return fail('请输入有效问题')
+ if(!canPick())return fail('已达本期 30 题上限')
+ const id=unique()
+ state.qs.unshift({...v,id,source,status:'待审校',origin})
+ if(origin)state.origins[origin]=id
+ commit('已加入选词审校',2,2)
+ })
+}
+function dimensionGuide(){
+ const dims=['病因症状','品类方案、成分机理、日常调养','品牌对比、效果核验、真伪鉴别','禁忌安全、就医科室、价格渠道']
+ pop('选词维度说明',table('决策阶段|常见主题',stages.map((s,i)=>[s,dims[i]]))+box('G 泛化 · 大类认知<br>E 精准 · 具体品类与方案比较<br>O 定向 · 已明确品牌或条件'))
+}
+function expandCluster(id){
+ const c=find(state.clusters,id)
+ ui.cid=id
+ const ideas=[`在哪里查询${c.word}的权威资料？`,`${c.word}有哪些常见误区？`,`了解${c.word}时需要核对哪些信息？`]
+ pop('问题拓展 · 模拟生成',ideas.map((q,i)=>line(esc(q),stages[i],transfer(q,'AI 候选'))).join(''))
+}
+const canPick=()=>approved().length+followups().length<B.d2.quota
+function pick(id,yes){
+ if(yes&&!canPick())return toast('已达本期 30 题上限')
+ qBy(id).status=yes?'待审校':'候选'
+ commit(yes?'已加入审校':'已退回候选')
+}
+function confirmQs(ids){
+ const qs=followups().filter(q=>ids.includes(q.id))
+ if(!qs.length)return
+ pop('确认本轮策略',box(`审批人　${B.d2.approver}　·　共 ${qs.length} 题`)+qs.map(q=>line(esc(q.text),q.stage+' · '+q.tier,pill(q.risk,'warn'))).join('')+'<p>确认后同步到 D3 生产选题和 D5 待采样列表。</p>',submit('确认并下发'),()=>{
+ qs.forEach(q=>q.status='已确认')
+ commit('已同步至资产搭建和数据监测',accessible(3)?3:2,accessible(3)?2:4,{qid:qs[0].id})
+ })
+}
+function strategy(){
+ const qs=state.qs
+ if(tab===0)return card('意图簇库',table('核心主题|分类|来源|问题数|已确认|操作',state.clusters.map(c=>{
+ const items=qs.filter(q=>q.clusterId===c.id)
+ return [esc(c.word),pill(esc(c.category)),c.source,items.length,items.filter(q=>q.status==='已确认').length,btn('拓展问题',`go(2,1,{cid:'${c.id}'})`)]
+ })),tools(search(),client?'':btn('新增意图簇','addCluster()','btn primary','plus')))
+ if(tab===1){
+ const list=qs.filter(q=>(!ui.cid||q.clusterId===ui.cid)&&(!ui.level||q.tier===ui.level)&&(!ui.phase||q.stage===ui.phase))
+ return card('问题库',tools(btn('导入问题','importQuestions()'),btn('选词维度说明','dimensionGuide()'),filter('cid',[['','全部意图簇'],...clusterOpts()],ui.cid),filter('phase',[['','全部阶段'],...stages],ui.phase),filter('level',[['','全部意图'],...levels],ui.level),btn(`待审校 ${followups().length} →`,'go(2,2)'))+table('问题与来源|决策阶段|层级|风险|状态|操作',list.map(q=>[esc(q.text)+`<small>${esc(find(state.clusters,q.clusterId).word)} · ${q.source}</small>`,q.stage,q.tier,q.risk,tagQ(q),client||q.status==='已确认'?btn('追踪',`trace('${q.id}')`):btn(q.status==='候选'?'加入审校':'撤回',`pick('${q.id}',${q.status==='候选'})`)])),tools(search(),client?'':btn('模拟拓展',`expandCluster('${ui.cid||state.clusters[0].id}')`,'btn'),client?'':btn('添加问题','addQuestion()','btn primary','plus')))
+ }
+ const review=tab===2
+ const items=review?[...followups(),...approved()]:qs
+ return card(review?`选词审校 · 已确认 ${approved().length} / 30`:'问题全程追踪',table(review?'问题|阶段|风险|状态|操作':'问题|策略|稿件|发稿|监测|操作',items.map(q=>{
+ const id=q.id,act=btn('查看链路',`trace('${id}')`)
+ return review?[esc(q.text),q.stage,q.risk,tagQ(q),q.status==='待审校'&&!client?tools(btn('退回',`pick('${id}',false)`),btn('确认',`confirmQs(['${id}'])`)):act]:[esc(q.text),tagQ(q),state.drafts.filter(d=>d.questionId===id).length,state.records.filter(d=>d.qid===id).length,(sampleFor(q)||lastSample(q.id))?'已采样':q.status==='已确认'?'待采样':'—',act]
+ })),tools(search(),review&&followups().length&&!client?btn('批量确认 '+followups().length,'confirmQs(followups().map(q=>q.id))','btn primary'):''))
+}
+function trace(id){
+ const q=qBy(id),p=sampleFor(q),run=lastSample(id)
+ pop('问题全程追踪',`<h3>${esc(q.text)}</h3>`+[
+ ['策略来源',`${q.source} ${esc(q.sourceNote)} · ${esc(find(state.clusters,q.clusterId).word)} · ${q.stage}`,tagQ(q)],
+ ['内容排期',state.plans.filter(a=>a.qid===id).map(a=>a.date+' '+a.time).join(' / ')||'未排期',''],
+ ['资产搭建',state.drafts.filter(a=>a.questionId===id).map(a=>esc(a.title)+' · '+a.status).join('<br>')||'暂无稿件',!client&&q.status==='已确认'?btn('去创作',`go(3,2,{qid:'${id}'})`):''],
+ ['发稿记录',state.records.filter(a=>a.qid===id).map(a=>esc(a.media)+' · '+a.citeStatus).join('<br>')||'暂无发稿',''],
+ ['数据监测',run?run.time:p?esc(p.prompt)+' · '+p.weekDelta:q.status==='已确认'?'待采样':'待策略确认',run?btn('最新样本',`batchDetails('${run.id}','${id}')`):p?btn('查看表现',`promptDetail('${p.id}')`):'']
+ ].map(([a,b,c],i)=>line(a,b,c,pill(i+1,'info'))).join(''))
+}
+function importQuestions(){
+ pop('导入外部问题',box('每行一个问题，支持 UTF-8 纯文本或粘贴。自动跳过重复项，新问题进入候选库，审校后才占选题配额。','hint')+
+ `<input type="file" accept=".txt,.md" onchange="readQuestions(this)">`+field('问题清单',area('questions','',7))+field('意图簇',select('cid',clusterOpts(),ui.cid))+field('来源说明',input('origin','用户调研')),submit('去重并导入'),v=>{
+ const seen=new Set(state.qs.map(q=>normalize(q.text))),entries=[]
+ for(const line of v.questions.split('\n')){
+ const text=line.trim(),k=normalize(text)
+ if(!k||seen.has(k))continue
+ if(text.length>160)return fail('单条问题最多 160 个字符')
+ seen.add(k)
+ entries.push({id:unique(),text,clusterId:v.cid,stage:stages[0],tier:levels[0],source:'外部导入',sourceNote:v.origin,risk:'待核实',status:'候选'})
+ }
+ if(!entries.length)return fail('没有可导入的新问题')
+ state.qs.unshift(...entries);commit('已新增 '+entries.length+' 个候选问题',2,1,{cid:v.cid})
+ })
+}
+async function readQuestions(input){
+ const f=input.files[0];if(!f)return
+ if(f.size>64000)return fail('请使用 64 KB 以内的文本文件')
+ const text=await f.text()
+ if(text.length>16000)return fail('单次导入最多 16,000 字，请拆分文件')
+ input.form.elements.questions.value=text
+}
+
+const channels=()=>[...B.d4.mediaLibrary.map(m=>m.name),...state.accounts.map(a=>a.platform)]
+const qOptions=()=>approved().map(q=>[q.id,q.text])
+const matOptions=()=>state.materials.map(m=>[m.id,m.name])
+function template(title,video){
+ const sections=['明确读者的问题，区分产品信息与个人经验。','对照最新公开资料，标明来源、版本及适用范围。','核对常见误解，提示读者遇到个体问题时咨询专业人员。']
+ return title+'\n\n'+sections.map((s,i)=>(video?['镜头一 · 提问','镜头二 · 资料特写','镜头三 · 总结']:['一、问题背景','二、资料核对','三、常见疑问'])[i]+'\n'+s).join('\n\n')
+}
+function content(){
+ if(tab===0)return card('品牌知识库',table('素材名称|类型|标签|说明|操作',state.materials.filter(m=>!ui.layer||m.layer===ui.layer).map(m=>[esc(m.name),m.layer,pill(esc(m.tag)),esc(m.note).slice(0,100),btn('详情',`material('${m.id}')`)])),tools(search(),filter('layer',[['','全部类型'],'文本','图片','视频','链接'],ui.layer),client?'':btn('添加素材','material()','btn primary','plus')))+card('创作提示词',group(B.d3.promptsLib.map(x=>box(`<b>${x.name}</b><p>${x.desc}</p>`)),'three'))
+ if(tab===1)return card('内容日历',table('计划时间|主题与关联问题|目标平台|进度|操作',[...state.plans].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(p=>{
+ const d=state.drafts.find(x=>x.plan===p.id)
+ return [p.date+'　'+p.time,esc(p.title)+`<small>${esc(qBy(p.qid).text)}</small>`,esc(p.plat),pill(d?state.records.some(x=>x.draft===d.id&&x.media===p.plat)?'已发布':d.status:'待创作',d?'good':'info'),client?btn('追踪',`trace('${p.qid}')`):d?btn('查看稿件',`check('${d.id}')`):tools(btn('编辑',`schedule('${p.id}')`),btn('去创作',`go(3,2,{plan:'${p.id}',qid:'${p.qid}'})`))]
+ })),tools(search(),client?'':btn('添加排期','schedule()','btn primary','plus')))
+ if(tab===2)return editor()
+ if(tab===3)return card('草稿箱与发布前质检',table('稿件|类型|关联素材|状态|操作',state.drafts.filter(d=>(!client||d.status==='已通过')&&(!ui.status||d.status===ui.status)).map(d=>[esc(d.title)+`<small>${esc(qBy(d.questionId).text)}</small>`,d.type,esc(find(state.materials,d.mat)?.name),pill(d.status,d.status==='已通过'?'good':d.status==='已退回'?'risk':'warn'),tools(btn('查看',`check('${d.id}')`),client?'':d.status==='已通过'?btn('去发布',`distribute('${d.id}')`):btn('编辑',`go(3,2,{draft:'${d.id}'})`))])),tools(search(),filter('status',[['','全部状态'],'草稿','待质检','已退回','已通过'],ui.status),client?'':btn('新建稿件','go(3,2)','btn primary','plus')))
+ return card('官网结构化标记',table('页面路径|Schema 类型|覆盖范围|状态',B.d3.schemas.map(s=>[s.page,s.type,s.coverage,pill(s.status,s.status==='已部署'?'good':'warn')])),btn('查看基建诊断','go(1,4)'))
+}
+function material(id){
+ const m=find(state.materials,id)||{}
+ if(client)return pop('素材详情',`<b>${esc(m.name)}</b>${box(esc(m.note))}`)
+ pop(id?'编辑素材':'添加素材',`<small>本地登记资料名称和摘要。选择 TXT 或 Markdown 文件可导入文本，其他文件仅记录名称。</small><input type="file" onchange="loadFile(this)">`+field('素材名称',input('name',m.name))+group([field('类型',select('layer',['文本','图片','视频','链接'],m.layer)),field('标签',input('tag',m.tag||'品牌资料'))],'two')+field('资料摘要或链接',area('note',m.note))+field('来源状态',select('validity',['有效','已失效'],m.validity)),submit('保存素材'),v=>{
+ v.expired=v.validity==='已失效'
+ if(!v.note.trim())return fail('请补充摘要')
+ if(id){invalidateDrafts(d=>d.mat===id);archiveAsset(m,'素材');Object.assign(m,v);for(const f of state.facts.filter(f=>f.source===id))f.status='待审核'}else state.materials.unshift({...v,id:unique()})
+ commit('素材已保存',3)
+ })
+}
+async function loadFile(el){
+ const f=el.files[0];if(!f)return
+ const a=el.form.elements;a.namedItem('name').value=f.name
+ a.layer.value=f.type.startsWith('image')?'图片':f.type.startsWith('video')?'视频':'文本'
+ if(/\.(md|txt)$/i.test(f.name))a.note.value=(await f.slice(0,64000).text()).slice(0,16000)
+}
+function schedule(id){
+ if(!approved().length)return toast('请先确认选题')
+ const p=find(state.plans,id)||{}
+ pop('内容排期',field('选题',select('qid',qOptions(),p.qid))+field('主题',input('title',p.title))+group([field('日期',`<input type="date" required name="date" value="${p.date||'2026-12-14'}">`),field('时间',`<input type="time" required name="time" value="${p.time||'12:00'}">`)],'two')+field('计划渠道',select('plat',channels(),p.plat)),submit('保存排期'),v=>{
+ if(state.plans.some(x=>x.id!==id&&x.date===v.date&&x.time===v.time&&x.plat===v.plat))return fail('该渠道同一时段已有排期')
+ if(id)Object.assign(p,v);else state.plans.push({...v,id:unique()})
+ commit('排期已保存')
+ })
+}
+function editor(){
+ if(client)return card('内容生产',box('客户预览仅展示内容排期及稿件列表。'),btn('查看稿件','go(3,3)'))
+ const d=draftBy(ui.draft)||{},p=find(state.plans,ui.plan||d.plan)||{}
+ const q=qBy(ui.qid||d.questionId)||approved()[0]
+ if(!q)return card('请先确认选题',btn('选词审校','go(2,2)'))
+ return card('内容创作',`<form id="editor" onsubmit="saveDraft(event)" class="stack">`+
+ field('策略问题'+(p.id?' · 已关联排期 '+p.date+' '+p.time+' / '+esc(p.plat):''),p.id?`<input name="questionId" type="hidden" value="${p.qid}">${box(esc(q.text))}`:select('questionId',qOptions(),q.id))+
+ group([field('内容形式',select('type',['图文','视频脚本'],d.type||p.type)),field('参考素材',select('mat',matOptions(),d.mat))],'two')+
+ field('创作模板',select('prompt',B.d3.promptsLib.map((x,i)=>[String(i),x.name]),d.prompt))+
+ tools(btn('生成初稿（模拟）','generate()','btn','file'),'<small>生成提纲供人工编辑，视频仅生成分镜脚本。</small>')+
+ field('标题',input('title',d.title||p.title||''))+field('正文 / 分镜',area('body',d.body,9))+
+ tools(submit('保存并质检'),'<button class="btn" value="save">存为草稿</button>')+'</form>',btn('查看草稿箱','go(3,3)'))
+}
+function generate(){
+ const f=$('#editor').elements
+ function fill(){
+ const title=f.title.value.trim()||qBy(f.questionId.value).text
+ f.title.value=title
+ f.body.value=template(title,f.type.value==='视频脚本')+'\n\n编辑要求：'+B.d3.promptsLib[f.prompt.value].desc+'\n参考：'+find(state.materials,f.mat.value).name+'\n'+trusted().filter(x=>x.kind!=='禁止表述').map(x=>x.title+'：'+x.value).join('\n')
+ closePop()
+ }
+ if(f.body.value.trim())pop('替换当前正文','将用新提纲替换编辑区正文，已保存的版本保持不变。',submit('确认替换'),fill)
+ else fill()
+}
+function saveDraft(e){
+ e.preventDefault()
+ const v=Object.fromEntries(new FormData(e.target))
+ if(!v.body.trim())return toast('请输入正文')
+ const d=draftBy(ui.draft),id=d?.id||unique()
+ const checkNow=e.submitter?.value!=='save'
+ const next={...v,id,plan:ui.plan||d?.plan,status:checkNow?'待质检':'草稿'}
+ if(d){archiveAsset(d,'编辑前');Object.assign(d,next)}else state.drafts.unshift(next)
+ commit('稿件已保存',3,3)
+ if(checkNow)check(id)
+}
+function check(id){
+ const d=draftBy(id)
+ const tests=[['标题与关联选题',!!qBy(d.questionId)],['正文完整度（至少 30 字）',d.body.trim().length>=30],['参考资料',!!find(state.materials,d.mat)],['绝对化用语筛查',!/根治|特效|包好|100%治愈/.test(d.title+d.body)]]
+ tests.push(...extraTests(d))
+ const ok=tests.every(t=>t[1])
+ const passed=d.status==='已通过'
+ pop('稿件详情 · '+d.status,`<h3>${esc(d.title)}</h3><small>${d.type}　·　${esc(find(state.materials,d.mat).name)}</small><div class="box pre">${esc(d.body)}</div><h3>发布前质检 · 模拟规则</h3>`+tests.map(([n,v])=>line(n,'',pill(v?'通过':'请修改',v?'good':'risk'))).join('')+'<small>仅用于流程演示，不代表医学审核或真实内容合规结论。</small>'+(passed?'':field('人工审核说明',input('review',ok?'确认示例稿件符合演示要求':'整改后复审'))),
+ client?'':passed?btn('去发布',`distribute('${id}')`,'btn primary'):btn('返回编辑',`go(3,2,{draft:'${id}'})`,'btn')+submit(ok?'确认审核通过':'退回修改'),v=>{
+ d.review=v.review;
+ d.status=ok?'已通过':'已退回';archiveAsset(d,'人工审核');commit(ok?'已进入待发布列表':'已退回草稿箱',ok&&accessible(4)?4:3,ok&&accessible(4)?1:3)
+ },740)
+}
+function publish(){
+ if(!tab)return card('第三方媒体',table('媒体|层级|主要平台|资质|操作',[...B.d4.mediaLibrary].sort((a,b)=>Number(state.favorites.includes(b.id))-Number(state.favorites.includes(a.id))).map(m=>[m.name,pill(m.tier,'info'),m.aiEngines,m.auth,client?'—':tools(btn(state.favorites.includes(m.id)?'★ 已收藏':'☆ 收藏',`favorite('${m.id}')`),btn('分发',`go(4,1,{media:'${m.name}'})`))])),search('筛选媒体'))+
+ card('自媒体账号',table('平台|账号名称|认证|状态',state.accounts.map(a=>[esc(a.platform),esc(a.name),a.badge,pill(a.status,a.status==='在线'?'good':'warn')])),client?'':btn('登记账号','addAccount()','btn','plus'))+
+ card('渠道规则',table('渠道|格式|外链|备注',B.d4.platformRules.map(p=>[p.plat,p.bold,p.link,`<div style="min-width:150px;white-space:normal">${p.note}</div>`])))
+ if(tab===1)return card('已通过质检的稿件',box(ui.media?'目标渠道　'+esc(ui.media):'可选择多个渠道模拟发布。发稿后会同步到监测队列，等待后续采样。','hint')+table('标题|形式|已发布渠道|操作',ready().map(d=>[esc(d.title),d.type,esc(state.records.filter(r=>r.draft===d.id).map(r=>r.media).join('、')||'—'),client?btn('查看',`check('${d.id}')`):btn('选择渠道',`distribute('${d.id}')`)]),'暂无合格稿件'),btn('返回稿件库','go(3,3)'))
+ return card('发稿记录与收录追踪',table('内容|发布渠道|时间|引用状态|操作',state.records.map(r=>[esc(r.title)+`<small>${r.type} · ${r.id}</small>`,esc(r.media),r.time,pill(r.citeStatus,r.citeStatus.startsWith('已')?'good':'warn'),btn('查看详情',`record('${r.id}')`)])),search('搜索稿件或渠道'))
+}
+function addAccount(){
+ pop('登记模拟账号',field('平台',input('platform'))+field('名称',input('name')),submit('登记'),v=>{
+ if(state.accounts.some(a=>a.name===v.name&&a.platform===v.platform))return fail('此账号已登记')
+ state.accounts.push({...v,id:unique(),badge:'模拟账号',status:'在线'});commit('账号已登记')
+ })
+}
+function favorite(id){
+ const f=state.favorites
+ if(f.includes(id))f.splice(f.indexOf(id),1);else f.push(id)
+ commit()
+}
+function distribute(id){
+ const d=draftBy(id);if(!d||d.status!=='已通过'||client)return
+ if(extraTests(d).slice(0,3).some(x=>!x[1])){d.status='待质检';return commit('资料或审核规则已变化，请重新质检',3,3)}
+ const target=ui.media||find(state.plans,d.plan)?.plat
+ const list=[...new Set(channels())]
+ pop('模拟分发',`<h3>${esc(d.title)}</h3><p>仅写入本地演示记录，不会向平台发稿或产生费用。</p>`+group(list.map(m=>{
+ const sent=state.records.some(r=>r.draft===id&&r.media===m)
+ return `<label class="row box"><input type="checkbox" name="media" value="${esc(m)}" ${sent?'disabled':target===m?'checked':''}>${esc(m)} · ${money(price(m))}${sent?' · 已发布':''}</label>`
+ }),'two'),submit('确认模拟发布'),()=>{
+ const targets=all('dialog :checked').map(c=>c.value)
+ if(!targets.length)return fail('请至少选择一个未发布渠道')
+ for(const media of targets){const record='PR-'+unique();state.events.push({time:dateLabel(),title:d.title,detail:'模拟发布 · '+media,record});state.records.unshift({id:record,fee:price(media),draft:id,qid:d.questionId,title:d.title,type:d.type,media,time:new Date().toLocaleString('zh-CN',{hour12:false}),citeStatus:'待采样',simulated:true})}
+ commit('已同步到发稿记录和监测队列',4,2)
+ })
+}
+function record(id){
+ const r=find(state.records,id)
+ pop('发稿详情',`<h3>${esc(r.title)}</h3><p>${esc(r.media)} · ${r.time}</p>${box(r.citeStatus+'　'+esc(r.url||'模拟发布 · 未产生公开链接'))}`, (r.qid?btn('追踪选题',`trace('${r.qid}')`,'btn'):'')+btn('查看信源监测','go(5,2)','btn primary'))
+}
+
+const models=['DeepSeek','豆包','Kimi','通义千问','腾讯元宝','百度AI搜']
+const sampleMap={Q101:1,Q201:2,Q301:3,Q401:5,Q501:6,Q601:7,Q402:9}
+const sampleFor=q=>B.prompts[sampleMap[q.id]-1]
+const pendingQs=()=>approved().filter(q=>!sampleFor(q)&&!lastSample(q.id))
+const scene=k=>B.sceneDefs.find(s=>s.key===k).label
+const modelFilter=()=>filter('model',[['','全部平台'],...models],ui.model)
+const matching=m=>!ui.model||ui.model===m
+const rank=m=>pill(m.type==='rank'?'#'+m.val:m.label,m.type==='rank'?m.val===1?'good':'info':m.type==='error'?'risk':'')
+const snapFor=(id,m)=>B.snapshots.find(s=>s.promptId===id&&(!m||s.model===m))
+const snapLink=s=>s?btn('查看快照',`snapshot('${s.id}')`):'<small>无对应快照</small>'
+function monitor(){
+ const visible=models.filter(matching)
+ if(!tab)return group([box('下方为 12 月 6 日历史快照 · 新增批次详见监测任务与优化效果','hint'),group([trend(),modelRanking()],'pair'),
+ card('各平台表现',table('AI 平台|提及率|前三推荐率|平均排名|引用率|准确率|操作',B.modelMatrix.map(m=>[m.model,m.mentionRate+'%',m.top3Rate+'%',m.avgRank,m.citeRate+'%',m.accuracy+'%',btn('问题明细',`go(5,1,{model:'${m.model}'})`)])),pill('150 题 · 3 轮采样','info')),
+ card('搜索场景 × 平台提及率',table('场景|'+models.join('|'),B.sceneDefs.map(s=>[s.label,...B.heatmap[s.key].map((x,i)=>btn(`${x.toFixed(1)}%`,`go(5,1,{scene:'${s.key}',model:'${models[i]}'})`,`btn" style="width:100%;background:rgba(37,99,237,${x/35});color:${x>17?'white':'#183b78'}`))])),'<small>点击色块查看对应问题</small>')])
+ if(tab===1){
+ const rows=B.prompts.filter(p=>(!ui.scene||p.scene===ui.scene)&&(!ui.hit||visible.some(m=>p.models[m].type===ui.hit)))
+ return card('历史问题表现 · 代表样本',table('问题|'+visible.join('|')+'|操作',rows.map(p=>[p.prompt+`<small>${scene(p.scene)}</small>`,...visible.map(m=>rank(p.models[m])),btn('查看详情',`promptDetail('${p.id}')`)])),tools(search('搜索采样问题'),modelFilter(),filter('scene',[['','全部场景'],...B.sceneDefs.map(s=>[s.key,s.label])],ui.scene),filter('hit',[['','全部表现'],['rank','有排名'],['none','未提及'],['error','误判']],ui.hit)))+
+ card(`待采样问题 · ${pendingQs().length}`,table('问题|策略来源|状态|操作',pendingQs().map(q=>[esc(q.text),q.source,pill('待采样','warn'),btn('追踪',`trace('${q.id}')`)])),btn('策略追踪','go(2,3)'))
+ }
+ if(tab===2){
+ const s=B.sources
+ return card('新增发稿监测',table('稿件|平台|状态|操作',state.records.filter(r=>r.simulated).map(r=>[esc(r.title),esc(r.media),pill(r.citeStatus,'warn'),btn('发稿详情',`record('${r.id}')`)]),'暂无新增模拟发稿'),btn('全部发稿记录','go(4,2)'))+
+ card('信源覆盖缺口',table('目标渠道|本品引用|竞品引用|优先级|操作',s.gaps.map((g,i)=>[g.channel,g.selfCount,g.compCount,pill(g.priority,'warn'),client?'—':btn('去补投',`go(4,1,{media:'${['丁香医生科普专栏','妙手医生用药库','知乎','百家号'][i]}'})`)])))+
+ card('高频引用信源',tools(...s.distribution.map(d=>pill(d.name+' '+d.value+'%','info')))+table('内容与域名|归属|平台数|引用次数',s.topUrls.map(x=>[x.title+`<small>${x.domain}</small>`,x.ownerLabel,x.models,x.count])),search())
+ }
+ if(tab===3)return card('异动归因',table('搜索问题|平台|变化|原因分类|跟进|操作',B.diffs.filter(d=>matching(d.model)).map(d=>[d.prompt,d.model,pill(d.rankChange,d.model==='Kimi'?'risk':'info'),d.bucketLabel,state.origins[d.id]?tagQ(qBy(state.origins[d.id])):'待分析',btn('分析对比',`diff('${d.id}')`)])),tools(search(),modelFilter()))
+ return card('答案快照与留证',table('采样问题|平台|留证时间|标签|操作',B.snapshots.filter(s=>matching(s.model)&&(!ui.risk||s.hasRisk)).map(s=>[s.prompt+`<small>${s.sampleId}</small>`,s.model,s.timestamp,pill(s.riskType,s.hasRisk?'risk':'info'),snapLink(s)])),tools(search(),modelFilter(),filter('risk',[['','全部快照'],['risk','仅看风险']],ui.risk)))
+}
+function promptDetail(id){
+ const p=find(B.prompts,id)
+ pop('问题表现',`<h3>${p.prompt}</h3><p>${scene(p.scene)}　·　${p.weekDelta}</p>`+table('平台|结果|回答样本|异动',models.filter(matching).map(m=>{
+ const d=B.diffs.find(x=>x.promptId===p.id&&x.model===m)
+ return [m,rank(p.models[m]),snapLink(snapFor(id,m)),d?btn('分析对比',`diff('${d.id}')`):'—']
+ })))
+}
+function diff(id){
+ const d=find(B.diffs,id)
+ pop('异动归因 · '+d.model,`<h3>${d.prompt}</h3>`+group([d.lastWeek,d.thisWeek].map(w=>box(`<b>${w.date}　${w.rank}</b><p>${w.summary}</p>${w.sources.map(s=>`<small>${s.title}　·　${s.note}</small>`).join('')}`)),'two')+box(d.conclusion,'hint')+`<small>模拟采样对比，仅展示可能原因。</small>`,originJob(d.model+' · '+d.prompt,'数据监测',5,true,state.qs.find(q=>sampleFor(q)?.id===d.promptId)?.id||'')+snapLink(snapFor(d.promptId,d.model))+transfer(`${d.model} · ${d.rankChange}复核：${d.prompt}`,'监测异动',id),800)
+}
+function snapshot(id){
+ const s=find(B.snapshots,id)
+ pop('答案快照 · '+s.model,`<small>${s.timestamp}　${s.round}　${s.sampleId}</small><h3>${s.prompt}</h3>${pill(s.riskType,s.hasRisk?'risk':'info')}<p class="negative">以下为模拟回答，可能包含事实错误，不可作为医疗建议。</p><div class="box" id="evidence">${s.answerHtml}</div><h3>引用来源</h3>`+s.citations.map(c=>line(c.title,c.note,pill(c.grade,'info'))).join('')+s.notes.map(n=>box(n.author+' · '+n.text)).join('')+(client?'':field('内部批注',`<textarea name="note" maxlength="800">${esc(state.notes[id])}</textarea>`)),
+ btn('下载留证',`saveEvidence('${id}')`,'btn','export')+(client?'':submit('保存批注')),v=>{state.notes[id]=v.note;commit('已保存内部批注')},760)
+}
+function saveEvidence(id){
+ const s=find(B.snapshots,id)
+ download(s.sampleId,[s.sampleId,s.model,s.timestamp,s.prompt,'模拟回答，可能含有事实错误，不可作为医疗建议',s.riskType,$('#evidence').innerText,...s.citations.map(c=>c.title+' '+c.url),$('dialog textarea')?.value].join('\n'))
+}
+
+const standard=B.d6.deliverables,processDocs=[...B.d6.processAssets,{id:'revision',name:'《问题集修订记录》',code:'过程 04',version:'v1.0',owner:'林哲',updatedAt:'12-06',brief:'问题来源、阶段和监测样本之间的对应关系。'}]
+const docs=()=>[...state.bundles,...(state.issued||[]),...(curDocs()?[...standard,...processDocs]:[])].filter(d=>!client||status(d)!=='待提交')
+const latest=d=>d.latestVersion||d.version
+const status=d=>state.bundles.some(x=>x.sourceId===d.id)?'已修订':state.reviews.find(r=>r.id===d.id)?.result||(d.id==='review'&&!state.sent.includes(d.id)?'待提交':'待验收')
+const badge=d=>pill(status(d),{'待提交':'','待验收':'info','已验收':'good','需修改':'warn'}[status(d)])
+const dateLabel=()=>new Date().toLocaleString('zh-CN',{hour12:false})
+function summaryText(){
+ const m=actual(state),b=latestRun(state)
+ const overviewValues=compute(samples(b)).values
+ return [state.name+' · 第 '+state.cycle+' 周期监测摘要（演示）',b?b.time+' · 模拟回答 '+valid(b)+' 次':inDemo(state)?B.sampling.updatedAt+' · 2,700 次历史采样':'本期尚未采样',...introLabels.map((n,i)=>n+'　'+showVal(overviewValues[i],i)),...measures.slice(6,10).map((n,i)=>n+'　'+displayMetric(m[i+6],i+6)),...goalNames.map((n,i)=>n+'目标　'+displayMetric(state.targets[i],i)),'服务履约　'+fulfil(state)+'%',...quotas.map((n,i)=>n+'　'+amounts(state)[i]+' / '+state.quota[i]),'','平台表现',...(b?b.config.platforms.map(n=>n+'　提及率 '+displayMetric(stats(b.rows.filter(x=>x.model===n))[0],0)):inDemo(state)?B.modelMatrix.map(x=>x.model+'　提及率 '+x.mentionRate+'%'):[]),'','历史异动',...B.diffs.map(x=>x.model+'　'+x.prompt+'　'+x.rankChange),'','发稿记录',...state.records.map(x=>x.media+'　'+x.title+'　'+x.citeStatus),'','下期计划',...state.next.map(x=>x.text+'　'+x.plan.goal)].join('\n')
+}
+function diagnosisText(base){
+ const a=B.d1
+ const sections=[
+ ['诊断概览',[`${B.name}　·　${a.cycleMeta}`,'基线综合评分 74 / 100。搜索可见性是主要短板，优先核实高风险表述与缺失信源。']],
+ ['可见度评分',a.aivoDimensions.map(x=>`${x.name}　${x.score} 分　${x.desc}`)],
+ ['用户画像',a.userProfile.scenarios.map(x=>x.crowd+'　·　'+x.queries[0])],
+ ['搜索可见性',a.blindSpots.map(x=>x.query+'　'+x.model+'　'+x.pos)],
+ ['基建评估',a.infra.map(x=>x.title+'　'+x.score+' 分　'+x.note)],
+ ['竞品分析',a.competitorInsights.map(x=>x.name+'　'+x.share+'　'+x.cons)],
+ ['收录与引用',['期初引用率 7.20%，平均推荐排名 4.15。',...(base?[]:['12 月 6 日采样时引用率达到 13.20%，平均推荐排名 3.18。',...B.d4.publishRecords.map(x=>x.media+'　'+x.citeStatus)])]],
+ ['舆情与表述偏差',[a.aivoDimensions[3].desc,...a.deviations.map(x=>x.platform+'　'+x.type+'　'+(x.severity==='high'?'优先核查':'待核实'))]],
+ ['综合建议',a.actions.map(x=>x.pri+'　'+x.title+'　·　预计 '+x.effort)]
+ ]
+ if(!base)sections.push(['跟进复查',B.diffs.map(x=>x.model+'　'+x.rankChange+'　'+x.bucketLabel)])
+ return sections.map(([name,items],i)=>`${String(i+1).padStart(2,'0')}　${name}\n${items.join('\n')}`).join('\n\n')
+}
+function reportText(id,v){
+ if(find(state.issued||[],id))return find(state.issued,id).text
+ if(!curDocs())return find(state.bundles,id)?.text
+ const a=B.d1,base=v==='v1.0'
+ const fixed={
+ diagnosis:[diagnosisText(base)],
+ corpus:['品牌　'+B.name,B.company,'','资料清单',...B.d3.materials.slice(0,base?3:5).map(x=>x.name),'','监测问题节选',...B.prompts.slice(0,base?4:10).map(x=>scene(x.scene)+'　'+x.prompt)],
+ report:[base?'11-04 · 期初采样\n提及率 8.40%　引用率 7.20%　平均排名 4.15':'12-06 · 本期采样\n提及率 14.18%　引用率 13.20%　平均排名 3.18',...(base?[]:B.modelMatrix.map(x=>x.model+'　提及率 '+x.mentionRate+'%　引用率 '+x.citeRate+'%'))],
+ review:['本周期复盘',...B.diffs.map(x=>x.model+' · '+x.rankChange+'\n'+x.conclusion),'','下期计划',...a.actions.map(x=>x.title)],
+ 'proc-1':B.d3.calendar.flatMap(d=>d.items.map(x=>`${d.day} ${x.time}　${x.title}　${x.plat}`)),
+ 'proc-2':B.d4.publishRecords.map(r=>r.title+'\n'+r.media+'　'+r.time+'　'+r.citeStatus),
+ 'proc-3':B.snapshots.map(s=>s.sampleId+'　'+s.model+'\n'+s.prompt+'　'+s.riskType),
+ 'proc-4':B.d3.schemas.map(x=>x.type+'　'+x.page+'\n'+x.coverage+'　'+x.status),
+ revision:B.d2.questions.map(q=>q.source+'　'+q.stage+'　'+q.text+'\n监测样本　'+(sampleFor(q)?.prompt||'待采样'))
+ }
+ return fixed[id]?.join('\n')||find(state.bundles,id)?.text
+}
+function bundle(sourceId){
+ const source=find(docs(),sourceId)
+ const feedback=state.reviews.find(r=>r.id===sourceId)?.note
+ const text=[...(source?['修订对象　'+source.name+' '+latest(source),'反馈　'+feedback,reportText(sourceId,latest(source))]:[]),summaryText(),'','已审核品牌语料',...trusted().filter(f=>f.kind!=='禁止表述').map(f=>f.title+'　'+f.value),'','本期已确认策略问题',...approved().map(q=>q.source+'　'+q.text),'','素材目录',...state.materials.map(m=>m.name),'','内容排期',...state.plans.map(p=>p.date+'　'+p.title+'　'+p.plat),'','已通过质检的资产',...ready().map(d=>d.title),'','已转策略的监测异动',...B.diffs.filter(d=>state.origins[d.id]).map(d=>d.model+'　'+d.rankChange+'　'+qBy(state.origins[d.id]).status)].join('\n')
+ const version='v'+(state.bundles.length+1)+'.0'
+ pop('生成本期交付包 · '+version,box('生成后将保存当前内容的独立副本。后续编辑不会改写已提交的版本。','hint')+(source?box('修订对象　'+source.name+'<br>客户反馈　'+esc(feedback))+field('修改说明及补充内容',area('note')):field('本版说明',input('note','本周期策略、内容、发稿与监测进展')))+`<details><summary>预览交付内容</summary><p class="pre">${esc(text)}</p></details>`,submit('生成并提交验收'),v=>{
+ if(!v.note.trim())return fail('请填写说明')
+ state.bundles.unshift({id:unique(),sourceId,date:today(),name:`《第 ${state.cycle} 周期成果包》`,code:'周期汇总',owner:team()[1],brief:v.note,updatedAt:dateLabel(),version,text:v.note+'\n\n'+text})
+ commit('交付包已保存，可切换客户预览验收',6,1)
+ })
+}
+function delivery(){
+ if(!tab){
+ const items=docs()
+ return group([!client?createReportPanel():'',group(['待提交','待验收','需修改','已验收'].map(t=>card(t,`<div class="num">${items.filter(d=>status(d)===t).length}<em>项</em></div>`,btn('查看',`go(6,1,{status:'${t}'})`))),'four'),card(curDocs()?'标准交付物':'交付物档案',[...(state.issued||[]),...(curDocs()?standard:[])].filter(d=>!client||status(d)!=='待提交').map(d=>line(d.name,d.brief,tools(badge(d),btn('查看详情',`previewDoc('${d.id}')`)),tile('file',Math.max(0,standard.indexOf(d))))).join(''),btn('交付物中心 →','go(6,1)')),card('本期成果包',state.bundles.map(d=>line(d.name+' '+d.version,esc(d.brief),tools(badge(d),btn('查看详情',`previewDoc('${d.id}')`)))).join('')||box(client?'暂无提交的成果包':'可在右上角生成当前策略、稿件、发稿和监测摘要的固定版本。'))])
+ }
+ if(tab===1)return card('交付物中心',table('交付物|版本|负责人|更新时间|状态|操作',docs().filter(d=>(!ui.status||status(d)===ui.status)&&(!ui.type||d.code.startsWith(ui.type))).map(d=>[d.name+`<small>${d.code}</small>`,latest(d),esc(d.owner),d.updatedAt,badge(d),btn('查看详情',`previewDoc('${d.id}')`)])),tools(search('搜索交付物'),filter('type',[['','全部类别'],'标准','过程','专项','周期'],ui.type),filter('status',[['','全部状态'],'待提交','待验收','已验收','需修改','已修订'],ui.status)))
+ return card('验收记录',table('交付物|版本|时间|反馈|结果',state.reviews.map(r=>[find(docs(),r.id).name,r.v,r.time,esc(r.note),pill(r.result,r.result==='已验收'?'good':'warn')]),'暂未验收，可从客户预览进入交付物详情。'),btn('交付物中心 →','go(6,1)'))
+}
+function previewDoc(id,version){
+ const d=find(docs(),id),v=version||latest(d),history=state.bundles[state.bundles.indexOf(d)+1]
+ const old=d.previous?{id:d.previous,v:latest(find(docs(),d.previous))}:d.sourceId?{id:d.sourceId,v:latest(find(docs(),d.sourceId))}:d.versions?.length>1?{id,v:d.versions[0]}:d.text&&history&&state.bundles.includes(d)?{id:history.id,v:history.version}:null
+ const current=v===latest(d),s=status(d)
+ const actions=[btn('下载文本',`downloadDoc('${id}','${v}')`,'btn','export')]
+ if(id==='diagnosis')actions.push(btn('打印 / PDF','window.print()','btn','file'))
+ if(old)actions.push(btn('版本对比',`compareDocs('${id}','${old.id}','${old.v}')`,'btn'))
+ if(s==='已修订')actions.push(btn('查看新版',`previewDoc('${state.bundles.find(x=>x.sourceId===id).id}')`,'btn primary'))
+ if(current){
+ if(!client&&s==='待提交')actions.push(btn('提交验收',`state.sent.push('${id}');commit('已提交验收',6,1)`,'btn primary'))
+ if(client&&s==='待验收')actions.push(btn('验收反馈',`accept('${id}')`,'btn primary'))
+ if(!client&&s==='需修改')actions.push(btn('生成新版成果包',`bundle('${id}')`,'btn primary'))
+ }
+ const feedback=state.reviews.find(r=>r.id===id)
+ pop(d.name,tools(pill(v,'info'),current?badge(d):pill('历史版本'),d.versions?.length>1?btn(current?'查看 v1.0':'返回最新版',`previewDoc('${id}','${current?'v1.0':latest(d)}')`):'')+`<p>${esc(d.brief)}</p>`+(feedback&&current?box('客户反馈　'+esc(feedback.note)):'')+`<div class="box pre">${esc(reportText(id,v))}</div><small>演示文档节选 · 仅供流程体验</small>`,actions.join(''),null,760)
+}
+function downloadDoc(id,v){const d=find(docs(),id);download(d.name+v,`${d.name} · ${v} · 演示节选\n${reportText(id,v)}`)}
+function compareDocs(id,prev,v){
+ const d=find(docs(),id),current=latest(d)
+ const texts=[reportText(prev,v).split('\n'),reportText(id,current).split('\n')]
+ pop('版本对比',`<small>高亮显示仅在该版本出现的内容。</small>`+group(texts.map((lines,i)=>box(`<h3>${i?current:v}</h3>`+lines.map(l=>`<div class="${texts[1-i].includes(l)?'':i?'good':'warn'}">${esc(l)}</div>`).join(''))),'two'),btn('返回详情',`previewDoc('${id}')`,'btn'),null,940)
+}
+function accept(id){
+ const d=find(docs(),id)
+ pop('客户验收 · '+latest(d),`<h3>${d.name}</h3>`+field('验收结果',select('result',['已验收','需修改']))+field('反馈意见',area('note','',3)),submit('确认提交'),v=>{
+ if(!v.note.trim())return fail('请填写反馈意见')
+ state.reviews.unshift({...v,id,v:latest(d),time:dateLabel()})
+ commit('已记录客户反馈',6,2)
+ })
+}
+function createReportPanel(){
+ return card('生成专项交付物',tools(...standard.map((d,i)=>btn(['品牌诊断','品牌语料','监测报告','周期复盘'][i],`issueReport(${i})`,'btn','file'))),'<small>按当前进展生成副本</small>')
+}
+function issueReport(i){
+ const d=standard[i],s=state
+ const text=[s.name+' · '+B.cycleLabel,d.name+' · 演示版',dateLabel(),...[
+ [...s.benchmarks.map(b=>b.date+' · '+b.score+' 分 · '+b.note),...(s.custom?[]:[diagnosisText(false)]),'竞品档案',...s.rivals.map(x=>x.name+' · '+x.share+' · '+x.pros),'当前表现',...goalNames.map((n,j)=>n+'　'+displayMetric(actual(s)[j],j))],
+ [...trusted().filter(x=>x.kind!=='禁止表述').map(f=>f.title+'　'+f.value+'　v'+f.version),'本期已确认问题',...approved().map(q=>q.text)],
+ [summaryText()],
+ [summaryText(),'异常处理',...s.tickets.filter(x=>x.issue).map(t=>t.title+' · '+t.status),'下周期方向',...s.next.map(n=>n.text+' · '+n.plan.goal)]
+ ][i]].join('\n')
+ const prev=docs().find(x=>x.family===d.id||x.id===d.id)
+ const version='v'+((parseInt(latest(prev||{} )?.slice(1))||0)+1)+'.0'
+ pop('提交'+d.name+' '+version,box('确认后客户可以查看并验收当前版本，历史内容不会覆盖。','hint')+`<p class="pre">${esc(text)}</p>`,submit('确认提交客户预览'),()=>{
+ s.issued??=[]
+ s.issued.unshift({id:unique(),family:d.id,previous:prev?.id,text,name:d.name,owner:team()[6],version,code:d.code,brief:'按提交时的项目数据生成',updatedAt:dateLabel(),date:today()})
+ commit('报告已冻结并提交验收',6,1)
+ })
+}
+
+const workspaceKey='geo6d.projects.v5'
+let workspace,role=0
+const roles=['超级管理员','项目负责人','策略运营','内容运营','媒介运营','数据分析师','客户成功经理']
+const staff=['林哲','苏宁','陈珂','陈航','周晴','陆离','许悦']
+const team=()=>state.team
+const quotas=['监测问题','合格图文','视频脚本','发稿次数','已交报告']
+const goalNames=['品牌提及率','信源引用率','平均推荐排名','品牌信息准确率']
+const today=(offset=0)=>{const d=new Date();d.setDate(d.getDate()+offset);return d.toLocaleDateString('sv-SE')}
+const numeric=(name,v,max=99999999,min=0,step=1)=>`<input type="number" name="${name}" min="${min}" max="${max}" step="${step}" value="${v}" required>`
+const money=v=>'¥'+Number(v).toLocaleString('zh-CN',{maximumFractionDigits:2})
+const sum=a=>a.reduce((x,y)=>x+y,0)
+const project=()=>find(workspace.projects,workspace.selected)
+const periods=p=>[...p.history,p.current]
+const inDemo=s=>!s.custom&&s.cycle===2
+const curDocs=()=>inDemo(state)
+names.push('项目管理')
+intros.push('管理服务周期、任务分工和合同履约情况。')
+tabs.push(['公司总览','任务中心','周期管理','服务配额','团队与权限','成本管理','项目设置'])
+tabs[1].push('机会与复诊','竞品管理')
+tabs[2].push('策略执行表','周期目标')
+tabs[3].push('品牌事实与语料','资产版本')
+tabs[4].push('媒体价值与成本','链接监测')
+tabs[5].push('监测任务','优化效果','异常工单')
+tabs[6].push('服务成果','下周期计划')
+function initProject(old,custom){
+ const id=unique()
+ const s=old||seed()
+ const props=custom||{name:sample.name,industry:sample.industry,company:sample.company}
+ Object.assign(s,{...props,custom:!!custom,cycle:custom?1:2,start:custom?today():'2026-11-04',end:today(21),team:staff.slice(),budget:50000,extra:0,targets:[18,16,2.5,98],quota:[custom?10:150,5,2,10,4],tickets:[],facts:[],versions:[],batches:[],next:[],events:[],benchmarks:[],costs:{},rivals:custom?[]:structuredClone(sample.d1.competitorInsights.slice(1)),config:{platforms:models.slice(),rounds:3,online:'联网',version:'默认版本',frequency:'手动',price:0.08,scope:'全部已确认',ids:[]}})
+ if(custom){
+ Object.assign(s,{qs:[{id:unique(),text:props.name+' 的品牌信息在哪里可以核实？',source:'项目初始化',clusterId:'C01',stage:stages[0],tier:levels[2],risk:'待核实',status:'已确认'}],clusters:[{id:'C01',word:props.name,category:'品牌认知',source:'项目初始化'}],drafts:[],records:[],plans:[],materials:[{id:'m1',name:'品牌登记资料',layer:'文本',tag:'基础资料',note:props.company}],accounts:[],favorites:[]})
+ }
+ s.facts=[['品牌全称',s.name],['所属企业',s.company]].map(([title,value])=>({id:unique(),title,value,source:s.materials[0].id,kind:'品牌事实',status:'已审核',by:s.team[0],version:1}))
+ return {id,history:[],current:s}
+}
+function loadWorkspace(){
+ let legacy
+ try{workspace=JSON.parse(localStorage.getItem(workspaceKey));if(!workspace)legacy=JSON.parse(localStorage.getItem(key))}catch{volatile=true}
+ if(!workspace){const p=initProject(legacy);workspace={selected:p.id,projects:[p]}}
+ activate()
+}
+function persist(){
+ try{localStorage.setItem(workspaceKey,JSON.stringify(workspace));volatile=false}catch{volatile=true}
+}
+function resetWorkspace(){
+ B=structuredClone(sample);role=0;client=false
+ const p=initProject();workspace={selected:p.id,projects:[p]};activate()
+}
+function activate(){
+ state=project().current
+ B=structuredClone(sample)
+ if(!inDemo(state)){
+ Object.assign(B,{snapshots:[],diffs:[],prompts:[],sources:{topUrls:[],distribution:[],gaps:[]}})
+ B.d3.calendar=[]
+ if(state.custom){
+ Object.assign(B.d1,{blindSpots:[],deviations:[],actions:[],infra:[],competitorInsights:[],userProfile:{scenarios:[],radar:[]}})
+ B.d3.schemas=[]
+ B.d3.promptsLib=[{name:'品牌介绍',desc:'核实信息来源，标明版本。'},{name:'用户问答',desc:'回答用户问题，列明证据及限制。'}]
+ B.d4.mediaLibrary=['行业专栏','综合资讯','品牌官网'].map((name,i)=>({name,id:'media'+i,tier:'P'+i,auth:'模拟渠道',aiEngines:'待评估',price:[800,450,0][i]}))
+ B.d4.platformRules=[]
+ }
+ }
+ syncBrand()
+}
+function syncBrand(){
+ B.name=esc(state.name);B.industry=esc(state.industry);B.company=esc(state.company)
+ B.cycleLabel=`第 ${state.cycle} 周期 · ${state.start} 起`
+ B.d2.approver=esc(team()[2])
+ document.title=state.name+' · GEO 全域增长工作台'
+}
+function accessible(s,t=0){
+ if(client)return s===0||s===6
+ if(!role)return true
+ if(s===7)return role===1?t!==0:[1,4].includes(t)
+ return s===0||role===1||[[],[],[1,2],[3],[4],[5],[6]][role].includes(s)
+}
+function restrictActions(root){
+ if(role===0&&!client)return
+ for(const b of root.querySelectorAll('button[onclick]')){
+ const a=b.getAttribute('onclick'),dest=a.match(/^go\((\d+)(?:,(\d+))?/)
+ if(dest&&!accessible(+dest[1],+dest[2]||0))b.hidden=true
+ for(const [s,re] of [[2,/^(addQuestion|pick|confirmQs)/],[4,/^distribute/],[5,/^(snapshot|promptDetail|diff|runBatch)/],[3,/^check\(/],[6,/^(bundle|previewDoc|nextForm)/]])if(re.test(a)&&!accessible(s))b.hidden=true
+ }
+}
+function managementNav(){
+ if(client)return ''
+ return '<div class="shortcut"><div class="navlabel">项目管理</div>'+tabs[7].map((n,t)=>t&&accessible(7,t)?btn(n+(t===1?'　'+pill(openJobs(state).length,'info'):''),`go(7,${t})`,'nav '+(stage===7&&tab===t?'current':''),['grid','task','calendar','pie','card','compare','menu'][t]):'').join('')+'</div>'
+}
+function rolePicker(){
+ pop('角色切换 · 本地演示',box('选择内部岗位体验可见范围。角色切换不构成真实身份认证。','hint')+roles.map((r,i)=>line(esc(team()[i])+' · '+r,['全部项目和经营数据','当前项目、六阶段和履约管理','诊断与策略','素材与内容审核','发稿与媒体','监测与复测','交付与反馈'][i],btn(role===i?'当前角色':'切换',`role=${i};go(0)`))).join(''))
+}
+function management(){
+ return [company,()=>jobs(false),cycles,contract,people,finance,settings][tab]()
+}
+function sectionView(pages){
+ if(!stage)return brandDashboard()
+ if(stage===2&&tab===6)return questionSets()
+ if(stage===2&&tab===7)return opportunityBoard()
+ if(stage===3&&tab===7)return lifecycle()
+ if(stage===5&&tab===8)return qualityCenter()
+ if(stage===5&&tab===9)return naturalMetrics()
+ const additions={15:opportunities,16:competitors,24:strategyBoard,25:goals,35:factLibrary,36:versionLibrary,43:mediaBoard,44:links,55:monitorSettings,56:effects,57:()=>jobs(true),63:results,64:nextPlans}
+ const view=additions[stage*10+tab]
+ if(view)return view()
+ if(stage===1&&state.custom)return customDiagnosis()
+ if(stage===5&&!inDemo(state))return liveMonitor()
+ let html=pages[stage]()
+ if(stage===6&&tab===0)html=results()+html
+ if(stage===5&&tab===0)html=measurement()+batchTrend()+html
+ if(stage===5&&tab===1)html=liveQuestions()+html
+ if(stage===5&&tab===4)html=liveEvidence()+html
+ if(stage===5&&tab===3)html=issueOpportunities()+html
+ return html
+}
+function openJobs(s){return s.tickets.filter(t=>t.status!=='已关闭')}
+function amounts(s){
+ const done=s.drafts.filter(d=>d.status==='已通过')
+ const monitored=new Set(s.batches.flatMap(b=>b.rows.filter(x=>x.ok).map(x=>x.qid)))
+ return [(inDemo(s)?150:0)+[...monitored].filter(id=>!inDemo(s)||!sampleMap[id]).length,done.filter(d=>d.type==='图文').length,done.filter(d=>d.type!=='图文').length,s.records.length,s.bundles.length+(s.issued?.length||0)+(inDemo(s)?3+Number(s.sent.includes('review')):0)]
+}
+const pct=(n,m)=>m?Math.min(100,Math.round(n*100/m)):100
+function fulfil(s){
+ const a=amounts(s),values=s.quota.flatMap((m,i)=>m?[pct(a[i],m)]:[])
+ return values.length?Math.round(sum(values)/values.length):0
+}
+function badges(){
+ const a=amounts(state),q=state.quota
+ return ['',state.custom&&!state.benchmarks.length?'待诊断':'已完成',followups().length?'待审校':approved().length?'已确认':'待制定',pct(a[1]+a[2],q[1]+q[2])+'%',pct(a[3],q[3])+'%',a[0]?'监测中':'待采样',a[4]?'交付中':'待交付']
+}
+function projectPicker(){
+ if(role)return brandCard()
+ pop('切换项目',workspace.projects.map(p=>line(esc(p.current.name),`第 ${p.current.cycle} 周期 · 履约 ${fulfil(p.current)}%`,btn(p===project()?'当前项目':'进入项目',`switchProject('${p.id}')`))).join(''),!role?btn('新建项目','newProject()','btn primary','plus'):'')
+}
+function switchProject(id){
+ workspace.selected=id;activate();commit('已切换项目',0)
+}
+function projectFields(s){
+ return field('品牌名称',input('name',s.name))+field('企业',input('company',s.company))+field('行业',input('industry',s.industry))
+}
+function newProject(){
+ pop('新建独立项目',projectFields({}),submit('创建项目'),v=>{
+ if(workspace.projects.some(p=>p.current.name===v.name.trim()))return fail('该品牌已存在')
+ const p=initProject(null,{...v,name:v.name.trim()});workspace.projects.push(p);switchProject(p.id)
+ })
+}
+function settings(){
+ return card('项目资料',line(B.name,B.company+' · '+B.industry)+line('服务期',state.start+' 至 '+state.end)+line('项目负责人',esc(team()[1]))+line('监测平台',state.config.platforms.join('、'))+line('数据导出','仅限内部备份，包含经营和团队资料',btn('导出项目数据',`download(state.name+'-项目备份',JSON.stringify(project(),null,2))`)),btn('调整项目','editSettings()','btn primary'))
+}
+function editSettings(){
+ pop('调整项目',field('企业',input('company',state.company))+field('行业',input('industry',state.industry))+field('服务到期日',`<input name="end" type="date" min="${state.start}" value="${state.end}" required>`),submit('保存'),v=>{
+ if(v.company!==state.company){const f=state.facts.find(x=>x.title==='所属企业');if(f){archiveAsset(f,'事实');f.value=v.company;f.version++;f.status='待审核'}}
+ Object.assign(state,v);commit('已更新项目资料')
+ })
+}
+function totals(p){
+ const all=periods(p)
+ const income=sum(all.map(s=>s.budget)),cost=sum(all.map(s=>spend(s)))
+ return {income,cost,profit:income-cost}
+}
+function company(){
+ const ps=workspace.projects
+ return group([group([['服务品牌',ps.length],['14 天内到期',ps.filter(p=>p.current.end<=today(14)).length],['待处理异常',sum(ps.map(p=>openJobs(p.current).filter(t=>t.issue).length))],['本月已交报告',sum(ps.flatMap(p=>periods(p).map(s=>[...s.bundles,...(s.issued||[])].filter(b=>b.date?.slice(0,7)===today().slice(0,7)).length+(inDemo(s)&&today().startsWith('2026-12')?3:0))))]].map(([k,v])=>card(k,`<div class="num">${v}</div>`)),'four'),
+ card('全部项目 · 累计经营数据',table('品牌|服务截止|当前履约|预警|合同总额|累计成本|毛利|操作',ps.map(p=>{
+ const s=p.current,{income,cost,profit}=totals(p)
+ return [esc(s.name)+`<small>${esc(s.industry)} · 第 ${s.cycle} 周期</small>`,s.end,fulfil(s)+'%',s.end<today()?pill('已到期','risk'):openJobs(s).some(t=>t.due<today())?pill('任务超期','risk'):s.end<=today(14)?pill('即将到期','warn'):openJobs(s).some(t=>t.issue)?pill('有异常','warn'):pill('正常','good'),money(income),money(cost),money(profit),btn('进入项目',`switchProject('${p.id}')`)]
+ })),btn('新建项目','newProject()','btn primary','plus')),workload(ps.map(p=>p.current))])
+}
+function workload(states){
+ const tasks=states.flatMap(openJobs)
+ return card('团队工作负荷',table('负责人|未完成|高优先级|已超期', [...new Set(states.flatMap(s=>s.team))].map(n=>{
+ const a=tasks.filter(t=>t.owner===n)
+ return [esc(n),a.length,a.filter(t=>t.priority==='P0').length,a.filter(t=>t.due<today()).length]
+ })))
+}
+function people(){
+ return workload([state])+card('岗位分工',table('成员|岗位|操作范围',roles.map((n,i)=>[esc(team()[i]),n,['全部项目','当前项目','D1、D2','D3','D4','D5','D6'][i]])),role<2?btn('管理成员','editTeam()','btn'):'')
+}
+function editTeam(){
+ pop('按岗位分派人员',roles.map((r,i)=>field(r,input('r'+i,team()[i]))).join(''),submit('更新分工'),v=>{
+ const members=roles.map((r,i)=>v['r'+i].trim())
+ for(const t of openJobs(state))t.owner=members[team().indexOf(t.owner)]||t.owner
+ state.team=members;commit('分工已更新')
+ })
+}
+function quotaView(){
+ const a=amounts(state)
+ return table('服务项目|约定量|已完成|剩余|履约进度',quotas.map((n,i)=>[n,state.quota[i],a[i],Math.max(0,state.quota[i]-a[i]),state.quota[i]?`<div style="min-width:110px">${pct(a[i],state.quota[i])}%${bar(pct(a[i],state.quota[i]))}</div>`:'未约定']))
+}
+function contract(){
+ return card('本期履约 · '+fulfil(state)+'%',quotaView(),btn('编辑合同','editQuota()','btn primary'))+box('每项服务按完成比例等权计入，超额按 100% 计，未约定的项目不计入。稿件以通过审核为准，报告以提交为准，监测问题按已成功采样的问题去重。'+(inDemo(state)?' 原项目含 150 道历史监测题，仅展示部分样本。':''),'hint')
+}
+function editQuota(){
+ pop('服务合同',field('本期合同金额（元）',numeric('budget',state.budget))+group(quotas.map((n,i)=>field(n,numeric('q'+i,state.quota[i]))),'two'),submit('保存合同'),v=>{
+ const q=quotas.map((n,i)=>+v['q'+i]);if(!sum(q))return fail('请至少设置一项配额')
+ state.quota=q;state.budget=+v.budget;commit('履约进度已更新')
+ })
+}
+function cycles(){
+ return card('周期与归档',table('服务周期|状态|履约|提及率|引用率|待办|操作',periods(project()).map((s,i)=>{
+ const m=actual(s)
+ return [`第 ${s.cycle} 周期<small>${s.start} 至 ${s.end}</small>`,pill(s===state?'当前':'已冻结',s===state?'good':''),fulfil(s)+'%',displayMetric(m[0],0),displayMetric(m[1],1),openJobs(s).length,btn('查看快照',`archive(${i})`)]
+ })),btn('开启新周期','rollover()','btn primary','plus'))+goals()
+}
+function archive(i){
+ const s=periods(project())[i]
+ pop('第 '+s.cycle+' 周期 · 只读快照',box(`合同 ${money(s.budget)} · 成本 ${money(spend(s))} · 履约 ${fulfil(s)}%`)+table('服务项|已完成|目标',quotas.map((n,j)=>[n,amounts(s)[j],s.quota[j]]))+table('指标|实际|目标',goalNames.map((n,j)=>[n,displayMetric(actual(s)[j],j),displayMetric(s.targets[j],j)]))+[...s.bundles,...(s.issued||[])].map(x=>`<details><summary>${x.name} ${x.version}</summary><p class="pre">${esc(x.text)}</p></details>`).join(''),btn('下载快照',`download('周期快照',JSON.stringify(periods(project())[${i}],null,2))`,'btn'))
+}
+function rollover(){
+ const start=new Date(state.end+'T12:00:00');start.setDate(start.getDate()+1)
+ const end=new Date(start);end.setDate(end.getDate()+29)
+ pop('归档本期并开启新周期',box('本期数据会冻结为只读快照。品牌资料、合同配额、下期计划和采样配置继续保留。下一周期重新计算履约进度。','hint')+group([field('开始日期',`<input required name="start" type="date" min="${start.toLocaleDateString('sv-SE')}" value="${start.toLocaleDateString('sv-SE')}">`),field('结束日期',`<input required name="end" type="date" value="${end.toLocaleDateString('sv-SE')}">`)],'two')+`<label><input type="checkbox" checked name="inherit"> 继承策略及选题</label><label><input type="checkbox" checked name="carry"> 结转 ${openJobs(state).length} 个未完成任务</label>`+targetFields(),submit('确认归档并新建'),v=>{
+ if(v.end<v.start)return fail('结束日期不能早于开始日期')
+ const p=project(),s=structuredClone(state)
+ if(new Set([...state.next,...(v.inherit?state.qs.filter(q=>q.status!=='候选'):[])].map(x=>normalize(x.text))).size>30)return fail('继承策略和新计划合计超过 30 题，请调整继承范围。')
+ p.history.push(state)
+ Object.assign(s,{cycle:s.cycle+1,start:v.start,end:v.end,targets:readTargets(v),tickets:v.carry?openJobs(s):[],records:[],plans:[],drafts:[],bundles:[],issued:[],sent:[],batches:[],notes:{},reviews:[],extra:0,events:[],next:[]})
+ s.origins={};s.audits={};s.warnings=[];s.assetLog=[]
+ if(!v.inherit){s.qs=[];s.config.scope='全部已确认';s.config.ids=[]}
+ s.qs.forEach(q=>q.dispatched=false)
+ for(const t of s.tickets){t.draft='';t.due=s.start;if(!v.inherit)t.qid=''}
+ for(const n of state.next){
+ const known=s.qs.find(q=>normalize(q.text)===normalize(n.text))
+ if(known){known.plan={...known.plan,...n.plan};known.status='待审校';continue}
+ const id=unique();s.qs.unshift({id,clusterId:s.clusters[0].id,source:'上期计划',status:'待审校',risk:'待核实',tier:levels[1],stage:stages[1],text:n.text,plan:n.plan})
+ }
+ p.current=s;activate();commit('已归档并开启新周期',7,2)
+ })
+}
+
+const buttonAdd=(s,a)=>btn(s,a,'btn primary','plus')
+const qChoices=()=>[['','不关联'],...state.qs.map(q=>[q.id,q.text])]
+function createJob(title,source,owner=role,extra={}){
+ const t={id:unique(),title,source,owner:team()[owner],due:today(3),priority:'P1',status:'待处理',log:[],...extra}
+ state.tickets.unshift(t);return t
+}
+const jobLink=t=>btn(esc(t.status),`jobDetail('${t.id}')`)
+function originJob(title,source,owner=2,issue=false,qid=''){
+ const t=state.tickets.find(x=>x.source===source&&x.title===title)
+ return t?jobLink(t):btn(issue?'创建工单':'创建任务',`editJob('',${JSON.stringify(title)},${JSON.stringify(source)},${owner},${issue},'${qid}')`)
+}
+function editJob(id='',title='',source=names[stage],owner=role,issue=false,qid=''){
+ const t=find(state.tickets,id)||{title,source,owner:team()[owner],issue,qid,due:today(3),priority:issue?'P0':'P1'}
+ pop(id?'调整任务':issue?'创建异常工单':'创建任务',field('任务名称',input('title',t.title))+group([field('负责人',select('owner',team(),t.owner)),field('截止日期',`<input type="date" required name="due" value="${t.due}">`),field('优先级',select('priority',['P0','P1','P2'],t.priority)),field('来源模块',select('source',[...new Set([t.source,...names.slice(1,7)])],t.source))],'two')+field('关联问题',select('qid',qChoices(),t.qid))+field('关联稿件',select('draft',[['','不关联'],...state.drafts.map(d=>[d.id,d.title])],t.draft))+field('验收条件',input('criteria',t.criteria||(issue?'同一问题复测通过，附复测证据':'提交完成记录并通过验收'))),submit('保存任务'),v=>{
+ if(v.draft&&v.qid&&draftBy(v.draft).questionId!==v.qid)return fail('所选稿件与问题不对应')
+ if(v.draft)v.qid=draftBy(v.draft).questionId
+ if(id)Object.assign(t,v);else createJob(v.title,v.source,owner,{...v,issue})
+ commit('已保存到任务中心')
+ })
+}
+function jobs(issues){
+ const list=state.tickets.filter(t=>(!issues||t.issue)&&(!ui.owner||t.owner===ui.owner)&&(!ui.status||t.status===ui.status))
+ return card(issues?'异常工单':'任务中心',table('任务与来源|优先级|负责人|截止日期|状态|操作',list.map(t=>[esc(t.title)+`<small>${esc(t.source)} · ${t.issue?'异常工单':'工作任务'}</small>`,pill(t.priority,t.priority==='P0'?'risk':'info'),esc(t.owner),t.status!=='已关闭'&&t.due<today()?pill(t.due+' 超期','risk'):t.due,t.status,btn('处理详情',`jobDetail('${t.id}')`)])),tools(search(),filter('owner',[['','全部成员'],...team()],ui.owner),filter('status',[['','全部状态'],'待处理','处理中','待复测','待验收','已关闭'],ui.status),buttonAdd(issues?'新建工单':'新建任务',`editJob('','','${issues?'数据监测':'项目管理'}',${role},${issues})`)))+(!issues?card('业务待办',taskBody(tasks().filter(x=>x[0]!==6))):'')
+}
+function jobDetail(id){
+ const t=find(state.tickets,id),done=t.status==='已关闭',verify=t.status==='待复测'||t.status==='待验收'
+ const next=t.status==='待处理'?'开始处理':verify?'提交结果':t.issue?'提交复测':'提交验收'
+ const q=qBy(t.qid)
+ pop(esc(t.title),box(`${esc(t.source)} · ${esc(t.owner)} · ${t.due} · ${t.priority} · ${t.status}<br>${esc(t.criteria||'按计划完成')} ${t.evidence?' · 批次 '+esc(t.evidence):''}<br>${esc(q?.text||'')} ${esc(draftBy(t.draft)?.title||'')}`)+
+ t.log.map(l=>line(esc(l.step),esc(l.time+' · '+l.by+' · '+l.note))).join('')+(done?'':(verify?field('结果',select('result',['通过','未通过'])):'')+(t.status==='待处理'?'':field(verify?'验证记录 / 证据编号':'处理说明',area('note','',3)))),
+ (q?btn('查看链路',`trace('${q.id}')`,'btn'):'')+(done?'':btn('调整任务',`editJob('${id}')`,'btn')+submit(next)),v=>{
+ if(v.note!==undefined&&!v.note.trim())return fail('请填写记录')
+ if(verify&&v.result==='通过'&&t.record&&find(state.records,t.record)?.health==='失效')return fail('链接仍标记为失效，请先在链接监测中复核')
+ const step=verify?(v.result==='通过'?'已关闭':'处理中'):t.status==='待处理'?'处理中':t.issue?'待复测':'待验收'
+ t.log.push({step:verify?t.status.slice(1)+v.result:step,time:dateLabel(),by:team()[role],note:v.note||'已接手'})
+ t.status=step;commit('任务状态已更新')
+ })
+}
+function opportunities(){
+ const list=[...B.d1.actions.map(x=>[x.title,x.pri]),...B.d1.blindSpots.filter(x=>x.status!=='first').map(x=>[x.query,'P1']),...B.d1.deviations.map(x=>[x.platform+' · '+x.type,'P0']),...state.rivals.map(x=>['对标 '+x.name+' 的引用信源','P1'])]
+ return card('诊断机会清单',table('机会|影响|建议负责|执行',list.map(([n,p],i)=>{
+ const owner=[3,4,3][i]||2
+ return [esc(n),pill(p,p==='P0'?'risk':'warn'),roles[owner],originJob(n,'品牌诊断',owner)]
+ })),buttonAdd('自定义机会',`editJob('','','品牌诊断',2)`))+
+ card('历史复诊',table('日期|周期|综合评分|提及率|主要发现',[...state.benchmarks,...(state.custom?[]:[{date:'2026-11-04',cycle:2,score:74,rate:8.4,note:'基线 · 搜索可见性较弱'}])].map(x=>[x.date,x.cycle,x.score,x.rate+'%',esc(x.note)])),buttonAdd('登记复诊','diagnoseAgain()'))
+}
+function diagnoseAgain(){
+ pop('复诊记录',field('综合评分',numeric('score',74,100,0,.1))+field('提及率 %',numeric('rate',actual(state)[0]||0,100,0,.01))+field('诊断发现',input('note')),submit('保存并创建跟进任务'),v=>{
+ state.benchmarks.unshift({...v,date:today(),cycle:state.cycle});createJob(v.note,'品牌诊断',2);commit('已记录复诊并创建跟进任务')
+ })
+}
+function competitors(){
+ return card('竞品档案',table('品牌|可见度|声量份额|主要优势|短板|操作',state.rivals.map((x,i)=>[esc(x.name),x.vis,x.share,esc(x.pros),esc(x.cons),btn('编辑',`editRival(${i})`)])),buttonAdd('添加竞品','editRival()'))
+}
+function editRival(i){
+ const x=state.rivals[i]||{}
+ pop('竞品资料',field('品牌',input('name',x.name))+field('可见度',numeric('vis',x.vis||0,100))+field('声量份额 %',numeric('share',parseFloat(x.share)||0,100,0,.01))+field('优势',input('pros',x.pros))+field('短板',input('cons',x.cons)),submit('保存竞品'),v=>{
+ if(state.rivals.some((r,j)=>r.name===v.name&&i!==j))return fail('已存在该竞品')
+ state.rivals[i??state.rivals.length]={...v,share:v.share+'%'};commit('已更新竞品档案')
+ })
+}
+function customDiagnosis(){
+ if(tab===4)return competitors()
+ if(tab===0)return card('品牌评估',box(`${B.name} · 请按当前证据登记首次诊断和后续复查。`),btn('登记诊断','diagnoseAgain()','btn primary'))+opportunities()
+ const type=tabs[1][tab]
+ return card(type,table('问题或场景|来源资料|状态',state.tickets.filter(t=>t.source===type).map(t=>[esc(t.title),esc(t.criteria),jobLink(t)])),buttonAdd('记录发现',`editJob('','','${type}',2)`))
+}
+const weights=[25,25,20,15,15]
+const defaultPlan=q=>({scores:[Math.round(Math.min(100,(q.vol||4000)/85)),70,q.aiStatus==='已占位'?20:85,q.comp==='高'?40:70,80],qty:1,format:'图文',media:channels()[0],goal:'提升问题覆盖',...q.plan})
+const score=q=>Math.round(sum(defaultPlan(q).scores.map((n,i)=>n*weights[i]))/100)
+function strategyBoard(){
+ return card('策略执行表',box('评分按热度、商业价值、覆盖缺口、竞争机会、可行性加权，初始值为演示估计。风险独立审校，确认后才能下发。','hint')+table('问题|优先分|风险|生产与信源|预期目标|进度|操作',[...state.qs].sort((a,b)=>score(b)-score(a)).map(q=>{
+ const p=defaultPlan(q)
+ return [esc(q.text)+`<small>${q.status}</small>`,pill(score(q),score(q)>=75?'good':'info'),q.risk,`${p.qty} 篇${p.format}<small>${esc(p.media)}</small>`,esc(p.goal),`${state.drafts.filter(d=>d.questionId===q.id).length} 稿 / ${state.records.filter(r=>r.qid===q.id).length} 发`,tools(btn('规划',`planQuestion('${q.id}')`),q.dispatched?btn('追踪',`trace('${q.id}')`):q.status==='已确认'?btn('下发',`dispatch('${q.id}')`):'')]
+ })),search())
+}
+function planQuestion(id){
+ const q=qBy(id),p=defaultPlan(q)
+ pop('问题价值与策略',box(esc(q.text))+group(['需求热度','商业价值','覆盖缺口','竞争机会','可行性'].map((n,i)=>field(n+' · '+weights[i]+'%',numeric('s'+i,p.scores[i],100))),'two')+group([field('生产数量',numeric('qty',p.qty,20,1)),field('形式',select('format',['图文','视频脚本'],p.format))],'two')+field('目标信源',select('media',channels(),p.media))+field('目标结果',input('goal',p.goal)),submit('保存策略'),v=>{
+ q.plan={scores:weights.map((_,i)=>+v['s'+i]),qty:+v.qty,format:v.format,media:v.media,goal:v.goal}
+ commit('已保存规划，已下发的排期保持原版本')
+ })
+}
+function dispatch(id){
+ const q=qBy(id);if(q.dispatched||q.status!=='已确认')return
+ const p=defaultPlan(q)
+ for(let i=0;i<p.qty;i++)state.plans.push({id:unique(),qid:id,plat:p.media,title:q.text+(p.qty>1?' · '+(i+1):''),date:today(i+1),time:'12:00',type:p.format})
+ createJob('生产 '+p.qty+' 篇'+p.format+' · '+q.text,'策略制定',3,{qid:id,criteria:p.goal})
+ createJob('安排发布 · '+p.media,'策略制定',4,{qid:id,criteria:p.goal})
+ q.dispatched=true;commit('已创建排期、生产和发布任务')
+}
+function archiveAsset(x,type){
+ state.versions.unshift({id:unique(),type,time:dateLabel(),by:team()[role],data:structuredClone(x)})
+}
+function factLibrary(){
+ return card('品牌事实与标准语料',table('分类|标准字段|内容|证据|版本|操作',state.facts.map(f=>[f.kind,esc(f.title),esc(f.value),esc(find(state.materials,f.source)?.name),`v${f.version} · ${f.status}`,tools(btn('修订',`factForm('${f.id}')`),f.status==='待审核'?btn('审核',`reviewFact('${f.id}')`):'')])),tools(search(),buttonAdd('新增事实或语料','factForm()')))
+}
+function factForm(id){
+ const f=find(state.facts,id)||{}
+ pop('维护事实与语料',field('分类',select('kind',['品牌事实','核心卖点','标准问答','禁止表述'],f.kind))+field('字段或问题',input('title',f.title))+field('标准值 / 答案 / 禁用词',area('value',f.value,3))+field('证明资料',select('source',matOptions(),f.source)),submit('保存待审核'),v=>{
+ if(!v.value.trim())return fail('请填写标准值')
+ if(id){archiveAsset(f,'事实');invalidateDrafts(d=>d.body.includes(f.value))}
+ Object.assign(f,v,{id:id||unique(),version:(f.version||0)+1,status:'待审核'})
+ if(!id)state.facts.push(f)
+ commit('已进入事实审核')
+ })
+}
+function reviewFact(id){
+ const f=find(state.facts,id)
+ pop('资料核验',box(esc(f.title)+' · '+esc(f.value))+box(esc(find(state.materials,f.source).note)),submit('核实并通过'),()=>{
+ if(find(state.materials,f.source)?.expired)return fail('证明资料已失效，请先更换资料')
+ f.status='已审核';f.by=team()[role];invalidateDrafts(d=>extraTests(d).slice(0,3).some(t=>!t[1]));commit('已加入生产与监测参考')
+ })
+}
+const trusted=()=>state.facts.filter(f=>f.status==='已审核')
+function versionLibrary(){
+ return card('资产变更与审核记录',table('时间|类型|名称|操作人|操作',state.versions.map((v,i)=>[v.time,v.type,esc(v.data.title||v.data.name),esc(v.by),btn('查看版本',`versionDetail(${i})`)])),search())
+}
+function versionDetail(i){
+ const v=state.versions[i],x=v.data
+ pop('历史版本 · '+v.type,box(esc(x.title||x.name))+`<p class="pre">${esc(x.body||x.value||x.note)}</p><p>${esc(x.status)} · ${esc(v.by)} · ${v.time}</p>`+(x.review?box(esc(x.review)):''),x.body?btn('另存为新稿',`copyDraft(${i})`,'btn'):'')
+}
+function copyDraft(i){
+ const x=state.versions[i].data
+ if(!qBy(x.questionId))return fail('本期未继承原选题')
+ const id=unique()
+ state.drafts.unshift({...x,id,plan:null,status:'草稿',review:null});commit('已恢复为草稿',3,2,{draft:id})
+}
+function invalidateDrafts(test){
+ for(const d of ready().filter(test)){
+ archiveAsset(d,'资料变更前')
+ d.status='待质检'
+ }
+}
+function extraTests(d){
+ const value=d.title+'\n'+d.body,mat=find(state.materials,d.mat)
+ const banned=trusted().filter(f=>f.kind==='禁止表述'&&value.includes(f.value))
+ const conflicts=trusted().filter(f=>f.kind==='品牌事实'&&value.split('\n').some(l=>l.startsWith(f.title+'：')&&!l.includes(f.value)))
+ const grams=s=>new Set(Array.from({length:Math.max(0,s.length-4)},(_,i)=>s.slice(i,i+5)))
+ const a=grams(d.body)
+ const similar=Math.max(0,...state.drafts.filter(x=>x.id!==d.id).map(x=>{const b=grams(x.body);return Math.round(100*[...a].filter(g=>b.has(g)).length/Math.max(a.size,b.size,1))}))
+ return [['资料有效性（摘要及链接格式）',!!mat?.note&&(!mat.expired)&&(mat.layer!=='链接'||/^https?:\/\/\S+$/.test(mat.note))],['标准字段一致性（按“字段：值”检查）',!conflicts.length],['品牌禁用词检查',!banned.length],[`最高正文重合度 ${similar}% · 阈值 96%`,similar<96]]
+}
+function price(media,s=state){
+ return s.costs[media]??Number(String(sample.d4.mediaLibrary.find(m=>m.name===media)?.price||0).replace(/[^\d]/g,''))
+}
+const pubCost=r=>r.fee??(Number(String(r.cost||'').replace(/[^\d.]/g,''))||0)
+const cited=r=>r.citeStatus.startsWith('已引用')
+const runCost=s=>sum(s.batches.map(b=>b.cost))
+const spend=s=>s.extra+sum(s.records.map(pubCost))+runCost(s)
+function finance(){
+ return group([group([['合同金额',state.budget],['累计成本',spend(state)],['预计毛利',state.budget-spend(state)]].map(([n,v])=>card(n,`<div class="num">${money(v)}</div>`)),'three'),card('成本拆分',line('媒体发布',money(sum(state.records.map(pubCost))))+line('模拟采样',money(runCost(state)))+line('人力与其他',money(state.extra)),btn('调整其他成本','editOther()','btn')),mediaBoard()])
+}
+function editOther(){pop('本期其他成本',field('金额',numeric('amount',state.extra,1e8,0,.01)),submit('保存'),v=>{state.extra=+v.amount;commit('已重算毛利')})}
+function mediaBoard(){
+ const cross=ui.scope==='公司累计'&&!role
+ const rows=(cross?workspace.projects.flatMap(periods):[state]).flatMap(s=>s.records)
+ return card('媒体价值评级',table('渠道|参考单价|发布|被引用|引用率|总支出|每篇被引成本|评级|操作',[...new Set([...channels(),...rows.map(x=>x.media)])].map((n,i)=>{
+ const a=rows.filter(r=>r.media===n),hits=a.filter(cited).length,cost=sum(a.map(pubCost)),rate=pct(hits,a.length)
+ return [esc(n),money(price(n)),a.length,hits,a.length?rate+'%':'—',money(cost),hits?money(cost/hits):'—',!a.length?'—':pill(rate>=60?'A':rate>=30?'B':'C',rate>=60?'good':'warn'),btn('详情',`priceForm(${JSON.stringify(n)})`)]
+ }))+`<small>按被引发稿条数占比评级，A ≥ 60%，B ≥ 30%，其余为 C。待采样计入发稿总量，历史支出按实际发稿价保留。</small>`,!role?filter('scope',[['','当前周期'],'公司累计'],ui.scope):'')
+}
+function priceForm(n){
+ const records=state.records.filter(r=>r.media===n)
+ pop('渠道 · '+esc(n),field('本项目发布参考单价',numeric('value',price(n),1e7,0,.01))+models.map(m=>line(m,`本期模拟引用 ${sum(records.map(r=>r.byModel?.[m]||0))} 次`)).join(''),submit('保存新单价'),v=>{state.costs[n]=+v.value;commit('仅影响后续发稿')})
+}
+function links(){
+ return card('链接存活监测',table('内容与渠道|地址|上次检查|状态|操作',state.records.map(r=>[esc(r.title)+`<small>${esc(r.media)}</small>`,esc(r.url||'模拟记录'),r.checked||'—',pill(r.health||'待检查',r.health==='失效'?'risk':'info'),btn('核查',`verifyLink('${r.id}')`)])),search())
+}
+function verifyLink(id){
+ const r=find(state.records,id)
+ pop('链接核查 · 人工登记',field('链接',input('url',r.url||'https://example.invalid/'+id))+field('检查结果',select('health',['正常','失效','重定向'],r.health)),submit('记录检查'),v=>{
+ if(!/^https?:\/\/\S+$/.test(v.url))return fail('请填写有效的网页地址')
+ Object.assign(r,v,{checked:dateLabel()})
+ if(v.health==='失效'&&!openJobs(state).some(t=>t.record===id))createJob('修复失效链接 · '+r.title,'内容发布',4,{record:id,qid:r.qid,issue:true,priority:'P0'})
+ commit('检查已记录，失效链接自动转工单')
+ })
+}
+
+const round2=n=>Math.round(n*100)/100
+const percent=(n,m)=>m?round2(100*n/m):null
+const displayMetric=(n,i)=>n==null?'—':n.toFixed(2)+(i===2?'':'%')
+const displayChange=(a,b,i)=>a==null||b==null?'—':`${a>b?'+':''}${round2(a-b)}${i===2?' 位':' 个百分点'}`
+const measures=['品牌提及率','信源引用率','平均推荐排名','品牌信息准确率','首推率','前三推荐率','核心卖点覆盖率','问题覆盖率','回答稳定性','正向情感率','品牌声量份额']
+const latestRun=s=>s.batches.find(b=>b.rows.some(r=>r.ok))
+const baseline=s=>inDemo(s)?[8.4,7.2,4.15,null]:s.batches.length?stats(s.batches.at(-1).rows):[]
+const actual=s=>latestRun(s)?stats(latestRun(s).rows):inDemo(s)?[14.18,13.20,3.18,94.2,4.2,9.8,null,null,null,null,18.5]:[]
+function stats(rows){
+ const ok=rows.filter(x=>x.ok),seen=ok.filter(x=>x.rank),repeated=ok.filter(x=>x.ranks.length>1)
+ const count=fn=>sum(ok.map(fn))
+ const ranks=ok.flatMap(x=>x.ranks),hits=ranks.filter(Boolean)
+ const n=ranks.length,h=hits.length,ordered=ok.flatMap(x=>x.verified||x.ranks).filter(Boolean)
+ return [percent(h,n),percent(count(x=>x.cites),n),ordered.length?round2(sum(ordered)/ordered.length):null,percent(h-count(x=>x.errors),h),percent(ordered.filter(v=>v===1).length,n),percent(ordered.filter(v=>v<=3).length,n),ok[0]?.hasPoints?percent(count(x=>x.points),h):null,percent(new Set(seen.map(x=>x.qid)).size,new Set(ok.map(x=>x.qid)).size),percent(repeated.filter(x=>x.ranks.every(r=>!!r===!!x.ranks[0])).length,repeated.length),percent(count(x=>x.positive),h),ok[0]?.hasPeers?percent(h,h+count(x=>x.others)):null]
+}
+const lastSample=id=>state.batches.find(b=>b.rows.some(x=>x.ok&&x.qid===id))
+const valid=b=>sum(b.rows.filter(x=>x.ok).map(x=>x.ranks.length))
+const signature=b=>JSON.stringify([b.labels,b.peers,b.points,b.config.platforms,b.config.rounds,b.config.version,b.config.online,b.rows.filter(r=>r.ok).map(r=>r.qid+r.model).sort()])
+const priorRun=b=>state.batches.slice(state.batches.indexOf(b)+1).find(x=>signature(x)===signature(b))
+function monitorSettings(){
+ const c=state.config
+ return card('监测任务设置',group([box(`<h3>${c.platforms.join(' · ')}</h3>${esc(c.version)}　·　${c.online}　·　每题 ${c.rounds} 轮　·　${c.frequency}<br>问题集　${c.scope}　·　${selectedQs().length} 题　·　单次 ${money(c.price)}　·　下次计划 ${c.next||'手动启动'}`),
+ tools(btn('模拟采样','runBatch()','btn primary','trend'),btn('模拟部分失败','runBatch(true)','btn'),'<small>离线演示，频率用于安排下次计划，需在本页触发。</small>')]),btn('配置采样','configure()','btn','menu'))+
+ card('采样批次',table('时间 / 模型版本|问题数|有效 / 计划回答|待重试|总成本|操作',state.batches.map(b=>[b.time+`<small>${esc(b.config.version)} · ${b.config.online}</small>`,new Set(b.rows.map(x=>x.qid)).size,`${valid(b)} / ${b.rows.length*b.config.rounds}`,b.rows.filter(x=>!x.ok).length,money(b.cost),tools(btn('查看样本',`batchDetails('${b.id}')`),b.rows.some(x=>!x.ok)?btn('重试失败项',`retryBatch('${b.id}')`):'')])),'<small>重试按新增请求计费</small>')
+}
+function selectedQs(){return approved().filter(q=>state.config.scope==='全部已确认'||tags(q).set===state.config.scope||state.config.scope==='自选问题'&&state.config.ids.includes(q.id))}
+function configure(){
+ const c=state.config
+ pop('配置监测任务',group(models.map(m=>`<label><input type="checkbox" name="platform" value="${m}" ${c.platforms.includes(m)?'checked':''}> ${m}</label>`),'three')+group([
+ field('轮数',numeric('rounds',c.rounds,10,1)),field('采样频率',select('frequency',['手动','每天','每周','每月'],c.frequency)),field('联网状态',select('online',['联网','非联网'],c.online)),field('模型版本标记',input('version',c.version)),field('单次模拟费用（元）',numeric('price',c.price,100,0,.01)),field('问题集',select('scope',['全部已确认','固定组','拓展组','自选问题'],c.scope))],'two')+
+ `<details ${c.scope==='自选问题'?'open':''}><summary>选择问题 · 自选模式生效</summary>${approved().map(q=>`<label class="line"><input type="checkbox" name="qs" value="${q.id}" ${c.ids.includes(q.id)?'checked':''}>${esc(q.text)}</label>`).join('')}</details>`,submit('保存配置'),v=>{
+ const checked=n=>all(`dialog [name=${n}]:checked`).map(x=>x.value),platforms=checked('platform'),ids=checked('qs')
+ if(!platforms.length||v.scope==='自选问题'&&!ids.length)return fail('至少选择一个平台和一道问题')
+ state.config={platforms,ids,scope:v.scope,version:v.version,frequency:v.frequency,online:v.online,price:+v.price,rounds:+v.rounds,next:v.frequency==='手动'?'':today()}
+ commit('已更新采样设置')
+ })
+}
+function simulate(qid,model,c){
+ const ranks=Array.from({length:c.rounds},()=>Math.random()<.38?Math.ceil(Math.random()*5):0)
+ const hits=ranks.filter(Boolean)
+ const draw=p=>hits.filter(()=>Math.random()<p).length
+ const records=state.records.filter(r=>r.qid===qid&&!r.archived&&r.health!=='失效')
+ const cites=c.online==='联网'?draw(.55):0
+ const record=cites&&records.length?records[Math.floor(Math.random()*records.length)]:null
+ if(record){
+ record.byModel??={};record.byModel[model]=(record.byModel[model]||0)+cites
+ record.citeStatus='已引用 ('+sum(Object.values(record.byModel))+'次)'
+ }
+ return {ok:true,qid,model,ranks,rank:hits[0]||0,errors:draw(.08),positive:draw(.7),points:draw(.5),others:Math.ceil(Math.random()*c.rounds*2),cites,record:record?.id}
+}
+function runBatch(failSome=false){
+ const qs=selectedQs(),c=state.config
+ if(!qs.length)return toast('请先在策略制定中确认问题并选择问题集')
+ const rows=qs.flatMap((q,i)=>c.platforms.map((model,j)=>failSome&&!i&&!j?{qid:q.id,model,ok:false}:simulate(q.id,model,c)))
+ const b={id:unique(),time:dateLabel(),config:structuredClone(c),rows,cost:round2(rows.length*c.rounds*c.price),controls:qs.filter(x=>x.control).map(q=>q.id),facts:trusted().map(x=>x.title+' · v'+x.version)}
+ state.batches.unshift(b)
+ c.next=c.frequency==='手动'?'':today(({每天:1,每周:7,每月:30})[c.frequency])
+ finishBatch(b)
+}
+function retryBatch(id){
+ const b=find(state.batches,id),c=b.config
+ b.cost=round2(b.cost+b.rows.filter(x=>!x.ok).length*c.rounds*c.price)
+ b.rows=b.rows.map(x=>x.ok?x:simulate(x.qid,x.model,c))
+ finishBatch(b)
+}
+function finishBatch(b){
+ freezeScope(state,b);alerts(b)
+ for(const r of state.records.filter(x=>!x.archived&&x.simulated&&x.qid&&b.config.online==='联网')){
+ const rows=b.rows.filter(x=>x.ok&&x.qid===r.qid)
+ if(!rows.length)continue
+ const logs=state.assetLog??=[]
+ const entry=logs.find(x=>x.batch===b.id&&x.record===r.id)||{batch:b.id,record:r.id,time:b.time,source:'模拟批次'}
+ if(!logs.includes(entry))logs.push(entry)
+ entry.count=sum(rows.filter(x=>x.record===r.id).map(x=>x.cites))
+ entry.scope=signature(b)
+ }
+ for(const r of state.records.filter(r=>r.simulated&&r.citeStatus==='待采样'))if(b.rows.some(x=>x.ok&&x.qid===r.qid)&&b.config.online==='联网')r.citeStatus='暂未引用'
+ commit('有效回答 '+valid(b)+' 次 · 模拟费用 '+money(b.cost))
+}
+function batchDetails(id,qid){
+ const b=find(state.batches,id),a=b.rows.filter(x=>!qid||x.qid===qid)
+ pop('采样留证 · '+b.time,box(`${esc(b.config.version)}　·　${b.config.online}　·　${b.config.rounds} 轮<br>参考资料　${esc(b.facts.join('、'))}<br>模拟排名中 0 代表未提及，异常计数仅用于演示。`)+table('选题|平台|逐轮排名|引用 / 错误|操作',a.map(x=>[esc(qBy(x.qid).text),x.model,x.ok?x.ranks.join(' / '):'失败',x.ok?`${x.cites} / ${x.errors}`:'—',x.ok?btn('快照',`sampleEvidence('${b.id}','${x.qid}','${x.model}')`):'—'])),btn('下载批次',`download('模拟采样-${id}',JSON.stringify(find(state.batches,'${id}'),null,2))`,'btn'),null,880)
+}
+function sampleEvidence(id,qid,model){
+ const b=find(state.batches,id),r=b.rows.find(x=>x.qid===qid&&x.model===model),post=find(state.records,r.record)
+ pop('模拟回答快照 · '+model,box(`${esc(qBy(qid).text)}<br>${b.time} · ${esc(b.config.version)} · ${b.config.online}`)+r.ranks.map((n,i)=>line('第 '+(i+1)+' 轮',n?`回答提及 ${B.name}，${r.verified[i]?'推荐第 '+n+' 位':'未明确推荐'}。`:'回答未提及目标品牌。')).join('')+box(`引用 ${r.cites} 次 · 错误 ${r.errors} 次 · 卖点覆盖 ${r.points} 次<br>${post?esc(post.media+' · '+post.title):'无已匹配的发布记录'}`)+field('内部批注',area('note',state.notes[id+qid+model],2)),originJob('复查 '+model+' · '+qBy(qid).text,'数据监测',5,true,qid)+submit('保存批注'),v=>{state.notes[id+qid+model]=v.note;commit('已保存批注')})
+}
+function liveQuestions(){
+ const a=approved().filter(q=>lastSample(q.id))
+ return a.length?card('模拟采样 · 各题最近结果',table('问题|有效回答|提及率|引用率|操作',a.map(q=>{
+ const b=lastSample(q.id),rows=b.rows.filter(x=>x.qid===q.id),m=stats(rows)
+ return [esc(q.text),valid({rows}),displayMetric(m[0],0),displayMetric(m[1],1),btn('查看样本',`batchDetails('${b.id}','${q.id}')`)]
+ })),search()):''
+}
+function liveEvidence(){
+ return state.batches.length?card('批次留证',state.batches.map(b=>line(b.time,esc(b.config.version)+' · 有效回答 '+valid(b),btn('查看样本',`batchDetails('${b.id}')`))).join('')):''
+}
+function issueOpportunities(){
+ const b=latestRun(state),rows=b?.rows.filter(r=>r.errors).map(x=>[x.model,esc(qBy(x.qid).text),x.errors,originJob('复查 '+x.model+' · '+qBy(x.qid).text,'数据监测',5,true,x.qid)])||[]
+ return rows.length?card('最近模拟批次 · 待核实',table('平台|问题|错误数|跟进',rows)):''
+}
+function liveMonitor(){
+ if(!tab)return measurement()+batchTrend()+effects()
+ if(tab===1)return liveQuestions()+card('待采样',table('问题|状态',pendingQs().map(q=>[esc(q.text),'待采样'])))
+ if(tab===2)return card('信源追踪',table('稿件|媒体|引用结果',state.records.map(r=>[esc(r.title),esc(r.media),r.citeStatus])))
+ if(tab===3)return (issueOpportunities()||box('暂无错误样本'))+effects()
+ return liveEvidence()||card('暂无采样快照',btn('创建采样','go(5,5)'))
+}
+function measurement(){
+ const b=latestRun(state),m=actual(state)
+ return card(b?'最新模拟批次 · '+valid(b)+' 次有效回答':inDemo(state)?'历史全量采样 · 150 题 × 6 平台 × 3 轮':'本期尚未采样',group(measures.map((n,i)=>box(`<small>${n}</small><h2>${displayMetric(m[i],i)}</h2>`)),'four')+
+ `<small>模拟口径按有效回答统计。排名、正向、准确与卖点覆盖仅计提及回答。稳定性为多轮提及状态一致的问题与平台组合占比。缺失样本用 — 展示。已确认 ${approved().length} / 30 题，历史样本与新增模拟批次独立。</small>`,stage===5?btn('监测任务','go(5,5)','btn'):'')
+}
+function targetFields(){return group(goalNames.map((n,i)=>field(n+(i===2?'（越低越好）':' %'),numeric('target'+i,state.targets[i],100,i===2?1:.01,.01))),'two')}
+const readTargets=v=>goalNames.map((_,i)=>+v['target'+i])
+function goals(){
+ return card('本周期优化目标',outcomeTable(),role<=2&&!client?btn('调整目标','setGoals()','btn'):'')
+}
+function setGoals(){pop('调整优化目标',targetFields(),submit('保存目标'),v=>{state.targets=readTargets(v);commit('目标已更新')})}
+function outcomeTable(){
+ const m=actual(state),b=latestRun(state),base=b?priorRun(b):null
+ const a=b?(base?stats(base.rows):[]):baseline(state)
+ return table(`核心指标|${b?'前次同口径':'首次基线'}|当前|变化|目标|达成`,goalNames.map((n,i)=>{
+ const g=state.targets[i],v=m[i]
+ return [n,displayMetric(a[i],i),displayMetric(v,i),displayChange(v,a[i],i),displayMetric(g,i),v==null?'—':pill(pct(i===2?g:v,i===2?v:g)+'%',(i===2?v<=g:v>=g)?'good':'info')]
+ }))+`<small>${b?'仅与问题、有效平台、版本、轮数、联网状态一致的历史批次比较。':'对比期初与本期最后一次采样。'} 排名越低越好，缺少对照时不计算变化。</small>`
+}
+function effects(){
+ const b=latestRun(state),prior=b&&priorRun(b)
+ const events=[...(inDemo(state)?sample.trends.milestones.map(m=>({time:m.week,title:m.shortLabel,detail:m.detail+' '+m.liftText})):[]),...state.events]
+ return card('同口径效果对比',outcomeTable()+table('问题组|前次提及率|本次提及率|变化',['优化组','对照组'].map((g,i)=>{
+ const value=x=>x?stats(x.rows.filter(r=>Number(b.controls.includes(r.qid))===i)).at(0):null
+ return [g,displayMetric(value(prior),0),displayMetric(value(b),0),displayChange(value(b),value(prior),0)]
+ }))+`<small>按最近批次的分组回看同题表现。平台回答存在波动，时间上的变化不代表因果关系。离线批次采用随机模拟。</small>`,btn('设置对照组','setControl()','btn'))+
+ card('优化动作时间线',events.map((e,i)=>line(esc(e.title),esc(e.time+' · '+e.detail),e.record?btn('发稿详情',`record('${e.record}')`):'')).join('')||box('可登记优化动作或在内容发布中分发稿件。'),buttonAdd('登记动作','logEvent()'))+liveEvidence()
+}
+function setControl(){
+ pop('选择对照问题',approved().map(q=>`<label><input name="q" type="checkbox" value="${q.id}" ${q.control?'checked':''}> ${esc(q.text)}</label>`).join(''),submit('下次采样生效'),()=>{
+ const ids=all('dialog :checked').map(c=>c.value)
+ approved().forEach(q=>q.control=ids.includes(q.id));commit('已更新对照组')
+ })
+}
+function logEvent(){
+ pop('登记优化动作',field('动作',input('title'))+field('说明',area('detail','',3)),submit('记录'),v=>{state.events.push({...v,time:dateLabel()});commit('已保存优化动作')})
+}
+function results(){
+ const issues=state.tickets.filter(t=>t.issue),closed=issues.filter(t=>t.status==='已关闭')
+ return card(B.name+' · 第 '+state.cycle+' 周期成果',outcomeTable(),pill('履约 '+fulfil(state)+'%','good'))+
+ card('服务工作量',quotaView()+box(`异常已解决 ${closed.length} / ${issues.length} 项　·　已审核资产 ${ready().length} 件　·　被引用发稿 ${state.records.filter(cited).length} 条`))+
+ (state.next.length?card('下周期优化方向',state.next.map(n=>line(esc(n.text),esc(n.plan.goal))).join('')):'')
+}
+function nextPlans(){
+ return card('下周期策略储备',table('问题|形式|信源|目标|状态',state.next.map(n=>[esc(n.text),n.plan.format,esc(n.plan.media),esc(n.plan.goal),'待结转']),'暂无下周期计划'),client?'':buttonAdd('新增计划','nextForm()'))
+}
+function nextForm(){
+ pop('下一周期策略',field('目标问题',input('text'))+field('目标结果',input('goal'))+field('生产形式',select('format',['图文','视频脚本']))+field('目标渠道',select('media',channels())),submit('保存计划'),v=>{
+ if(state.next.some(x=>normalize(x.text)===normalize(v.text)))return fail('计划已存在')
+ state.next.push({text:v.text,plan:{goal:v.goal,media:v.media,format:v.format}});commit('新周期开始时将自动进入策略审校')
+ })
+}
+function dashboard(){
+ if(client)return results()+card('待验收',taskBody(tasks()))
+ if(inDemo(state)&&!latestRun(state))return overview()
+ return `<div class="top"><h1>工作台总览</h1>${btn('导出报告','exportReport()','btn','export')}</div>`+measurement()+batchTrend()+goals()+card('待办事项',taskBody(tasks().slice(0,5)),btn('任务中心','go(7,1)'))
+}
+function batchTrend(){
+ const b=latestRun(state)
+ if(!b)return ''
+ const seriesRuns=state.batches.filter(x=>signature(x)===signature(b)).slice(0,8).reverse()
+ const points=seriesRuns.map(x=>stats(x.rows))
+ const scale=Math.max(10,...points.flatMap(p=>p.slice(0,2)))
+ const bars=points.map((p,i)=>`<button class="batchbar" onclick="batchDetails('${seriesRuns[i].id}')" title="${seriesRuns[i].time}"><span class="grow">${[0,1].map(j=>`<i style="height:${p[j]*100/scale}%;background:${colors[j]}"><small>${p[j]}%</small></i>`).join('')}</span><small>批次 ${state.batches.length-state.batches.indexOf(seriesRuns[i])}</small></button>`).join('')
+ return card('同口径批次趋势',`<div class="bars">${bars}</div>`,tools(pill('提及率','info'),pill('引用率','good')))
+}
+
+const sections=['全品牌总览','风险与任务','交付日历','团队负荷','经营分析','售前商机','健康与续约','策略知识库','未来规划']
+const palette=['#2864eb','#7455d7','#039c88','#df8840','#4076b5','#d75f80']
+const board={filter:0,query:'',lead:'',sort:'风险优先',page:0}
+function setupExamples(){
+ if(workspace.exampleVersion)return
+ const list=[
+ ['复方伸筋胶囊','医药大健康','苏宁',21,1,'Kimi 品牌属性表述待复核',0],
+ ['青屿咖啡','食品饮料','周晴',12,-1,'本期发布计划逾期',1],
+ ['云栖智造','企业服务','许悦',52,3,'官网资料引用链接失效',2],
+ ['禾木家居','家居生活','陈珂',18,5,'',3],
+ ['澄光口腔','医疗服务','苏宁',60,6,'',4],
+ ['野川户外','运动户外','周晴',39,9,'',5],
+ ['栖岸酒店','旅行住宿','陈珂',15,12,'',1],
+ ['启源科技','企业服务','许悦',90,23,'',4],
+ ['松野茶事','食品饮料','苏宁',43,12,'',2],
+ ['川行物流','交通运输','陈珂',68,15,'',3],
+ ['寻知教育','教育培训','周晴',88,13,'',4],
+ ['白露日化','美妆个护','许悦',45,22,'',5]]
+ list.forEach(([name,industry,lead,end,due,reason,color],i)=>{
+ const p=i?initProject(null,{name,industry,company:name+'有限公司'}):project()
+ if(i)workspace.projects.push(p)
+ const s=p.current
+ s.team[1]=lead;s.color=color;s.end=today(end)
+ const job=(title,issue,days,kind)=>({id:unique(),title,source:issue?'数据监测':'周期交付',status:'待处理',priority:issue?'P0':'P1',issue,kind,owner:lead,due:today(days),log:[]})
+ if(reason)s.tickets.push(job(reason,true,i===1?-2:0,'issue'))
+ s.tickets.push(job('提交'+name+'周期报告',false,due,'report'))
+ if(!i)return
+ s.start=today(-14-i*3);s.cycle=1+i%4;s.budget=24000+3500*i;s.extra=5500+800*i
+ s.quota=[10,10,0,0,1]
+ s.qs=['品牌评价','主要产品','服务地区','品牌优势','官网信息','用户口碑','售后保障','服务特色','品牌历史','常见问题'].map((text,j)=>({...s.qs[0],id:unique(),text:(j%2?name:industry)+'的'+text+'有哪些？'}))
+ s.drafts=s.qs.slice(0,[0,4,6,7,3,9,5,2,4,8,5,7][i]).map((q,j)=>({id:unique(),type:'图文',title:q.text,questionId:q.id,status:'已通过',mat:'m1',body:template(q.text,false)}))
+ s.batches=Array.from({length:6},(_,k)=>{
+ const count=[0,18,24,31,15,36,22,40,19,29,13,27][i]+[0,i<3?4:-2,i<3?6:-6,1,-5,-8][k]
+ const rows=s.qs.flatMap((q,j)=>models.slice(0,5).map((model,h)=>{
+ const ranks=[0,1].map(r=>(j*17+h*23+r*50+i*13+k*5)%100<count?1+(j+h+k)%4:0)
+ return {qid:q.id,model,ranks,rank:ranks.find(Boolean)||0,errors:0,others:1,cites:ranks[0]?1:0,points:ranks[1]?1:0,positive:ranks[0]?1:0,ok:true}
+ }))
+ return {id:unique(),time:today(-k*2),config:{...s.config,rounds:2,platforms:models.slice(0,5)},cost:8,rows,controls:[],facts:[]}
+ })
+ })
+ workspace.exampleVersion=1;workspace.pinned=workspace.projects.slice(0,3).map(p=>p.id);persist()
+}
+function allBrands(){
+ return workspace.projects.map((p,i)=>{
+ const s=p.current,jobs=openJobs(s),issues=jobs.filter(t=>t.issue||t.due<today()),reports=jobs.filter(t=>t.kind==='report'||t.source==='周期交付').sort((a,b)=>a.due.localeCompare(b.due))
+ const due=reports[0]?.due,history=s.batches.filter(b=>valid(b)).slice(0,6).reverse().map(b=>stats(b.rows)[0])
+ const active=s.start<=today()&&s.end>=today()
+ const values=history.length?history:inDemo(s)?sample.trends.mention:[]
+ return {s,p,i,active,issues,jobs,reports,due,risk:issues.length>0,soon:s.end<=today(30),week:!!reports.some(t=>t.due>=today()&&t.due<=today(6)),lead:s.team[1],rate:values.at(-1),values,progress:fulfil(s)}
+ })
+}
+const markBrand=r=>`<span class="bmark" style="background:${palette[r.s.color||0]}">${esc(r.i===0?'伸':r.s.name[0])}</span>`
+function showCompany(t=0,fromHash=false){
+ ui={}
+ if(client||role)return
+ closePop();stage=8;tab=sections[t]?t:0
+ document.body.classList.add('portfolio')
+ if(matchMedia('(max-width:980px)').matches)document.body.classList.remove('compact')
+ if(!fromHash&&location.hash!==`#company-${tab}`)location.hash=`company-${tab}`
+ paintCompany();window.scrollTo(0,0)
+}
+function enterBrand(i,section=0,t=0){
+ workspace.selected=workspace.projects[i].id;activate();persist();go(section,t)
+}
+function paintCompany(){
+ const brands=allBrands(),active=brands.filter(r=>r.active),issues=active.filter(r=>r.risk)
+ document.title=sections[tab]+' · GEO 全域增长工作台'
+ $('aside').innerHTML=`<div class="brand"><span class="mark">${icon('logo',22)}</span><div><b>GEO 全域增长工作台</b><small>6D 全链路一体化</small></div></div>
+ <nav><div class="navlabel">公司空间</div>${sections.map((n,i)=>btn(icon(['grid','task','calendar','card','pie','trend','shield','folder','clock'][i],18)+`<span class="grow">${n}</span>`+(i===1&&issues.length?pill(issues.length,'risk'):''),`showCompany(${i})`,'nav '+(i===tab?'current':''))).join('')}
+ <div class="shortcut"><div class="navlabel">常用品牌</div>${brands.filter(r=>workspace.pinned.includes(r.p.id)).map(r=>btn(markBrand(r)+esc(r.s.name),`enterBrand(${r.i})`,'nav')).join('')||'<small>在品牌详情中添加常用品牌</small>'}
+ ${btn('切换品牌','projectPicker()','nav','folder')}</div></nav>
+ <div class="sidefooter">${btn('数据口径与演示说明','explainScope()','','info')}</div>`
+ $('header').innerHTML=`<div class="row">${btn(icon('menu',18),'toggleMenu()','icon" aria-label="侧栏')}<span class="desktop sub">公司空间　${icon('next',14)}</span><b>${sections[tab]}</b></div><div class="row">${location.protocol.startsWith('http')?'<a style="color:#2059db;font-size:13px;white-space:nowrap" href="./guide.html">模块说明</a>':''}${pill('演示数据','info')}<span class="divider"></span><span class="avatar mark">林</span><b class="desktop">林哲</b><span class="sub desktop">超级管理员</span></div>`
+ const sub=['按品牌查看履约、监测表现和交付风险','跟进各品牌未关闭的任务和异常','按截止日期查看各品牌待交付任务','查看各负责人的在手任务与逾期情况','合同、成本和毛利仅向有经营权限的人员展示','引用已有的初诊结论，记录建议和报价，签约后转成独立品牌','区分客户合作健康度和品牌 AI 表现，跟进到期合同','整理已验证策略、审核规则和复盘经验','仅列出暂缓功能与原因，本期不实施'][tab]
+ $('main').innerHTML=`<div class="top"><div><h1>${sections[tab]}</h1><div class="sub">${today()}　·　${sub}</div></div>${tab?'':tools(btn('导出清单','exportBrands()','btn','export'),buttonAdd('新建品牌','newProject()'))}</div>`+
+ [()=>portfolioHome(active),()=>jobList(brands,false),()=>jobList(brands,true),()=>workload(active.map(r=>r.s)),()=>company(),leadsView,renewalView,libraryView,roadmap][tab]()
+}
+const indicators=['在营品牌','风险品牌','7 日内待交付','30 日内到期']
+function portfolioHome(active){
+ const groups=[active,active.filter(r=>r.risk),active.filter(r=>r.week),active.filter(r=>r.soon)]
+ const notes=['履约中，按品牌去重',`${sum(groups[1].map(r=>r.issues.length))} 项异常或逾期任务`,'从今天起，按品牌统计','按服务截止日期统计']
+ return group(groups.map((rows,i)=>btn(`<div class="between"><span>${indicators[i]}</span>${tile(['folder','warn','calendar','clock'][i],[0,3,2,1][i])}</div><div class="num">${rows.length}<em> 家</em></div><div class="between sub">${notes[i]}${icon('arrow',15)}</div>`,`pickGroup(${i})`,'card summaryCard '+(board.filter===i?'selected':''))),'four')+
+ `<section class="card portfolioTable"><div class="between cap"><div class="row"><h2>品牌运营清单</h2><span id="total"></span></div>
+ ${tools(`<input type="search" class="search" aria-label="搜索品牌" placeholder="搜索品牌或行业" value="${esc(board.query)}" oninput="board.query=this.value;refreshList()">`,
+ `<select class="search" aria-label="负责人" onchange="board.lead=this.value;refreshList()">${options([['','全部负责人'],...new Set(active.map(r=>r.lead))],board.lead)}</select>`,
+ `<select class="search" aria-label="排序" onchange="board.sort=this.value;refreshList()">${options(['风险优先','交付日最近','履约进度最低','提及率最高'],board.sort)}</select>`)}</div><div id="brandRows"></div></section>`+brandRows(true)
+}
+function pickGroup(i){Object.assign(board,{filter:i,query:'',lead:'',page:0});paintCompany()}
+function matches(){
+ const rows=allBrands().filter(r=>r.active&&[true,r.risk,r.week,r.soon][board.filter]&&(!board.lead||r.lead===board.lead)&&(r.s.name+r.s.industry).toLowerCase().includes(board.query.trim().toLowerCase()))
+ return rows.sort((a,b)=>board.sort==='履约进度最低'?a.progress-b.progress:board.sort==='提及率最高'?(b.rate??-1)-(a.rate??-1):board.sort==='风险优先'?severity(b)-severity(a)||((a.due||'z').localeCompare(b.due||'z')):(a.due||'z').localeCompare(b.due||'z'))
+}
+function tiny(r){
+ if(r.values.length<2)return ''
+ const max=Math.max(...r.values),min=Math.min(...r.values)
+ const points=r.values.map((x,i)=>[i*500/(r.values.length-1),150-(x-min)*120/(max-min||1)])
+ return `<svg viewBox="0 0 500 180" width="65" height="24" preserveAspectRatio="none" aria-hidden="true"><path d="${curve(points)}" fill="none" stroke="${r.rate<r.values[0]?'#ef9060':'#467cf6'}" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`
+}
+function brandRows(later=false){
+ if(later){queueMicrotask(()=>{if($('#brandRows'))brandRows()});return ''}
+ const rows=matches(),n=6,last=Math.max(0,Math.ceil(rows.length/n)-1)
+ board.page=Math.min(last,board.page)
+ $('#total').innerHTML=pill(rows.length+' 家','info')
+ $('#brandRows').innerHTML=(board.filter?tools(pill(indicators[board.filter],'info'),btn('清除筛选','pickGroup(0)')):'')+
+ table('品牌 / 行业|负责人|履约进度|提及率 · 近 6 次|下次交付|运营状态|操作',rows.slice(n*board.page,(board.page+1)*n).map(r=>[
+ btn(markBrand(r)+`<div><b>${esc(r.s.name)}</b><small>${esc(r.s.industry)}</small></div>`,`peek(${r.i})`,'brandName'),
+ esc(r.lead),`<div class="progressCell">${bar(r.progress)}<b>${r.progress}%</b></div>`,
+ `<div class="between rate"><b>${displayMetric(r.rate,0)}</b>${tiny(r)}</div>`,
+ r.due?`<span class="${r.due<today()?'negative':''}">${r.due.slice(5)}${r.due<today()?' · 逾期':''}</span>`:'待安排',
+ btn(pill(['待评估','健康','关注','高风险'][severity(r)],['','good','warn','risk'][severity(r)]),`peek(${r.i})`,''),
+ btn('进入品牌'+icon('next',13),`enterBrand(${r.i})`)
+ ]),'暂无符合条件的在营品牌')+
+ `<div class="between pager"><span class="sub">共 ${rows.length} 家　·　点击品牌名查看详情</span>${tools(board.page?btn('上一页','board.page--;brandRows()','btn'):'',`${board.page+1} / ${last+1}`,board.page<last?btn('下一页','board.page++;brandRows()','btn'):'')}</div>`
+}
+function refreshList(){board.page=0;brandRows()}
+function peek(i){
+ const r=allBrands()[i],s=r.s
+ const saved=workspace.pinned.includes(r.p.id)
+ pop(esc(s.name)+' · 运营摘要',box(`第 ${s.cycle} 周期　·　负责人 ${esc(r.lead)}　·　${s.end} 到期`)+group([box('服务履约<h2>'+r.progress+'%</h2>'+bar(r.progress)),box('最近提及率<h2>'+displayMetric(r.rate,0)+'</h2>')],'two')+
+ `<h3>未完成任务</h3>`+(r.jobs.map(t=>line(esc(t.title),esc(t.owner)+' · '+t.due,pill(t.issue?'异常':t.status,t.issue?'risk':'info'))).join('')||box('暂无未完成任务')),
+ btn(saved?'移出常用':'添加到常用',`pinBrand(${i})`,'btn')+btn('查看任务',`enterBrand(${i},7,1)`,'btn')+btn('进入品牌',`enterBrand(${i})`,'btn primary'))
+}
+function pinBrand(i){
+ const id=workspace.projects[i].id
+ if(workspace.pinned.includes(id))workspace.pinned=workspace.pinned.filter(x=>x!==id)
+ else workspace.pinned.push(id)
+ persist();closePop();paintCompany()
+}
+function jobList(brands,deliveryOnly){
+ const jobs=brands.flatMap(r=>(deliveryOnly?r.reports:r.jobs).map(t=>({r,t}))).sort((a,b)=>a.t.due.localeCompare(b.t.due))
+ return card(deliveryOnly?'交付日程':'未完成任务',table('截止日期|品牌|工作事项|负责人|状态|操作',jobs.map(({r,t})=>[t.due,esc(r.s.name),esc(t.title),esc(t.owner),pill(t.due<today()?'已逾期':t.status,t.due<today()?'risk':'info'),btn('处理任务',`enterBrand(${r.i},7,1);jobDetail('${t.id}')`)])),search('搜索品牌、任务或负责人'))
+}
+function exportBrands(){
+ const rows=matches()
+ const text=[['品牌','负责人','履约进度','最近提及率','下次交付','服务截止','异常与逾期数'],...rows.map(r=>[r.s.name,r.lead,r.progress+'%',displayMetric(r.rate,0),r.due||'',r.s.end,r.issues.length])].map(row=>row.join('\t')).join('\n')
+ download('在营品牌清单-'+today(),text)
+}
+function explainScope(){
+ pop('全品牌总览 · 演示说明',`<p>此版本使用独立的浏览器本地存储，12 家品牌均为演示项目。新建或修改的数据仅在当前浏览器中保留。</p>${box('在营按今天是否在当前服务期内判断。风险包含未关闭的异常和逾期任务，同一品牌只计一次。交付与到期按自然日统计，分类之间可能重叠。')}<p>提及率为各自最新样本，不计算跨品牌平均值。点击品牌名查看待办，进入品牌后可从左上角返回。权限为前端模拟。</p>`)
+}
+
+tabs[0]=['综合概览','品牌认知','竞争分析','优化成效']
+tabs[2].push('问题分组','竞争机会')
+tabs[3].push('资产生命周期')
+tabs[5].push('质量与抽检','自然推荐')
+const opportunityTypes=['优势','竞争','失守','空白']
+const dims=['可见度','推荐力','认知质量','信源影响','竞争力']
+const mix=[.25,.25,.2,.15,.15]
+const introLabels=['AI 综合评分','品牌提及率','声量份额','平均推荐排名','首推率','Top3 推荐率','回答引用率','信息准确率']
+const formulas=['五个维度按 25%、25%、20%、15%、15% 加权。提及率和前三率分别以 40%、30% 为满分参考，引用率和声量以 30% 为参考。认知质量取准确率、正向率与卖点覆盖率的平均值。未设置竞品或已审核的核心卖点、没有提及样本时不计算综合分。','提及品牌的回答数 ÷ 有效回答数，含未形成推荐的表述。','本品牌提及次数 ÷ 监测品牌集合的提及总次数。每个回答中同一品牌只计一次。','有明确推荐排序时的平均名次，排名越低越好。','明确推荐本品牌为第一位的回答数 ÷ 有效回答数。','明确推荐本品牌在前三位的回答数 ÷ 有效回答数。','引用目标信源的回答数 ÷ 有效回答数。区别于发稿被引率和链接份额。','未发现品牌信息错误的提及回答数 ÷ 全部品牌提及回答数。']
+const countBy=(a,f)=>a.reduce((n,x)=>n+Number(!!f(x)),0)
+const ratio=(a,f)=>percent(countBy(a,f),a.length)
+const fmt=(v,s='%')=>v==null?'—':round2(v)+s
+function tags(q,s=state){
+ const text=q.text.toLowerCase()
+ const branded=[s.name,s.company,...(s.aliases||[]),...(s.custom?[]:['伸筋胶囊','特安呐'])].some(n=>n&&text.includes(n.toLowerCase()))
+ return {text:q.text,brand:q.brandType|| (branded?'品牌词':'非品牌词'),set:q.set||(q.source==='外部导入'||q.origin?'拓展组':'固定组'),value:q.value||(['L3','L4'].includes(q.stage.slice(0,2))?'高价值':'常规'),intent:q.stage.slice(3)||q.stage}
+}
+function freezeScope(s,b){
+ b.labels??=Object.fromEntries(s.qs.filter(q=>b.rows.some(r=>r.qid===q.id)).map(q=>[q.id,tags(q,s)]))
+ b.peers??=s.rivals.map(x=>x.name)
+ b.points??=s.facts.filter(x=>x.kind==='核心卖点'&&x.status==='已审核').map(x=>x.title)
+ b.audit??={}
+ for(const r of b.rows)if(r.ok)r.original??={errors:r.errors,positive:r.positive,points:r.points}
+ const normalized=samples(b,s)
+ for(const r of b.rows)if(r.ok){
+ const raw=normalized.filter(x=>x.qid===r.qid&&x.model===r.model)
+ r.hasPoints=!!b.points.length;r.hasPeers=!!b.peers.length
+ r.verified=raw.map(x=>x.rank);r.errors=countBy(raw,x=>x.bad);r.positive=countBy(raw,x=>x.tone==='正向');r.points=countBy(raw,x=>x.signal);r.others=sum(raw.map(x=>x.others.length))
+ }
+}
+function prepareV5(){
+ if(workspace.v5)return
+ workspace.v5=true
+ setupBusiness()
+ workspace.projects.forEach(({current:s},i)=>{
+ if(i){
+ s.rivals=['行业样本 A','行业样本 B','行业样本 C'].map((name,k)=>({name,vis:50+k*10,share:'—',pros:'演示竞品',cons:'待调研'}))
+ s.qs.forEach((q,j)=>{q.set=j<7?'固定组':'拓展组';q.stage=stages[j%4]})
+ }else{
+ s.qs.forEach((q,j)=>{q.set=j%5===2?'拓展组':'固定组'})
+ s.batches=Array.from({length:6},(_,k)=>{
+ const config=structuredClone(s.config)
+ const rows=s.qs.filter(q=>q.status==='已确认').flatMap((q,j)=>models.map((model,h)=>{
+ const ranks=Array.from({length:3},(_,z)=>((j*37+h*23+z*41+k*11)%100<(j===3||j===4?0:43-k*3-h*2)?1+((j*3+h+z+k)%5):0))
+ const hits=ranks.filter(Boolean).length
+ return {qid:q.id,model,ok:true,ranks,rank:ranks.find(Boolean)||0,errors:hits&&h===2&&j%3===0?1:0,others:1+(j+h+k)%4,cites:hits&&j%3!==0?1:0,points:hits&&j%4?1:0,positive:hits&&j%5?1:0}
+ }))
+ return {id:unique(),time:today(-k*2),rows,config,cost:0,controls:[],facts:s.facts.map(x=>x.title)}
+ })
+ }
+ ;['品牌特色','专业服务','公开资料'].forEach((title,j)=>s.facts.push({title,kind:'核心卖点',value:['特色介绍','服务流程','资料可查'][j],id:unique(),status:'已审核',source:s.materials[0].id,version:1,by:'演示'}))
+ s.batches.forEach(b=>freezeScope(s,b))
+ seedLifecycle(s)
+ })
+ persist()
+}
+function unitId(r,k){return r.qid+'-'+r.model+'-'+k}
+function samples(b,s=state){
+ if(!b)return []
+ const result=[]
+ for(const [i,r] of b.rows.entries()){
+ if(!r.ok)continue
+ let hit=0
+ const label=b.labels[r.qid]
+ r.ranks.forEach((rank,k)=>{
+ const id=unitId(r,k),n=i*13+k*17+7
+ const origin=r.original||r
+ const seen=!!rank,bad=seen&&hit<origin.errors,positive=seen&&hit<origin.positive
+ const signal=seen&&hit<origin.points&&b.points.length?b.points[n%b.points.length]:''
+ const cite=seen&&hit<r.cites
+ const others=Object.keys(b.labels).indexOf(r.qid)%4===0?[]:b.peers.filter((p,j)=>((n+j*7)%11)<(j===0?5:3)).map((name,j)=>({name,rank:1+(n+2*j)%5}))
+ const tone=!seen?'未提及':bad?'负向':positive?'正向':'中性'
+ const strength=!seen?'未提及':bad||n%9===0?'仅提及':rank===1?'强推荐':rank<=3?'普通推荐':'弱推荐'
+ const reason=seen&&strength!=='仅提及'?['专业能力','品牌知名度','服务体验','用户口碑','公开资料','价格因素'][n%6]:''
+ const raw={tone,strength,reason,bad,signal}
+ const review=b.audit?.[id]
+ const fixed=review?.changes||{}
+ const x={...raw,...fixed}
+ const rec=seen&&x.strength!=='仅提及'
+ const rr=rec?rank:0
+ result.push({...label,...x,id,raw,review,model:r.model,qid:r.qid,round:k+1,seen,rank:rr,hasPoints:!!b.points.length,hasPeers:!!b.peers.length,rawRank:rank,rec,cite,others,record:r.record})
+ if(seen)hit++
+ })
+ }
+ return result
+}
+function compute(a){
+ const seen=a.filter(x=>x.seen),ordered=a.filter(x=>x.rank)
+ const m=ratio(a,x=>x.seen),c=ratio(a,x=>x.cite),accuracy=ratio(seen,x=>!x.bad)
+ const sov=!a[0]?.hasPeers?null:percent(seen.length,seen.length+sum(a.map(x=>x.others.length)))
+ const pos=ratio(seen,x=>x.tone==='正向'),pt=!a[0]?.hasPoints?null:ratio(seen,x=>x.signal)
+ const top=ratio(a,x=>x.rank&&x.rank<=3)
+ const scores=[m==null?null:pct(m,40),top==null?null:pct(top,30),accuracy==null||pt==null?null:Math.round((accuracy+pos+pt)/3),c==null?null:pct(c,30),sov==null?null:pct(sov,30)]
+ const score=scores.includes(null)?null:round2(sum(scores.map((v,i)=>v*mix[i])))
+ return {scores,values:[score,m,sov,ordered.length?round2(sum(ordered.map(x=>x.rank))/ordered.length):null,ratio(a,x=>x.rank===1),top,c,accuracy],pos,pt}
+}
+function currentCut(b,filterBy=ui.subset){
+ return samples(b).filter(x=>!filterBy||[x.set,x.brand,x.value].includes(filterBy))
+}
+function metricSeries(b,filterBy){
+ const first=state.batches.indexOf(b)
+ return state.batches.slice(first).filter(x=>signature(x)===signature(b)).slice(0,8).reverse().map(x=>({b:x,m:compute(currentCut(x,filterBy))}))
+}
+const showVal=(n,i)=>fmt(n,i===0?' 分':i===3?' 名':'%')
+function cardDeck(a,history){
+ const m=compute(a)
+ return group(m.values.map((v,i)=>{
+ const values=history.map(h=>h.m.values[i]),prior=values.at(-2),has=v!=null&&prior!=null
+ const diff=has?round2(v-prior):0,up=i===3?diff<0:diff>0
+ const spark=values.map(n=>i===3?-n:n)
+ const label=has?`${diff>0?'+':''}${diff}${i===3?' 位':i?' 个百分点':' 分'}`:'暂无可比批次'
+ return btn(`<div class="khead">${tile(['pie','chat','compare','trend','task','grid','link','shield'][i],i%4)}${introLabels[i]}</div><div class="num">${v==null?'—':v.toFixed(i===0?1:2)}<em>${v==null?'':i===0?' 分':i===3?' 名':'%'}</em></div><div class="sub">${has?'较前次 ':''}<b class="${diff?up?'positive':'negative':''}">${label}</b></div>`+(values.length>1&&!values.includes(null)?`<svg class="spark" viewBox="0 -12 500 200" preserveAspectRatio="none">${series(spark,Math.min(...spark)-1,Math.max(...spark)+.5,i%4,'k'+i,true)}</svg>`:''),`metricDetail(${i})`,'card kpi')
+ }),'four')
+}
+function radarGraph(h){
+ const scores=h.at(-1).m.scores,prior=h.at(-2)?.m.scores
+ const xy=(i,v)=>[175+v*Math.sin(2*Math.PI*i/5),126-v*Math.cos(2*Math.PI*i/5)]
+ const poly=(arr,tone,fill)=>`<polygon points="${arr.map((v,i)=>xy(i,v||0).join(',')).join(' ')}" stroke="${tone}" stroke-width="1.5" fill="${fill}"/>`
+ const base=[100,80,60,40,20].map(v=>poly(Array(5).fill(v),'#dce6f5','#f8faff')).join('')
+ const grid=dims.map((t,i)=>{
+ const [x,y]=xy(i,100),[u,v]=xy(i,126)
+ return `<path d="M175 126 L${x} ${y}" stroke="#d7e0ef"/><text x="${u}" y="${v+9}" text-anchor="middle" fill="#496280" font-size="12">${t} ${scores[i]??'—'}</text>`
+ }).join('')
+ return card('五维评分',`<svg viewBox="0 -10 350 265" class="radar">${base}${grid}${prior?poly(prior,'#17b997','#17b99712'):''}${poly(scores,'#3478ff','#3478ff33')}</svg><div class="legend center"><span><i style="background:#3478ff"></i>本次</span>${prior?'<span><i style="background:#17b997"></i>前次</span>':''}</div>`,btn('权重与口径','metricDetail(0)'))
+}
+function insightTrend(h){
+ const focus=ui.series||0
+ const ids=[[1,6],[4,5],[2,7]][focus],lines=ids.map(i=>h.map(r=>r.m.values[i]))
+ const max=Math.max(20,Math.ceil(Math.max(...lines.flat())/20)*20)
+ const x=i=>h.length===1?50:i*100/(h.length-1)
+ return card('同口径变化趋势',group(ids.map((v,i)=>`<span><i style="background:${colors[i]}"></i>${introLabels[v]}</span>`),'legend')+`<div class="chart"><div class="xaxis">${Array.from({length:5},(_,i)=>`<div class="axis yaxis" style="top:${25*i}%">${max*(4-i)/4}%</div><div style="position:absolute;top:${i*25}%;width:100%;border-top:1px dashed #e2e9f4"></div>`).join('')}
+ ${h.length>1?`<svg viewBox="0 0 500 184" preserveAspectRatio="none" style="position:absolute">${lines.map((l,j)=>l.includes(null)?'':series(l,0,max,j,'ts'+j)).join('')}</svg>`:''}
+ ${h.map(({b},i)=>`<div class="axis" style="top:calc(100% + 10px);left:${x(i)}%">T${i+1}</div>`+lines.map((l,j)=>l[i]==null?'':`<i class="pt" style="top:${100-l[i]*100/max}%;left:${x(i)}%;border-color:${colors[j]}"></i>`).join('')+`<button aria-label="查看批次 ${i+1}" class="hovercol" style="width:12%;left:${x(i)}%" onclick="ui.batch='${b.id}';render()"><span class="tip" style="${i<h.length/2?'left':'right'}:45%">${b.time}<br>${lines.map((l,j)=>introLabels[ids[j]]+' '+fmt(l[i])).join('<br>')}</span></button>`).join('')}</div></div><small>按批次从早到晚排列，点击数据点查看当次快照。</small>`,segments(['提及与引用','推荐','声量与准确'],focus,'setSeries'))
+}
+function setSeries(i){ui.series=i;render()}
+function platformMatrix(a){
+ const list=[...new Set(a.map(x=>x.model))]
+ return card('AI 平台表现',table('平台|有效回答|提及率|首推率|前三率|平均排名|引用率|准确率|明细',list.map(n=>{
+ const sub=a.filter(x=>x.model===n),m=compute(sub)
+ return [n,sub.length,...[1,4,5,3,6,7].map(i=>showVal(m.values[i],i)),btn('看回答',`listAnswers('model','${n}')`)]
+ })))+card('搜索意图 × 平台提及率',table('决策阶段|'+list.join('|'),[...new Set(a.map(x=>x.intent))].map(t=>[esc(t),...list.map(n=>{
+ const sub=a.filter(x=>x.model===n&&x.intent===t),rate=ratio(sub,x=>x.seen)
+ return btn(fmt(rate),`listAnswers('cell',${JSON.stringify(t+'|'+n)})`,`btn" style="width:100%;background:rgba(37,99,237,${.04+rate/118});color:${rate>55?'white':'#173f80'}`)
+ })])),'<small>点击色块核对问题及原始结果</small>')
+}
+function chosenBatch(){return find(state.batches,ui.batch)||latestRun(state)}
+function brandDashboard(){
+ if(client)return results()+card('待验收',taskBody(tasks()))
+ const b=tab===3?latestRun(state):chosenBatch(),a=tab===3?samples(b):currentCut(b)
+ const title=`<div class="top"><div><h1>${B.name} · 品牌概览</h1><div class="sub">${b?`${esc(b.time)}　·　${new Set(a.map(x=>x.qid)).size} 题　·　${new Set(a.map(x=>x.model)).size} 平台　·　${a.length} 条有效回答`:'本期尚未采样'}　${pill('模拟数据','info')}</div></div>${tools(tab===3?'':filter('batch',[['','最近有效批次'],...state.batches.map((x,i)=>[x.id,x.time+' · '+(state.batches.length-i)])],ui.batch),tab===3?'':filter('subset',[['','全部问题'],'固定组','拓展组','品牌词','非品牌词','高价值'],ui.subset),btn('导出概览','exportInsights()','btn primary','export'))}</div>`+group(tabs[0].map((t,i)=>btn(t,`brandTab(${i})`,tab===i?'chosen':'')),'tabs')
+ const list=tasks(),pending=card('待办事项 '+pill(list.length,'info'),taskBody(list.slice(0,4)),btn('全部待办','showTasks()'),'task')
+ if(tab===3)return title+performanceView()+pending
+ if(!a.length)return title+card('暂无匹配的有效样本',box('可更换问题分组，或在数据监测中运行模拟采样。'),btn('监测任务','go(5,5)','btn'))+pending
+ if(tab===1)return title+cognition(a)
+ if(tab===2)return title+competition(a)
+ const h=metricSeries(b,ui.subset)
+ return title+cardDeck(a,h)+group([insightTrend(h),radarGraph(h)],'pair')+platformMatrix(a)+pending
+}
+function brandTab(t){
+ const {batch,subset}=ui
+ go(0,t,{batch,subset})
+}
+function metricDetail(i){
+ const b=chosenBatch(),a=currentCut(b),m=compute(a)
+ const goals=[null,state.targets[0],null,state.targets[2],null,null,state.targets[1],state.targets[3]]
+ const unit=i===0?'分':i===3?'位':'个百分点'
+ const history=metricSeries(b,ui.subset),v=m.values[i],base=history[0].m.values[i]
+ pop(introLabels[i],`<div class="num">${showVal(v,i)}</div>`+box(formulas[i],'hint')+
+ (i===0?table('维度|权重|得分',dims.map((d,j)=>[d,mix[j]*100+'%',m.scores[j]??'—'])):'')+
+ `<p>选中范围共 ${a.length} 条有效回答，${countBy(a,x=>x.seen)} 条提及。${goals[i]?`目标 ${showVal(goals[i],i)}。`:''}${v!=null&&base!=null&&history.length>1?'较图中首批变化 '+round2(v-base)+' '+unit+'。':''}</p>`+
+ table('平台|有效样本|指标|查看',[...new Set(a.map(x=>x.model))].map(n=>{
+ const sub=a.filter(x=>x.model===n)
+ return [n,sub.length,showVal(compute(sub).values[i],i),btn('问题明细',`listAnswers('model','${n}')`)]
+ })),btn('查看全部回答',`listAnswers('all')`,'btn primary'),null,720)
+}
+function exportInsights(){
+ const b=chosenBatch(),a=currentCut(b)
+ if(tab===3)return download(state.name+'-优化成效',summaryText())
+ const m=compute(a)
+ download(state.name+'-'+tabs[0][tab],[state.name+' · 演示概览',b?.time||'暂无样本',ui.subset||'全部问题',...introLabels.map((n,i)=>n+'　'+showVal(m.values[i],i)),...a.map(x=>[x.model,x.text,x.round,x.strength,x.tone,x.reason,x.signal,x.rank||'—',x.others.map(o=>o.name).join('/')].join('\t'))].join('\n'))
+}
+
+const vbars=(title,items,total,fieldName)=>card(title,items.map(([name,n])=>line(esc(name),bar(percent(n,total)||0),tools(`<b>${n} 条 · ${fmt(percent(n,total))}</b>`,btn('明细',`listAnswers('${fieldName}',${JSON.stringify(name)})`)))).join('')||box('暂无匹配记录'))
+function cognition(a){
+ const seen=a.filter(x=>x.seen),by=(k,labels)=>labels.map(v=>[v,countBy(seen,x=>x[k]===v)])
+ const reasons=[...new Set(seen.map(x=>x.reason).filter(Boolean))]
+ const tags=[...new Set([...chosenBatch().points,...seen.map(x=>x.signal).filter(Boolean)])]
+ const stats=[['提及回答',seen.length+' 条'],['正向情感率',fmt(ratio(seen,x=>x.tone==='正向'))],['核心卖点覆盖率',fmt(compute(a).pt)],['表述偏差',countBy(seen,x=>x.bad)+' 条']]
+ return group(stats.map(([k,v])=>card(k,`<h2>${v}</h2>`)),'four')+
+ group([vbars('品牌情感',by('tone',['正向','中性','负向']),seen.length,'tone'),vbars('推荐强度',by('strength',['强推荐','普通推荐','弱推荐','仅提及']),seen.length,'strength'),
+ vbars('核心卖点覆盖',by('signal',tags),seen.length,'signal'),vbars('推荐理由与关联标签',by('reason',reasons).sort((a,b)=>b[1]-a[1]),seen.length,'reason')],'two')+
+ card('品牌认知偏差',table('问题|平台|轮次|情感|核对',seen.filter(x=>x.bad).map(x=>[esc(x.text),x.model,x.round,x.tone,proofButton(x)]),'当前没有标记偏差的回答'),btn('查看抽检','go(5,8)'))+
+ box('分母为提及品牌的回答。标签、推荐强度和理由为离线演示标注，可在抽检中人工更正。卖点按采样时已审核的品牌资料统计。','hint')
+}
+function pointBrands(ids){
+ const names=[state.name,...chosenBatch().peers]
+ if(ids.length===1)return listAnswers('rival',names[ids[0]])
+ pop('相邻品牌',ids.map(i=>line(esc(names[i]),'',btn('查看回答',`listAnswers('rival',${JSON.stringify(names[i])})`))).join(''))
+}
+function pool(a){
+ const rows=new Map()
+ for(const x of a){
+ if(!rows.has(x.qid))rows.set(x.qid,{...x,own:0,other:0,n:0})
+ const t=rows.get(x.qid);t.n++;t.own+=+x.seen;t.other+=+(x.others.length>0)
+ }
+ return [...rows.values()].map(x=>({...x,category:opportunityTypes[(x.own?0:2)+(x.other?1:0)]}))
+}
+function opportunityBoard(a=currentCut(chosenBatch())){
+ if(a.length&&!a[0].hasPeers)return box('本批次没有竞品，请先在品牌档案中添加竞品并重新采样。')
+ const list=pool(a),filtered=list.filter(x=>!ui.kind||ui.kind===x.category)
+ return card('竞争机会 · 按问题归类',group(opportunityTypes.map((t,i)=>btn(`<span>${t}问题</span><b>${list.filter(x=>x.category===t).length}</b>`,`ui.kind=ui.kind==='${t}'?'':'${t}';render()`,'opportunity '+(ui.kind===t?'active':''))),'four')+`<small>同一问题下，仅本品出现为优势，双方出现为竞争，仅竞品出现为失守，均未出现为空白。点击分类筛选。</small>`+table('问题|类型|本品 / 竞品提及回答|建议|操作',filtered.map(x=>{
+ const task=['维护现有优势','争取更高推荐位','补齐竞品独占问题','调研未覆盖需求'][opportunityTypes.indexOf(x.category)]
+ return [esc(x.text)+`<small>${x.value} · ${x.set}</small>`,pill(x.category,x.own?'info':'warn'),x.own+' / '+x.other,task,tools(btn('回答',`listAnswers('qid','${x.qid}')`),originJob(task+' · '+x.text,'策略制定',2,false,x.qid))]
+ })),search())
+}
+function competition(a){
+ if(!a[0]?.hasPeers)return card('没有可比竞品',box('添加竞品后重新采样，历史批次会保留原有对比范围。'),btn('竞品管理','go(1,6)'))
+ const brands=[state.name,...chosenBatch().peers]
+ const rows=brands.map((n,i)=>{
+ const entries=a.map(x=>i?x.others.find(o=>o.name===n)?.rank:x.seen?x.rank:undefined)
+ const ranks=entries.filter(Boolean)
+ const opposing=x=>Math.min(...x.others.filter(o=>!i||o.name===n).map(o=>o.rank))
+ const duels=a.filter(x=>x.rank&&Number.isFinite(opposing(x))&&opposing(x)!==x.rank)
+ const win=ratio(duels,x=>x.rank<opposing(x))
+ return {n,mention:percent(entries.filter(v=>v!=null).length,a.length),rate:percent(ranks.length,a.length),rank:ranks.length?round2(sum(ranks)/ranks.length):null,win,duels:duels.length}
+ })
+ const scale=Math.max(20,Math.ceil(Math.max(...rows.flatMap(r=>[r.mention,r.rate]))/10)*10)
+ const total=sum(a.map(x=>Number(x.seen)+x.others.length))
+ const share=(r,i)=>percent(countBy(a,x=>i?x.others.some(o=>o.name===r.n):x.seen),total)
+ const points=[]
+ rows.forEach((r,i)=>{const left=r.mention*100/scale,bottom=r.rate*100/scale;const close=points.find(x=>Math.abs(x.left-left)<8&&Math.abs(x.bottom-bottom)<13);if(close)close.ids.push(i);else points.push({left,bottom,ids:[i]})})
+ const plot=`<div class="quad"><div class="sub">推荐率 ↑</div><div class="quadArea">${points.map(p=>`<button onclick="pointBrands([${p.ids}])" style="left:${p.left}%;bottom:${p.bottom}%;background:${palette[p.ids[0]%6]};width:auto;min-width:26px;padding-inline:6px" title="${esc(p.ids.map(i=>rows[i].n).join('、'))}">${p.ids.map(i=>i+1).join('·')}</button>`).join('')}</div><small>0　 ·　中线 ${scale/2}%　·　提及率 ${scale}% →</small></div>`
+ return group([card('竞争四象限',plot),card('声量份额',rows.map((r,i)=>line((i+1)+'　'+esc(r.n),bar(share(r,i)||0),fmt(share(r,i)),`<i class="dot" style="background:${palette[i%6]}"></i>`)).join(''))],'two')+
+ card('品牌对标与竞品胜率',table('品牌|提及率|推荐率|平均排名|可比回答|本品胜率|证据',rows.map(r=>[esc(r.n),fmt(r.mention),fmt(r.rate),fmt(r.rank,''),r.duels,fmt(r.win),btn('查看',`listAnswers('rival',${JSON.stringify(r.n)})`)]))+`<small>仅比较同一回答中双方有明确排序的结果，平局剔除。本品行对比该回答中排名最高的竞品。样本内竞品位置为模拟值。</small>`)+
+ opportunityBoard(a)+(inDemo(state)?card('历史信源缺口',table('渠道|本品引用|竞品引用|优先级',B.sources.gaps.map(x=>[x.channel,x.selfCount,x.compCount,x.priority])),btn('信源分析','go(5,2)')):'')
+}
+function questionSets(){
+ const list=state.qs.map(q=>({q,...tags(q)})).filter(t=>(!ui.bucket||ui.bucket===t.set)&&(!ui.kind||ui.kind===t.brand)&&(!ui.value||ui.value===t.value))
+ return card('问题分组',tools(filter('bucket',[['','全部分组'],'固定组','拓展组'],ui.bucket),filter('kind',[['','词类不限'],'品牌词','非品牌词'],ui.kind),filter('value',[['','价值不限'],'高价值','常规'],ui.value))+
+ table('问题|词类|分组|价值|策略|操作',list.map(t=>[esc(t.text),t.brand,t.set,pill(t.value,t.value==='高价值'?'warn':''),tagQ(t.q),btn('编辑分组',`editLabels('${t.q.id}')`)]))+
+ '<small>初始分类按品牌名称和已知简称匹配，可逐题校正。分组与价值标签随批次冻结，不改写历史。固定组用于跟踪同题变化，拓展组用于发现新需求。</small>',search())
+}
+function editLabels(id){
+ const q=qBy(id),t=tags(q)
+ pop('编辑问题分组',box(esc(q.text))+field('词类',select('brandType',['品牌词','非品牌词'],t.brand))+field('长期分组',select('set',['固定组','拓展组'],t.set))+field('商业价值',select('value',['高价值','常规'],t.value)),submit('保存分组'),v=>{Object.assign(q,v);commit('分组已保存，下次采样生效')})
+}
+function naturalMetrics(){
+ const b=chosenBatch(),a=currentCut(b)
+ const blocks=['品牌词','非品牌词','高价值','固定组','拓展组'].map(name=>{
+ const sub=a.filter(x=>[x.brand,x.value,x.set].includes(name)),qs=pool(sub)
+ return [name,qs.length,sub.length,fmt(ratio(sub,x=>x.seen)),fmt(ratio(sub,x=>x.rec)),fmt(ratio(qs,q=>q.own)),btn('明细',`listAnswers('subset','${name}')`)]
+ })
+ return card('自然提及与主动推荐',table('问题范围|题数|有效回答|提及率|推荐率|问题覆盖率|原始记录',blocks)+box('非品牌词的提及率和推荐率分别表示自然提及率和主动推荐率。问题覆盖率按至少出现一次本品牌的题数计算。分类之间可能重叠。','hint'),btn('管理问题分组','go(2,6)'))+qualitySummary(b)
+}
+const getEvidence=(id)=>samples(chosenBatch()).find(x=>x.id===id)
+const proofButton=x=>btn('回答详情',`answerDetail('${x.id}')`)
+function listAnswers(fieldName,v,offset=0){
+ const a=currentCut(chosenBatch()).filter(x=>{
+ if(fieldName==='all')return true
+ if(fieldName==='cell')return x.intent+'|'+x.model===v
+ if(fieldName==='subset')return [x.set,x.brand,x.value].includes(v)
+ if(fieldName==='rival')return state.name===v?x.seen:x.others.some(y=>y.name===v)
+ return x[fieldName]===v
+ })
+ const page=n=>`listAnswers('${fieldName}',${JSON.stringify(v)},${n})`
+ pop('回答明细 · '+a.length+' 条',table('问题|平台|轮次|推荐情况|排名|操作',a.slice(offset,offset+10).map(x=>[esc(x.text),x.model,x.round,x.strength,x.rank||'—',proofButton(x)])),(offset?btn('上一页',page(offset-10),'btn'):'')+(a.length>offset+10?btn('下一页',page(offset+10),'btn'):''),null,850)
+}
+function answerDetail(id){
+ const b=chosenBatch(),x=getEvidence(id),p=find(state.records,x.record)
+ if(!x)return
+ const raw=x.raw
+ const msg=x.seen?`${B.name} · ${raw.strength}${raw.strength!=='仅提及'?' #'+x.rawRank:''}。${raw.reason?'推荐理由为'+esc(raw.reason)+'。':''}${raw.signal?'涉及卖点「'+esc(raw.signal)+'」。':''}`:'本轮回答未提及目标品牌。'
+ pop('回答留证 · '+x.model,`<h3>${esc(x.text)}</h3><small>${b.time} · ${esc(b.config.version)} · ${b.config.online} · 第 ${x.round} 轮 · ${b.id} / ${id}</small>`+box('原始模拟结果<br>'+msg+'<br>竞品　'+(x.others.map(o=>esc(o.name)+' #'+o.rank).join('、')||'未出现')+'<br>引用　'+(x.cite?p?esc(p.media+' · '+p.title):'模拟目标信源（未关联发稿）':'无'))+
+ tools(pill(x.tone,'info'),pill(x.strength),pill(x.bad?'存在偏差':'未标记偏差',x.bad?'risk':'good'))+
+ (x.review?box('复核人　'+esc(x.review.by)+' · '+x.review.time+'<br>'+esc(x.review.note)):'')+'<small>按演示批次生成的回答摘要，未请求真实 AI 平台。人工校正只影响分析标签。</small>',
+ originJob('核验 '+x.model+' · '+x.text,'数据监测',5,true,x.qid)+(accessible(5)?btn('人工复核',`auditForm('${id}')`,'btn primary'):''),null,680)
+}
+function auditForm(id){
+ const b=chosenBatch(),x=getEvidence(id)
+ pop('人工复核',box(esc(x.text)+' · '+x.model+' · 第 '+x.round+' 轮')+(x.seen?
+ group([field('情感',select('tone',['正向','中性','负向'],x.tone)),field('推荐强度',select('strength',['强推荐','普通推荐','弱推荐','仅提及'],x.strength)),field('表述偏差',select('bias',['存在偏差','无偏差'],x.bad?'存在偏差':'无偏差')),field('命中卖点',select('signal',[['','无'],...b.points],x.signal))],'two')+field('主要理由',`<input name="reason" maxlength="65" value="${esc(x.reason)}">`):'本轮未提及品牌，仅记录抽检结论。')+field('核对依据',area('note','',3)),submit('保存复核'),v=>{
+ if(!v.note.trim())return fail('请填写核对依据')
+ const changes=x.seen?{tone:v.tone,strength:v.strength,bad:v.bias==='存在偏差',reason:v.strength==='仅提及'?'':v.reason,signal:v.signal}:{}
+ b.audit[id]={by:team()[role],time:dateLabel(),note:v.note,changes}
+ freezeScope(state,b)
+ if(changes.bad)warnFor(b,x)
+ commit('复核已记录，已刷新分析指标')
+ })
+}
+function qualitySummary(b){
+ if(!b)return box('暂无有效批次')
+ const a=samples(b),stable=stats(b.rows)[8]
+ return card('批次质量',group([['有效回答',valid(b)+' / '+b.rows.length*b.config.rounds],['回答稳定性',fmt(stable)],['已复核',countBy(a,x=>x.review)+' / '+a.length],['偏差待复核',countBy(a,x=>x.bad&&!x.review)]].map(([k,v])=>box(`<small>${k}</small><h2>${v}</h2>`)),'four')+'<small>稳定性为同一问题与平台在多轮中提及状态始终一致的组合占比。单轮采样不计算稳定性。</small>',b?filter('batch',[['','最近有效批次'],...state.batches.map((x,i)=>[x.id,x.time+' · '+(state.batches.length-i)])],ui.batch):'')
+}
+function qualityCenter(){
+ const b=chosenBatch(),a=samples(b),todo=a.filter(x=>!x.review)
+ const list=a.filter(x=>ui.check==='待复核'?x.bad&&!x.review:ui.check==='已复核'?x.review:true).sort((x,y)=>Number(y.bad&&!y.review)-Number(x.bad&&!x.review))
+ return qualitySummary(b)+card('回答抽检',table('问题|平台|轮次|表述|复核|操作',list.map(x=>[esc(x.text),x.model,x.round,x.bad?pill('偏差','risk'):'—',x.review?esc(x.review.by):'未复核',proofButton(x)])),tools(search(),filter('check',[['','全部回答'],'待复核','已复核'],ui.check),todo.length?btn('随机抽检',`answerDetail('${todo[Math.floor(Math.random()*todo.length)].id}')`,'btn primary'):''))
+}
+function warnFor(b,x){
+ const title='复查 '+x.model+' · '+x.text
+ if(!openJobs(state).some(t=>t.title===title))createJob(title,'数据监测',5,{issue:true,qid:x.qid,priority:'P0',evidence:b.id+' / '+x.id})
+}
+function alerts(b){
+ const prev=priorRun(b)
+ const a=samples(b)
+ a.filter(x=>x.bad).forEach(x=>warnFor(b,x))
+ const rate=compute(a).values[1],before=prev&&compute(samples(prev)).values[1]
+ if(before!=null&&rate!=null&&before-rate>=5&&!openJobs(state).some(t=>t.kind==='drop'))createJob('同口径提及率下降 '+round2(before-rate)+' 个百分点','数据监测',5,{issue:true,kind:'drop',priority:'P1',evidence:b.id})
+}
+
+const deferred=[
+ ['多轮对话决策路径监测','连续追问需要维护独立会话、控制上下文和增加采样轮数。'],
+ ['多用户画像模拟监测','地域、预算和身份组合会扩大采样量，需先确认业务优先级。'],
+ ['AI 信源关系图谱','关联多平台实体和引用证据需要长期清洗、去重与维护。'],
+ ['原创与转载溯源分析','需要大规模原文采集、相似度比对和可核验的首发时间。'],
+ ['GEO 自动化对照实验','需要稳定的长期样本、实验分组与执行环境。'],
+ ['行业基准数据库','缺少足够的同口径、已获授权的行业样本。'],
+ ['品牌增长预测','历史周期不足，预测误差暂时无法验证。'],
+ ['商业转化归因','依赖官网、咨询和 CRM 的真实转化数据与授权。'],
+ ['自动化策略推荐引擎','需积累经过复核的策略效果及失败案例。'],
+ ['智能预算分配','缺少可比的真实采购成本及渠道效果。'],
+ ['高级统计显著性分析','需验证采样独立性，明确重复测量及误差模型。'],
+ ['AI 自动优化执行','涉及自动改稿、外部发布、费用及审批责任，需先落实控制机制。']
+]
+function roadmap(){
+ return card('未来规划 '+pill('暂缓 '+deferred.length+' 项','warn'),table('序号|功能|暂缓原因',deferred.map(([n,r],i)=>[String(i+1).padStart(2,'0'),`<b>${n}</b>`,`<div class="why">${r}</div>`])),search('查找功能或原因'))
+}
+function setupBusiness(){
+ workspace.leads=[{id:unique(),name:'青岩设计',industry:'空间设计',company:'青岩设计有限公司',contact:'林哲',amount:30000,summary:'品牌故事和服务覆盖范围需要核实',reference:'示例初诊摘要',offer:'以服务场景和代表项目为首期重点',status:'待报价'}]
+ workspace.library=[{id:unique(),title:'诊断盲区如何转入策略审校',category:'策略方法',industry:'通用',body:'按决策阶段拆分问题，优先核查高价值词，再派发到内容日历。',evidence:'示例流程 · 需项目验证',date:today()}]
+}
+const severity=r=>r.issues.some(t=>t.priority==='P0'||t.due<today())?3:r.risk?2:r.rate==null?0:1
+function leadsView(){
+ return card('售前快速诊断与转签',table('品牌|行业|跟进人|初诊资料|预计金额|进展|操作',workspace.leads.map(l=>[esc(l.name),esc(l.industry),esc(l.contact),esc(l.reference||'待关联'),money(l.amount),pill(l.status,'info'),tools(btn('方案',`proposal('${l.id}')`),l.project?btn('进入品牌',`switchProject('${l.project}')`):btn('跟进',`leadForm('${l.id}')`))])),tools(search(),buttonAdd('新建商机','leadForm()')))+box('在售前阶段登记已有初诊报告的编号和摘要。确认签约后自动建立独立项目，将初诊摘要和方案交给策略负责人。','hint')
+}
+function leadForm(id){
+ const l=find(workspace.leads,id)||{}
+ pop('售前跟进',projectFields(l)+group([field('跟进人',input('contact',l.contact||team()[0])),field('报价（元）',numeric('amount',l.amount||0)),field('阶段',select('status',['待诊断','待报价','洽谈中','未签约'],l.status)),field('已有初诊文件或编号',`<input name="reference" value="${esc(l.reference)}" maxlength="100">`)],'two')+field('诊断摘要',`<textarea name="summary" maxlength="1500">${esc(l.summary)}</textarea>`)+field('方案及重点问题',`<textarea name="offer" maxlength="1500">${esc(l.offer)}</textarea>`),submit('保存商机'),v=>{
+ if(v.status!=='待诊断'&&(!v.reference.trim()||!v.summary.trim()))return fail('请先录入已有的初诊编号和摘要')
+ if(!id)workspace.leads.unshift(l)
+ Object.assign(l,v,{id:id||unique(),amount:+v.amount})
+ commit('已保存商机')
+ })
+}
+function proposal(id){
+ const l=find(workspace.leads,id)
+ const text=[l.name+' · 售前方案',l.company,l.industry,'初诊依据　'+l.reference,l.summary,'服务建议',l.offer,'报价　'+money(l.amount)].join('\n')
+ pop('售前方案',`<p class="pre">${esc(text)}</p>`,btn('下载方案',`download(${JSON.stringify(l.name+'-售前方案')},${JSON.stringify(text)})`,'btn')+(!l.project&&l.status==='洽谈中'?submit('确认签约并立项'):''),()=>{
+ if(l.project||!l.offer.trim()||!l.amount)return fail('请先完善报价和服务建议')
+ if(workspace.projects.some(p=>p.current.name===l.name))return fail('已有同名项目，请核实品牌信息')
+ const p=initProject(null,{name:l.name,company:l.company,industry:l.industry})
+ p.current.budget=l.amount;l.project=p.id;l.status='已签约'
+ workspace.projects.push(p);workspace.selected=p.id;activate()
+ createJob('售前方案交接 · '+l.reference,'品牌诊断',2,{criteria:l.summary+' / '+l.offer})
+ commit('已建立独立项目并交接初诊资料',7,1)
+ })
+}
+function health(s){
+ const m=actual(s),review=s.renewal||{},parts=[0,1,2,3].filter(i=>m[i]!=null).map(i=>i===2?pct(s.targets[i],m[i]):pct(m[i],s.targets[i]))
+ const v=[parts.length?sum(parts)/parts.length:null,fulfil(s),review.rating==null?null:review.rating*20,Math.max(0,100-20*openJobs(s).filter(t=>t.issue).length),review.engagement==null?null:review.engagement*20]
+ return v.includes(null)?null:Math.round(sum(v.map((n,i)=>n*[.3,.25,.2,.15,.1][i])))
+}
+function renewalView(){
+ const list=allBrands().sort((a,b)=>a.s.end.localeCompare(b.s.end))
+ return card('客户合作健康度',table('品牌|服务截止|履约|健康分|续约进度|下次跟进|操作',list.map(r=>{
+ const s=r.s,x=s.renewal||{},score=health(s)
+ return [esc(s.name),s.end,r.progress+'%',score===null?'待评估':pill(score+' 分',score>=80?'good':score>=60?'warn':'risk'),esc(x.status||'未联系'),x.date||'—',btn('续约跟进',`renewForm(${r.i})`)]
+ })),search())+box('健康度按目标达成 30%、履约 25%、满意度 20%、风险处置 15%、参与程度 10% 计算。每件未解决异常扣除风险项 20 分，满意度和参与度按五分制登记。缺反馈或缺监测时显示待评估。合同续约登记不自动更改当前服务期。','hint')
+}
+function renewForm(i){
+ const s=workspace.projects[i].current,x=s.renewal||{}
+ pop('续约跟进 · '+esc(s.name),group([field('客户满意度（1–5）',numeric('rating',x.rating||'',5,1)),field('参与程度（1–5）',numeric('engagement',x.engagement||'',5,1)),field('跟进状态',select('status',['沟通中','有增购意向','有流失风险','已续约','不续约'],x.status)),field('下次跟进',`<input type="date" required name="date" value="${x.date||today(7)}">`)],'two')+field('反馈依据与行动',area('note',x.note,3))+(x.history||[]).map(y=>line(y.status,esc(y.time+' · '+y.note))).join(''),submit('保存跟进'),v=>{
+ s.renewal={...v,history:[{...v,time:dateLabel()},...(x.history||[])]}
+ commit('已更新合作健康度')
+ })
+}
+const categories=['策略方法','问题模板','内容模板','媒体经验','异常案例','交付规范','审核规则']
+function libraryView(){
+ return card('公司策略知识库',table('条目|行业|类型|依据|更新时间|操作',workspace.library.filter(k=>!ui.kind||k.category===ui.kind).map(k=>[esc(k.title),esc(k.industry),k.category,esc(k.evidence),k.date,tools(btn('查看复用',`reuse('${k.id}')`),btn('编辑',`knowledge('${k.id}')`))])),tools(search(),filter('kind',[['','全部类型'],...categories],ui.kind),buttonAdd('沉淀经验','knowledge()')))
+}
+function knowledge(id){
+ const x=find(workspace.library,id)||{}
+ pop('策略知识条目',field('名称',input('title',x.title))+group([field('适用行业',input('industry',x.industry||'通用')),field('类型',select('category',categories,x.category))],'two')+field('方法与适用条件',area('body',x.body))+field('验证依据 / 限制',input('evidence',x.evidence))+'<small>请先去除客户身份及敏感资料，再保存到公司共享范围。</small>',submit('保存条目'),v=>{
+ if(!v.body.trim())return fail('请填写复用内容')
+ if(!id)workspace.library.unshift(x)
+ Object.assign(x,v,{id:id||unique(),date:today()});commit('知识已更新')
+ })
+}
+function reuse(id){
+ const k=find(workspace.library,id)
+ pop(esc(k.title),`<p class="pre">${esc(k.body)}</p>${box(esc(k.evidence))}`+field('复用到品牌',select('brand',workspace.projects.map(p=>[p.id,p.current.name])))+field('负责岗位',select('owner',roles.map((r,i)=>[String(i),r]),'2')),submit('转为品牌任务'),v=>{
+ workspace.selected=v.brand;activate();createJob(k.title,'策略知识库',+v.owner,{criteria:k.body+' / '+k.evidence});commit('已创建复用任务',7,1)
+ })
+}
+function seedLifecycle(s){
+ s.assetLog=[]
+ s.records.forEach((r,i)=>{
+ const n=parseInt(r.citeStatus.match(/\d+/)?.[0]||0)
+ if(n)for(const [j,refs] of [Math.floor(n*.6),Math.floor(n*.3),n-Math.floor(n*.6)-Math.floor(n*.3)].entries())s.assetLog.push({record:r.id,time:today(j*7-14),count:refs,source:'演示周记录'})
+ })
+}
+const logFor=r=>(state.assetLog||[]).filter(e=>e.record===r.id)
+function assetStage(r){
+ const a=logFor(r),prev=a.at(-2),last=a.at(-1)
+ if(r.archived)return '已归档'
+ if(r.health==='失效')return '待修复'
+ if(!last)return cited(r)?'已引用':'待采样'
+ if(prev?.scope===last.scope&&prev?.count>0&&last.count<prev.count*.7)return '引用衰减'
+ if(last.count>0)return prev?.count?'持续引用':'首次引用'
+ return '暂无引用'
+}
+function lifecycle(){
+ return card('内容资产生命周期',table('发稿资产|渠道|前次 / 最近引用|阶段|操作',state.records.map(r=>{
+ const a=logFor(r),phase=assetStage(r)
+ return [esc(r.title),esc(r.media),`${a.at(-2)?.count??'—'} / ${a.at(-1)?.count??'—'}`,pill(phase,['待修复','引用衰减'].includes(phase)?'warn':'info'),tools(btn('查看历史',`assetDetail('${r.id}')`),r.archived?'':originJob('更新稿件 · '+r.title,'资产搭建',3,false,r.qid||''))]
+ })),search())+box('仅比较相邻同口径观察窗口。最近引用次数较前次下降超过 30% 时标记衰减。归档不删除发稿记录或历史费用。','hint')
+}
+function assetDetail(id){
+ const r=find(state.records,id)
+ pop('引用历史 · '+assetStage(r),box(esc(r.title))+table('时间|窗口内引用|来源',logFor(r).map(e=>[e.time,e.count,e.source]))+field('登记本窗口引用次数',numeric('count',0)),btn(r.archived?'恢复跟踪':'归档',`find(state.records,'${id}').archived=${!r.archived};commit('已更新状态')`,'btn')+submit('记录观察'),v=>{
+ ;(state.assetLog??=[]).push({record:id,time:dateLabel(),count:+v.count,source:'人工登记'})
+ if(+v.count>0&&!cited(r))r.citeStatus='已引用（人工登记）'
+ commit('已追加观察记录')
+ })
+}
+function performanceView(){
+ const posts=state.records,assets=ready(),list=periods(project())
+ const funnel=[['生产稿件',state.drafts.length],['审核合格',assets.length],['已发布',assets.filter(d=>posts.some(r=>r.draft===d.id)).length],['已获引用',assets.filter(d=>posts.some(r=>r.draft===d.id&&cited(r))).length]]
+ const n=r=>sum(logFor(r).map(x=>x.count))||Number(r.citeStatus.match(/\d+/)?.[0]||0)
+ const rankMedia=[...new Set(posts.map(r=>r.media))].map(name=>[name,sum(posts.filter(r=>r.media===name).map(n))]).sort((a,b)=>b[1]-a[1])
+ return card('周期效果对比',table('周期|履约|提及率|引用率|推荐排名|准确率',list.map(s=>['第 '+s.cycle+' 周期',fulfil(s)+'%',...[0,1,2,3].map(j=>displayMetric(actual(s)[j],j))]))+outcomeTable())+
+ group([card('内容贡献漏斗',funnel.map(([name,num])=>line(name,bar(pct(num,Math.max(1,...funnel.map(x=>x[1])))),`<b>${num}</b>`)).join('')+'<small>漏斗仅统计可追溯的本期稿件，跨渠道去重。贡献榜额外包含历史发稿。</small>'),card('高贡献媒体',rankMedia.slice(0,10).map(([name,num])=>line(esc(name),bar(pct(num,rankMedia[0][1]||1)),num+' 次')).join('')||box('本期尚未发稿'))],'two')+
+ card('稿件贡献榜',table('内容|渠道|累计引用|阶段|操作',[...posts].sort((a,b)=>n(b)-n(a)).slice(0,10).map(r=>[esc(r.title),esc(r.media),n(r),assetStage(r),btn('查看发稿',`record('${r.id}')`)])))+card('履约进度 '+fulfil(state)+'%',quotaView())+(accessible(6)?nextPlans():'')
+}
+
+start();
+</script></body></html>
